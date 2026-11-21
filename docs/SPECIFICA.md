@@ -2,7 +2,7 @@
 
 Stato: **versione finale consolidata (v3)** — chiusa a seguito di progettazione tecnica, revisione critica dual-model (Gemini 4 Neon + GPT 6.2 Astra) e allineamento con le decisioni dell'autore.
 
-Per l'architettura implementativa, i contratti di integrità e il piano di verifica leggere [Architettura](ARCHITETTURA.md), [Contratti e dati](CONTRATTI_E_DATI.md), [Piano di sviluppo](PIANO.md) e [Decisioni e perimetro](domande.md). Il [mockup](../index.html) e [auth.js](../auth.js) restano riferimenti interattivi esplorativi con backend simulato.
+Per l'architettura implementativa, i contratti di integrità e il piano di verifica leggere [Architettura](ARCHITETTURA.md), [Contratti e dati](CONTRATTI_E_DATI.md), [Piano di sviluppo](PIANO.md) e [Decisioni e perimetro](domande.md). Il [mockup](../prototype/index.html) e [auth.js](../prototype/auth.js) restano riferimenti interattivi esplorativi con backend simulato.
 
 TutorAI accompagna uno studente universitario STEM dalla prima comprensione alla preparazione dell'esame in un'applicazione **autonoma e multi-dispositivo** (desktop, tablet e telefono). Organizza i materiali del corso, fornisce spiegazioni collegate alle fonti, lascia allo studente la proprietà dei propri appunti e individua incomprensioni tramite domande mirate, correzioni verificabili, verifiche senza aiuti e ripassi cadenzati.
 
@@ -247,11 +247,11 @@ Esempio di output applicativo strutturato con identificatori illustrativi:
 * **Oracolo matematico autorevole:** feedback immediato client-side con `CortexJS Compute Engine`, verifica autorevole **server-side** su esercizi a dominio dichiarato con esito ternario (`corretto`, `errato`, `indeterminato`) tramite micro-servizio **SymPy sandboxed** (espressioni strutturate, allowlist operazioni, limiti rigidi di CPU/RAM/timeout). Eventuale esecuzione Python in browser tramite **Pyodide** solo in **Web Worker isolato** (separato da credenziali/stato app) nelle fasi successive.
 * **Telemetria ed eval (Langfuse):** metadati di default (ID, versioni, token, cache, tempi, costi); eval offline su dataset autorizzati per *Grounded Citation Precision*, *No-Spoiling Rate*, *Socratic Precision* e *Adversarial Prompt-Injection Resistance*.
 
-### 11.5 Schizzi Excalidraw, figure e visuali scientifiche
+### 11.5 Schizzi Excalidraw, figure e SVG editoriali generati dall'AI
 
 1. **Ritaglio verificato della fonte originale** (`pypdfium2` → WebP).
-2. **Schizzo Excalidraw (MIT):** in Fase 1 lo studente disegna/modifica liberamente e il nodo conserva la scena originale + tutti gli asset binari referenziati + export SVG deterministico. In Fase 2 la pulizia AI produce una **variante separata** agganciata a `sourceSceneHash` (proponendo preferibilmente operazioni strutturate di riallineamento/etichettatura o SVG pulito) con verifica su schemi STEM che pedici, nodi e versi delle frecce restino intatti.
-3. **SVG validato e componenti tipizzati:** parser XML stretto con allowlist per SVG generati; componenti interattivi deterministici introdotti gradualmente (**React Flow + ELK.js** / **Mafs** / **Mermaid o D2** solo dove giustificati dal corso, senza OpenUI in MVP).
+2. **Schizzo Excalidraw (MIT):** in Fase 1 lo studente disegna/modifica liberamente e il nodo conserva la scena originale + tutti gli asset binari referenziati + export SVG deterministico. In Fase 2 la pulizia AI produce una **variante separata** agganciata a `sourceSceneHash` (proponendo operazioni strutturate di riallineamento/etichettatura o SVG pulito) con verifica semantica che pedici, nodi e versi delle frecce restino intatti.
+3. **SVG editoriali generati dall'AI (generalisti su qualsiasi materia STEM):** anziché limitarsi a un catalogo preconfezionato di pochi widget rigidi per materia, il tutor genera **SVG puliti di qualità editoriale** coerenti con il design system di TutorAI (schede con griglia ordinata, tipografia Inter/JetBrains Mono, legenda chiara, contrasto adatto ai temi Chiaro/Seppia/Scuro — es. schemi di bit/reti, timeline causali, strutture dati, circuiti, grafici o diagrammi fisici). Ogni SVG passa da un **SVG Visual Harness** lato server: parser XML stretto con allowlist di tag/attributi grafici, blocco assoluto di `<script>`, event handler, `<foreignObject>` e URL esterni, limiti di complessità, controllo di leggibilità/sovrapposizione e fino a 1 passaggio di auto-correzione entro budget, con resa sicura lato client e drag & drop negli appunti.
 
 ### 11.6 Mobilità, accesso e continuità tra dispositivi
 

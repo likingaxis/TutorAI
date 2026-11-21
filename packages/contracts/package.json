@@ -1,0 +1,65 @@
+{
+  "name": "@tutorai/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./symbolic": {
+      "types": "./src/symbolic.ts",
+      "import": "./src/symbolic.ts",
+      "default": "./src/symbolic.ts"
+    },
+    "./notes": {
+      "types": "./src/notes.ts",
+      "import": "./src/notes.ts",
+      "default": "./src/notes.ts"
+    },
+    "./sync": {
+      "types": "./src/sync.ts",
+      "import": "./src/sync.ts",
+      "default": "./src/sync.ts"
+    },
+    "./sources": {
+      "types": "./src/sources.ts",
+      "import": "./src/sources.ts",
+      "default": "./src/sources.ts"
+    },
+    "./svg": {
+      "types": "./src/svg.ts",
+      "import": "./src/svg.ts",
+      "default": "./src/svg.ts"
+    },
+    "./verification": {
+      "types": "./src/verification.ts",
+      "import": "./src/verification.ts",
+      "default": "./src/verification.ts"
+    },
+    "./budget": {
+      "types": "./src/budget.ts",
+      "import": "./src/budget.ts",
+      "default": "./src/budget.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

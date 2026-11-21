@@ -4,6 +4,10 @@
 /uploads/
 /storage/
 /private/
+/fixtures/samples/*
+!/fixtures/samples/README.md
+!/fixtures/samples/.gitkeep
+/fixtures/private/
 
 # Configurazione locale e credenziali
 .env

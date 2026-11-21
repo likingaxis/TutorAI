@@ -1,0 +1,20 @@
+{
+  "name": "tutorai-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.18.2",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:docs": "python scripts/check_docs.py",
+    "test:worker": "uv run --directory services/stem-worker pytest -q",
+    "test:all": "pnpm test:docs && pnpm typecheck && pnpm test && pnpm test:worker"
+  }
+}

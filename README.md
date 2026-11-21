@@ -21,7 +21,7 @@ Gli appunti corretti e la conoscenza dimostrata restano due risultati distinti.
 
 ## Aprire il mockup
 
-Clona o scarica il repository e apri [index.html](index.html) nel browser. Non servono chiavi API o installazioni di pacchetti. Font e KaTeX vengono caricati da CDN: occorre una connessione per quelle risorse.
+Clona o scarica il repository e apri [index.html](prototype/index.html) nel browser. Non servono chiavi API o installazioni di pacchetti. Font e KaTeX vengono caricati da CDN: occorre una connessione per quelle risorse.
 
 La demo include Studio, Corso, Ripasso, selezioni contestuali, revisione e diff. Il pannello degli stati del prototipo permette di esplorare i casi dimostrativi. I dati visualizzati sono esempi, non corsi o risultati reali.
 
@@ -57,7 +57,7 @@ L'architettura v3 è stata consolidata dopo revisione critica dual-model (Gemini
 
 ```text
 assets/logo.png          Logo condiviso
-index.html               Mockup interattivo
+prototype/index.html     Mockup interattivo
 docs/                    Specifiche e decisioni correnti
 docs/riferimenti/        Presentazione e due illustrazioni del flusso
 esempi/                  Dati e contratti illustrativi JSON

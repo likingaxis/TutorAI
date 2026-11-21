@@ -10,7 +10,7 @@ Il [logo](../assets/logo.png) è il file fornito dall'autore, copiato senza modi
 
 | Riferimento | Uso |
 | --- | --- |
-| [Mockup interattivo](../index.html) | Studio, corso, ripasso e stati dimostrativi |
+| [Mockup interattivo](../prototype/index.html) | Studio, corso, ripasso e stati dimostrativi |
 | [Presentazione](riferimenti/presentazione.html) | Sei slide; usare le frecce per navigare |
 | [Spazio di studio](riferimenti/studio.svg) | Spiegazione a sinistra e appunti personali a destra |
 | [Revisione degli appunti](riferimenti/revisione.svg) | Domanda sul passaggio, proposta di modifica e ripasso |

@@ -1,6 +1,6 @@
 # TutorAI piano di sviluppo e verifica
 
-Stato: **versione finale consolidata (v3)** coerente con [Specifica](SPECIFICA.md), [Architettura](ARCHITETTURA.md), [Contratti e dati](CONTRATTI_E_DATI.md) e [Decisioni e perimetro](domande.md). Il [mockup](../index.html) usa dati e operazioni simulate e non sostituisce questi criteri.
+Stato: **versione finale consolidata (v3)** coerente con [Specifica](SPECIFICA.md), [Architettura](ARCHITETTURA.md), [Contratti e dati](CONTRATTI_E_DATI.md) e [Decisioni e perimetro](domande.md). Il [mockup](../prototype/index.html) usa dati e operazioni simulate e non sostituisce questi criteri.
 
 ## 1 Fasi di sviluppo e gate di uscita
 

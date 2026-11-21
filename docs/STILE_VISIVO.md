@@ -2,7 +2,7 @@
 
 TutorAI ha il ritmo di un quaderno di studio. Il blu cobalto e le onde danno energia ai punti di partenza. Le superfici di carta e la tipografia editoriale danno spazio alla lettura, alle formule e al lavoro dello studente. La barra di navigazione con il logo e il motivo a onde è il riferimento che collega le schermate.
 
-Il mockup HTML è il riferimento per interazioni, contenuti e adattamento allo schermo. Gli SVG mostrano le composizioni desktop da cui riprendere proporzioni e gerarchia. [Mockup HTML](../index.html)
+Il mockup HTML è il riferimento per interazioni, contenuti e adattamento allo schermo. Gli SVG mostrano le composizioni desktop da cui riprendere proporzioni e gerarchia. [Mockup HTML](../prototype/index.html)
 
 | Schermate | Riferimenti |
 | --- | --- |
@@ -58,4 +58,4 @@ Usare un movimento breve per aprire un pannello, cambiare passo o sollevare l’
 
 Su telefono, partire dall’ordine delle azioni. Le schede dei corsi possono diventare righe, Studio passa da due colonne a due schede e il calendario viene subito dopo la sessione di oggi. Verificare che i controlli restino raggiungibili a 320 px, che il focus sia visibile e che ogni stato sia comprensibile anche senza affidarsi al colore.
 
-Prima di estendere il mockup, confrontare la nuova schermata con una delle tre principali. Controllare gerarchia, tipografia, spaziatura, temi e funzionamento dei controlli. Le regole base sono in [index.html](../index.html) e le varianti sono nei fogli di [Corsi e Archivio](../tab-corsi-archivio.css), [Studio](../tab-studio-tutor.css), [Ripasso e Profilo](../tab-ripasso-profilo.css) e [Accesso](../auth.css).
+Prima di estendere il mockup, confrontare la nuova schermata con una delle tre principali. Controllare gerarchia, tipografia, spaziatura, temi e funzionamento dei controlli. Le regole base sono in [index.html](../prototype/index.html) e le varianti sono nei fogli di [Corsi e Archivio](../prototype/tab-corsi-archivio.css), [Studio](../prototype/tab-studio-tutor.css), [Ripasso e Profilo](../prototype/tab-ripasso-profilo.css) e [Accesso](../prototype/auth.css).

@@ -60,7 +60,7 @@ def main() -> None:
         for snippet in re.findall(r"```json\n(.*?)\n```", text, re.S):
             json.loads(snippet)
 
-    for path in [ROOT / "index.html", ROOT / "docs/riferimenti/presentazione.html"]:
+    for path in [ROOT / "prototype/index.html", ROOT / "docs/riferimenti/presentazione.html"]:
         parser = References()
         parser.feed(path.read_text(encoding="utf-8"))
         for target in parser.targets:
