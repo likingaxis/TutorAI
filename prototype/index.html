@@ -3078,7 +3078,28 @@ mark.hl-green { background: rgba(56, 198, 134, 0.28); color: inherit; padding: 0
           <span aria-hidden="true">›</span><b id="studioUnitTitle" aria-current="page">1.3 Orologi Logici di Lamport</b>
         </nav>
       </div>
-      <span class="studio-position" id="studioUnitBadge">3 di 4</span>
+      <div class="studio-topbar-right">
+        <span class="studio-position" id="studioUnitBadge">3 di 4</span>
+        <div class="study-together-wrap" id="studyTogetherWrap">
+          <div class="study-together-bar" id="studyTogetherBar"></div>
+          <div class="study-together-pop hidden" id="studyTogetherPop" role="dialog" aria-label="Amici di studio" onclick="event.stopPropagation()">
+            <div class="st-pop-head">
+              <strong>Amici</strong>
+              <span class="st-pop-status" id="studyTogetherPopStatus"></span>
+            </div>
+            <label class="st-pop-search">
+              <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="studyTogetherSearchInput" type="search" placeholder="Cerca amico..." aria-label="Cerca amico" oninput="setStudyTogetherSearch(this.value)">
+            </label>
+            <div class="st-pop-body" id="studyTogetherPopBody"></div>
+            <div class="st-pop-foot">
+              <div class="st-pop-foot-actions" id="studyTogetherPopFootActions"></div>
+              <small id="studyTogetherPopFootMeta"></small>
+            </div>
+          </div>
+          <div class="study-friend-card-pop hidden" id="studyFriendCardPop" role="dialog" aria-label="Scheda profilo amico" onclick="event.stopPropagation()"></div>
+        </div>
+      </div>
     </div>
 
     <!-- Mobile Switch sits strictly inside #view-studio -->
@@ -3149,6 +3170,10 @@ mark.hl-green { background: rgba(56, 198, 134, 0.28); color: inherit; padding: 0
           <div class="studio-note-label">
             <svg viewBox="0 0 18 20" width="16" height="18" fill="none" aria-hidden="true"><rect x="1" y="1" width="14" height="18" rx="3" fill="#1565f2"/><rect x="5" y="1" width="12" height="18" rx="2.5" fill="#d9e7ff"/><path d="M8 6.5h6M8 10h4.5" stroke="#1565f2" stroke-width="1.5" stroke-linecap="round"/></svg>
             <b>I miei appunti</b>
+            <span class="studio-private-pill hidden" id="studioPrivateLockPill" title="Appunti strettamente privati">
+              <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
+              <span>Solo tuoi</span>
+            </span>
             <span class="chip g" id="saveChip" role="status"><span class="d" aria-hidden="true"></span><span id="saveText">Salvato in sessione</span></span>
           </div>
           <div class="studio-note-controls">
@@ -3212,6 +3237,7 @@ mark.hl-green { background: rgba(56, 198, 134, 0.28); color: inherit; padding: 0
                 <button data-note-write onclick="toggleNoteMenu(false);insertFromNoteDock('bullet')">Nuovo punto elenco <span>•</span></button>
                 <button data-note-write onclick="toggleNoteMenu(false);insertFromNoteDock('formula')">Nuova formula <span>Σ</span></button>
                 <button data-note-write onclick="toggleNoteMenu(false);insertFromNoteDock('code')">Nuovo blocco di codice <span>&lt;/&gt;</span></button>
+                <button data-note-write onclick="toggleNoteMenu(false);insertFromNoteDock('dubbio')">Nuovo dubbio <span>?</span></button>
                 <div class="note-menu-sep"></div>
                 <button type="button" id="noteToolsButton" data-note-write aria-controls="paperDockWrap" aria-pressed="false" onclick="toggleNoteTools();toggleNoteMenu(false)">Barra strumenti fissa <span id="noteToolsState">Off</span></button>
                 <button type="button" onclick="copyNoteShareLink();toggleNoteMenu(false)">Copia link nota <span>🔗</span></button>
@@ -3259,7 +3285,7 @@ mark.hl-green { background: rgba(56, 198, 134, 0.28); color: inherit; padding: 0
               <button type="button" onclick="insertFromNoteDock('heading')"><b aria-hidden="true">H2</b>Sezione</button>
               <button type="button" onclick="insertFromNoteDock('bullet')"><b aria-hidden="true">•</b>Elenco</button>
               <button type="button" onclick="insertFromNoteDock('code')"><b aria-hidden="true">&lt;/&gt;</b>Codice</button>
-              <button type="button" onclick="insertFromNoteDock('quote')"><b aria-hidden="true">”</b>Dubbio</button>
+              <button type="button" onclick="insertFromNoteDock('dubbio')"><b aria-hidden="true">?</b>Dubbio</button>
             </div>
           </details>
         </div>
@@ -3888,6 +3914,21 @@ function makeInitialState() {
     studioSidebarWidth: 248,
     startPage: 'corso',
     noteSpellcheck: false,
+    studyTogether: {
+      active: false,
+      popoverOpen: false,
+      profileFriendId: null,
+      search: '',
+      expandedPeerId: 'marco',
+      giuliaOpen: false,
+      friends: [
+        { id: 'marco', name: 'Marco R.', shortName: 'Marco', handle: '@marco.r', faculty: 'Ingegneria Informatica', initial: 'M', course: 'Sistemi Distribuiti', topic: 'Sistemi Distribuiti · 1.3 Orologi di Lamport', progress: '6/9 unità verificate', online: true, inRoom: true, status: 'in_room', tone: 'indigo' },
+        { id: 'giulia', name: 'Giulia S.', shortName: 'Giulia', handle: '@giulia.s', faculty: 'Ingegneria Informatica', initial: 'G', course: 'Sistemi Distribuiti', topic: 'Sistemi Distribuiti · 1.3 Orologi di Lamport', progress: '7/9 unità verificate', online: true, inRoom: true, status: 'in_room', tone: 'coral' },
+        { id: 'matteo', name: 'Matteo B.', shortName: 'Matteo', handle: '@matteo.b', faculty: 'Ingegneria Informatica', initial: 'M', course: 'Sistemi Distribuiti', topic: 'Sistemi Distribuiti · 1.2 Happened-Before', progress: '5/9 unità verificate', online: true, inRoom: false, status: 'available', tone: 'blue' },
+        { id: 'sara', name: 'Sara V.', shortName: 'Sara', handle: '@sara.v', faculty: 'Informatica Magistrale', initial: 'S', course: 'Algoritmi', topic: 'Algoritmi · 1.2 Prog. Dinamica', progress: '8/10 unità verificate', online: true, inRoom: false, status: 'invited', tone: 'emerald' },
+        { id: 'andrea', name: 'Andrea L.', shortName: 'Andrea', handle: '@andrea.l', faculty: 'Ingegneria Informatica', initial: 'A', course: 'Sistemi Distribuiti', topic: 'Sistemi Distribuiti · 1.1 Modello asincrono', progress: '4/9 unità verificate', online: false, inRoom: false, status: 'offline', tone: 'muted' }
+      ]
+    },
     finderQuery: '',
     finderLayout: 'grid',
     finderType: 'all',
@@ -4190,6 +4231,10 @@ function setView(v) {
   app.view = v;
   hideExplainSelPop();
   hideNoteSlashPop?.();
+  if (v !== 'studio' && app.studyTogether) {
+    app.studyTogether.popoverOpen = false;
+    app.studyTogether.profileFriendId = null;
+  }
   if (v !== 'attivita' && typeof stopAsciiBrainLoop === 'function') stopAsciiBrainLoop();
   if (v === 'attivita') app.accountPage = app.demoSessionOpen ? 'activity' : 'login';
   if (v !== 'studio' || window.innerWidth <= 960) app.sidebarOpen = false;
@@ -5360,13 +5405,14 @@ function saveFinderInlineNote(event, courseId, unitId) {
       continue;
     }
     const isBullet = /^[-•*]\s+/.test(trimmed);
-    const isQuote = /^>\s+/.test(trimmed);
+    const isDubbio = /^>\s*\[DUBBIO\]\s*/i.test(trimmed);
+    const isQuote = !isDubbio && /^>\s+/.test(trimmed);
     const isFormula = /^\$\$[\s\S]*\$\$$/.test(trimmed);
     parsedBlocks.push({
       id: nextNoteBlockId(),
       sec: currentSec,
-      kind: isFormula ? 'formula' : isQuote ? 'quote' : isBullet ? 'bullet' : 'paragraph',
-      text: isBullet ? trimmed.replace(/^[-•*]\s+/, '') : isQuote ? trimmed.slice(2).trim() : trimmed
+      kind: isFormula ? 'formula' : isDubbio ? 'dubbio' : isQuote ? 'quote' : isBullet ? 'bullet' : 'paragraph',
+      text: isBullet ? trimmed.replace(/^[-•*]\s+/, '') : isDubbio ? trimmed.replace(/^>\s*\[DUBBIO\]\s*/i, '').trim() : isQuote ? trimmed.slice(2).trim() : trimmed
     });
   }
   note.noteBlank = parsedBlocks.length === 0 && preservedAssets.length === 0;
@@ -5391,6 +5437,7 @@ function finderEditablePlainText(note) {
       lastSec = block.sec;
     }
     if (block.kind === 'bullet') out.push(`- ${block.text}`);
+    else if (block.kind === 'dubbio') out.push(`> [DUBBIO] ${block.text}`);
     else if (block.kind === 'quote') out.push(`> ${block.text}`);
     else out.push(block.text);
   }
@@ -5458,6 +5505,7 @@ function renderFinderInspectorContent(inspector, sel) {
           return `<div class="vault-inspector-diagram">${renderStudioDiagram(block.diagram, block.unitNumber || file.num, 'vault-note-diag-' + block.id)}</div>`;
         }
         if (block.kind === 'bullet') return `<ul class="finder-preview-list"><li>${escapeCourseText(block.text)}</li></ul>`;
+        if (block.kind === 'dubbio') return `<blockquote class="vault-quote is-dubbio"><strong>DUBBIO</strong> ${escapeCourseText(block.text)}</blockquote>`;
         if (block.kind === 'quote') return `<blockquote class="vault-quote">${escapeCourseText(block.text)}</blockquote>`;
         if (block.kind === 'code') return `<pre class="vault-code-block"><code>${escapeCourseText(block.text)}</code></pre>`;
         return `<p>${escapeCourseText(block.text)}</p>`;
@@ -7193,6 +7241,455 @@ function appendSlideSummaryToNote(pg) {
   showToast(`Concetto dalla slide ${pg} aggiunto agli appunti`);
 }
 
+/* ============================================================================
+   STUDY TOGETHER COOPERATIVE MODE (SHARED LEFT PANE + PRIVATE RIGHT NOTES)
+   ============================================================================ */
+function getStudyRoomPeers() {
+  return (app.studyTogether?.friends || []).filter(f => f.inRoom && f.online);
+}
+
+function getStudyRoomCount() {
+  return app.studyTogether?.active ? 1 + getStudyRoomPeers().length : 1;
+}
+
+function getStudyTogetherPeerData(course, unit) {
+  const isLamport = course?.id === 'sistemi' && unit?.id === 'u13';
+  if (isLamport) {
+    return {
+      targetPid: 'p-viceversa',
+      marcoQuestion: '“Se $C(A)=1$ e $C(B)=2$ senza messaggi, $A$ può aver causato $B$?”',
+      marcoAnswer: 'No: senza catena di messaggi i due eventi sono concorrenti ($A \\parallel B$).<br>I timestamp garantiscono solo l’implicazione diretta.',
+      marcoSnippet: 'Non vale però l’implicazione inversa: osservare C(a) < C(b) non dimostra che a → b',
+      giuliaNote: 'Per catturare esattamente causalità e concorrenza ($a \\to b \\iff V(a) < V(b)$) si introducono gli <b>orologi vettoriali</b> $V[1..N]$.',
+      marcoToNote: 'Chiarimento condiviso (da Marco): Senza catena di messaggi i due eventi sono concorrenti ($A \\parallel B$); i timestamp garantiscono solo $a \\to b \\implies C(a) < C(b)$.',
+      giuliaToNote: 'Nota condivisa (da Giulia): Gli orologi vettoriali $V[1..N]$ catturano esattamente causalità e concorrenza ($a \\to b \\iff V(a) < V(b)$).'
+    };
+  }
+  const prof = getUnitTopicProfile(course, unit);
+  const cleanFix = String(prof.noteFix || '').replace(/^•\s*/, '');
+  return {
+    targetPid: 'p-custom-' + unit.id,
+    marcoQuestion: `“${escapeCourseText(prof.socraticQ)}”`,
+    marcoAnswer: escapeCourseText(prof.replySeed),
+    marcoSnippet: prof.para,
+    giuliaNote: escapeCourseText(cleanFix),
+    marcoToNote: `Chiarimento condiviso (da Marco): ${prof.replySeed}`,
+    giuliaToNote: `Nota condivisa (da Giulia): ${cleanFix}`
+  };
+}
+
+function getStudyFriendProfile(friendId) {
+  const st = app.studyTogether;
+  if (friendId === 'luca') {
+    const c = COURSES_DATA[app.courseId];
+    const u = c?.units?.find(x => x.id === app.unitId) || c?.units?.[0];
+    const verified = c ? c.units.filter(x => x.stato === 'dimostrato').length : 0;
+    const total = c ? c.units.length : 0;
+    const fullName = app.profileName || 'Luca';
+    return {
+      id: 'luca',
+      name: `${fullName} (tu)`,
+      shortName: fullName,
+      handle: `@${slugify(fullName)}`,
+      faculty: app.profileProgramme || 'Ingegneria Informatica',
+      initial: (fullName.trim()[0] || 'L').toUpperCase(),
+      tone: 'luca',
+      online: true,
+      inRoom: Boolean(st?.active),
+      topic: c && u ? `${c.nome} · ${u.titolo}` : 'Studio attivo',
+      progress: `${verified}/${total} unità verificate`,
+      isSelf: true
+    };
+  }
+  const f = st?.friends?.find(x => x.id === friendId);
+  return f ? { ...f, isSelf: false } : null;
+}
+
+function renderStudyFriendCardPop() {
+  const pop = document.getElementById('studyFriendCardPop');
+  const st = app.studyTogether;
+  if (!pop || !st) return;
+  const p = st.profileFriendId ? getStudyFriendProfile(st.profileFriendId) : null;
+  if (!p) {
+    pop.classList.add('hidden');
+    pop.innerHTML = '';
+    return;
+  }
+  pop.classList.remove('hidden');
+  const inRoomNow = p.isSelf ? Boolean(st.active) : Boolean(st.active && p.inRoom && p.online);
+  const statusText = inRoomNow ? 'In stanza · Online' : p.online ? 'Online' : 'Offline';
+  const statusCls = inRoomNow ? 'is-in' : p.online ? 'is-on' : 'is-off';
+  const hasLeftNote = inRoomNow && (p.id === 'marco' || p.id === 'giulia');
+  let actionHtml = '<button type="button" class="btn st-card-action is-disabled" disabled>Attualmente offline</button>';
+  if (p.isSelf) {
+    actionHtml = `<button type="button" class="btn blue-pri st-card-action" onclick="closeStudyFriendProfile();setView('attivita')">Apri il mio profilo</button>`;
+  } else if (hasLeftNote) {
+    actionHtml = `<button type="button" class="btn blue-pri st-card-action" onclick="jumpToPeerClarification('${p.id}')">Vai al suo chiarimento</button>`;
+  } else if (p.online && !inRoomNow) {
+    actionHtml = `<button type="button" class="btn blue-pri st-card-action" onclick="inviteStudyFriend('${p.id}');openStudyFriendProfile('${p.id}', true)">Invita in stanza</button>`;
+  } else if (inRoomNow) {
+    actionHtml = `<button type="button" class="btn st-card-action is-secondary" onclick="inviteStudyFriend('${p.id}');closeStudyFriendProfile()">Rimuovi dalla stanza</button>`;
+  }
+
+  pop.innerHTML = `
+    <div class="st-card-head">
+      <div class="st-card-av-wrap">
+        <span class="st-card-av is-${p.tone}">${escapeCourseText(p.initial)}${p.online ? '<i class="st-online-dot" aria-hidden="true"></i>' : ''}</span>
+        <div class="st-card-id">
+          <span class="st-card-status ${statusCls}"><i aria-hidden="true"></i>${statusText}</span>
+          <strong>${escapeCourseText(p.name)}</strong>
+          <small>${escapeCourseText(p.handle)} · ${escapeCourseText(p.faculty)}</small>
+        </div>
+      </div>
+      <button type="button" class="st-card-close" aria-label="Chiudi profilo" onclick="closeStudyFriendProfile(true)">✕</button>
+    </div>
+    <div class="st-card-meta">
+      <div><span>Sta studiando</span><b>${escapeCourseText(p.topic)}</b></div>
+      <div><span>Progresso</span><b>${escapeCourseText(p.progress)}</b></div>
+    </div>
+    ${actionHtml}`;
+}
+
+function openStudyFriendProfile(friendId, forceOpen = false) {
+  const st = app.studyTogether;
+  if (!st || !getStudyFriendProfile(friendId)) return;
+  const shouldClose = !forceOpen && !st.popoverOpen && st.profileFriendId === friendId;
+  st.popoverOpen = false;
+  st.profileFriendId = shouldClose ? null : friendId;
+  if (st.profileFriendId) {
+    if (app.noteMenuOpen) toggleNoteMenu(false);
+    if (app.noteStyleMenuOpen) toggleNoteStyleMenu(false);
+    if (app.noteShareMenuOpen) toggleNoteShareMenu(false);
+    const reading = document.getElementById('studioReading');
+    if (reading?.open) reading.open = false;
+    hideExplainSelPop();
+    hideNoteSlashPop();
+  }
+  renderStudyTogetherControls();
+}
+
+function closeStudyFriendProfile(restoreFocus = false) {
+  const st = app.studyTogether;
+  if (!st || !st.profileFriendId) return;
+  const prevId = st.profileFriendId;
+  st.profileFriendId = null;
+  renderStudyTogetherControls();
+  if (restoreFocus) {
+    document.querySelector(`[data-friend-profile-btn="${CSS.escape(prevId)}"]`)?.focus({ preventScroll: true });
+  }
+}
+
+function jumpToPeerClarification(peerId) {
+  const st = app.studyTogether;
+  if (!st) return;
+  st.profileFriendId = null;
+  st.popoverOpen = false;
+  if (peerId === 'giulia') st.giuliaOpen = true;
+  else st.expandedPeerId = peerId;
+  if (app.leftTab !== 'explain') app.leftTab = 'explain';
+  if (window.matchMedia('(max-width: 900px)').matches) setMobilePane('left');
+  renderStudyTogetherControls();
+  renderLeftPane();
+  requestAnimationFrame(() => {
+    const sel = peerId === 'giulia' ? '#leftDocSheet .st-peer-sentence' : '#leftDocSheet .st-clarify-card';
+    const target = document.querySelector(sel) || document.querySelector('#leftDocSheet .para.st-shared-para');
+    if (!target) return;
+    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    target.classList.remove('st-jump-flash');
+    void target.offsetWidth;
+    target.classList.add('st-jump-flash');
+  });
+}
+
+function renderStudyTogetherPopBody() {
+  const st = app.studyTogether;
+  if (!st) return '';
+  const q = (st.search || '').trim().toLowerCase();
+  const twoPeopleSvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 18.2c0-2.8 2.4-4.6 5.5-4.6s5.5 1.8 5.5 4.6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.4.2 4 1.6 4 4.2"/></svg>';
+
+  const startBox = !st.active
+    ? `<div class="st-pop-start-box">
+        <button type="button" class="btn blue-pri st-pop-start-btn" onclick="startStudyTogetherRoom()">${twoPeopleSvg}<span>Avvia stanza condivisa</span></button>
+      </div>`
+    : '';
+
+  const rankOf = (f) => (st.active && f.inRoom && f.online) ? 0 : f.online ? 1 : 2;
+  const sortedFriends = [...st.friends]
+    .filter(f => !q || `${f.name} ${f.handle} ${f.course} ${f.topic || ''} ${f.online ? 'online' : 'offline'}`.toLowerCase().includes(q))
+    .sort((a, b) => rankOf(a) - rankOf(b));
+
+  const friendsHtml = sortedFriends.length
+    ? sortedFriends.map(f => {
+        const subText = f.online ? `Online · ${f.course}` : 'Offline';
+        let actionHtml = '<span class="st-friend-offline">Offline</span>';
+        if (f.online) {
+          if (st.active && f.inRoom) {
+            actionHtml = '<span class="st-friend-badge is-in">In stanza</span>';
+          } else if (f.status === 'invited' && !f.inRoom) {
+            actionHtml = `<button type="button" class="st-friend-btn is-invited" onclick="event.stopPropagation();inviteStudyFriend('${f.id}')">Invitata ✓</button>`;
+          } else {
+            actionHtml = `<button type="button" class="st-friend-btn is-invite" onclick="event.stopPropagation();inviteStudyFriend('${f.id}')">Invita</button>`;
+          }
+        }
+        return `<div class="st-friend-row ${f.online ? '' : 'is-offline'}">
+          <button type="button" class="st-friend-profile-btn" data-friend-profile-btn="${f.id}" onclick="event.stopPropagation();openStudyFriendProfile('${f.id}', true)" title="Vedi profilo di ${escapeCourseText(f.name)}">
+            <span class="st-friend-av is-${f.tone}">${escapeCourseText(f.initial)}<i class="st-friend-dot ${f.online ? 'on' : 'off'}" aria-hidden="true"></i></span>
+            <span class="st-friend-meta">
+              <strong>${escapeCourseText(f.name)}</strong>
+              <small>${escapeCourseText(subText)}</small>
+            </span>
+          </button>
+          ${actionHtml}
+        </div>`;
+      }).join('')
+    : `<div class="st-pop-empty">Nessun amico trovato per «${escapeCourseText(st.search)}»</div>`;
+
+  return `${startBox}<div class="st-friends-list">${friendsHtml}</div>`;
+}
+
+function renderStudyTogetherControls() {
+  const st = app.studyTogether;
+  if (!st) return;
+  const studioEl = document.getElementById('view-studio');
+  if (studioEl) studioEl.setAttribute('data-study-together', st.active ? 'true' : 'false');
+
+  const peers = getStudyRoomPeers();
+  const roomCount = 1 + peers.length;
+  const twoPeopleSvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 18.2c0-2.8 2.4-4.6 5.5-4.6s5.5 1.8 5.5 4.6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.4.2 4 1.6 4 4.2"/></svg>';
+
+  const barEl = document.getElementById('studyTogetherBar');
+  if (barEl) {
+    if (!st.active) {
+      barEl.innerHTML = `<button type="button" class="btn st-solo-btn${st.popoverOpen ? ' is-open' : ''}" id="studyTogetherTriggerBtn" aria-haspopup="dialog" aria-expanded="${Boolean(st.popoverOpen)}" aria-controls="studyTogetherPop" onclick="event.stopPropagation();toggleStudyTogetherPopover()">${twoPeopleSvg}<span>Studia insieme</span></button>`;
+    } else {
+      const lucaName = app.profileName || 'Luca';
+      const lucaInit = (lucaName.trim()[0] || 'L').toUpperCase();
+      barEl.innerHTML = `
+        <div class="st-avatar-stack" aria-label="${roomCount} partecipanti online in stanza">
+          <button type="button" class="st-avatar is-luca" data-friend-profile-btn="luca" data-name="${escapeCourseText(lucaName)} (tu)" title="${escapeCourseText(lucaName)} (tu)" aria-label="Profilo di ${escapeCourseText(lucaName)}" aria-expanded="${st.profileFriendId === 'luca'}" onclick="event.stopPropagation();openStudyFriendProfile('luca')">${escapeCourseText(lucaInit)}<i class="st-online-dot" aria-hidden="true"></i></button>
+          ${peers.map(p => `<button type="button" class="st-avatar is-${p.tone}" data-friend-profile-btn="${p.id}" data-name="${escapeCourseText(p.shortName)}" title="${escapeCourseText(p.name)}" aria-label="Profilo di ${escapeCourseText(p.name)}" aria-expanded="${st.profileFriendId === p.id}" onclick="event.stopPropagation();openStudyFriendProfile('${p.id}')">${escapeCourseText(p.initial)}<i class="st-online-dot" aria-hidden="true"></i></button>`).join('')}
+        </div>
+        <button type="button" class="btn st-invite-btn${st.popoverOpen ? ' is-open' : ''}" id="studyTogetherTriggerBtn" aria-haspopup="dialog" aria-expanded="${Boolean(st.popoverOpen)}" aria-controls="studyTogetherPop" onclick="event.stopPropagation();toggleStudyTogetherPopover()">
+          <span class="st-invite-dot" aria-hidden="true"></span>
+          <span>+ Invita</span>
+        </button>`;
+    }
+  }
+
+  const popEl = document.getElementById('studyTogetherPop');
+  if (popEl) {
+    popEl.classList.toggle('hidden', !st.popoverOpen);
+    const popStatus = document.getElementById('studyTogetherPopStatus');
+    if (popStatus) {
+      popStatus.innerHTML = st.active
+        ? `<span class="st-pop-active-dot" aria-hidden="true"></span><span>${roomCount} online</span>`
+        : '<span class="st-pop-idle-label">Stanza privata</span>';
+    }
+    const searchInput = document.getElementById('studyTogetherSearchInput');
+    if (searchInput && document.activeElement !== searchInput) searchInput.value = st.search || '';
+    const popBody = document.getElementById('studyTogetherPopBody');
+    if (popBody) popBody.innerHTML = renderStudyTogetherPopBody();
+    const footActions = document.getElementById('studyTogetherPopFootActions');
+    if (footActions) {
+      footActions.innerHTML = `
+        <button type="button" class="st-pop-link-btn" onclick="copyStudyTogetherLink()">
+          <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Copia link</span>
+        </button>
+        ${st.active ? '<button type="button" class="st-pop-leave-btn" onclick="leaveStudyTogetherRoom()">Esci</button>' : ''}`;
+    }
+    const footMeta = document.getElementById('studyTogetherPopFootMeta');
+    if (footMeta) footMeta.textContent = `Pool 1/${roomCount} · file docente protetti`;
+  }
+
+  renderStudyFriendCardPop();
+
+  const lockPill = document.getElementById('studioPrivateLockPill');
+  if (lockPill) lockPill.classList.toggle('hidden', !st.active);
+}
+
+function toggleStudyTogetherPopover(force, restoreFocus = false) {
+  const st = app.studyTogether;
+  if (!st) return;
+  st.popoverOpen = typeof force === 'boolean' ? force : !st.popoverOpen;
+  if (st.popoverOpen) {
+    st.profileFriendId = null;
+    if (app.noteMenuOpen) toggleNoteMenu(false);
+    if (app.noteStyleMenuOpen) toggleNoteStyleMenu(false);
+    if (app.noteShareMenuOpen) toggleNoteShareMenu(false);
+    const reading = document.getElementById('studioReading');
+    if (reading?.open) reading.open = false;
+    hideExplainSelPop();
+    hideNoteSlashPop();
+  }
+  renderStudyTogetherControls();
+  if (st.popoverOpen) {
+    requestAnimationFrame(() => document.getElementById('studyTogetherSearchInput')?.focus({ preventScroll: true }));
+  } else if (restoreFocus) {
+    document.getElementById('studyTogetherTriggerBtn')?.focus({ preventScroll: true });
+  }
+}
+
+function startStudyTogetherRoom() {
+  const st = app.studyTogether;
+  if (!st) return;
+  st.active = true;
+  st.friends.forEach(f => {
+    if (f.id === 'marco' || f.id === 'giulia') {
+      f.inRoom = true;
+      f.status = 'in_room';
+    }
+  });
+  renderStudyTogetherControls();
+  renderLeftPane();
+  renderRightPane();
+  updateDemoJson();
+  showToast('Study Together attivo · vista sinistra condivisa');
+}
+
+function leaveStudyTogetherRoom() {
+  const st = app.studyTogether;
+  if (!st) return;
+  st.active = false;
+  st.popoverOpen = false;
+  st.profileFriendId = null;
+  st.expandedPeerId = 'marco';
+  st.giuliaOpen = false;
+  st.friends.forEach(f => {
+    if (f.id === 'marco' || f.id === 'giulia') { f.inRoom = true; f.status = 'in_room'; }
+    else if (f.id === 'matteo') { f.inRoom = false; f.status = 'available'; }
+    else if (f.id === 'sara') { f.inRoom = false; f.status = 'invited'; }
+  });
+  renderStudyTogetherControls();
+  renderLeftPane();
+  renderRightPane();
+  updateDemoJson();
+  showToast('Sei uscito dalla stanza Study Together');
+}
+
+function inviteStudyFriend(id) {
+  const st = app.studyTogether;
+  const f = st?.friends?.find(x => x.id === id);
+  if (!f || !f.online) return;
+  const wasInactive = !st.active;
+  if (wasInactive) {
+    st.active = true;
+    st.friends.forEach(item => {
+      if (item.id === 'marco' || item.id === 'giulia') {
+        item.inRoom = true;
+        item.status = 'in_room';
+      }
+    });
+  }
+  if (f.id === 'marco' || f.id === 'giulia') {
+    f.inRoom = true;
+    f.status = 'in_room';
+    showToast(`Stanza avviata con ${f.shortName} · Pool 1/${getStudyRoomCount()}`);
+  } else if (f.status === 'available') {
+    f.inRoom = true;
+    f.status = 'invited';
+    showToast(`${f.name} invitato · entrato nella stanza (Pool 1/${getStudyRoomCount()})`);
+  } else if (f.status === 'invited' && !f.inRoom) {
+    f.inRoom = true;
+    showToast(`${f.name} si è unita alla stanza (Pool 1/${getStudyRoomCount()})`);
+  } else if (f.inRoom && f.status === 'invited') {
+    f.inRoom = false;
+    f.status = 'available';
+    showToast(`${f.name} rimosso dalla stanza`);
+  }
+  renderStudyTogetherControls();
+  renderLeftPane();
+  if (wasInactive) renderRightPane();
+  updateDemoJson();
+}
+
+function copyStudyTogetherLink() {
+  const course = COURSES_DATA[app.courseId];
+  const slug = slugify(course?.nome || 'corso');
+  const link = `https://tutorai.app/study/${slug}-${app.unitId}?room=luca-st`;
+  navigator.clipboard?.writeText(link).catch(() => {});
+  showToast('Link stanza privata copiato · file docente protetti');
+}
+
+function setStudyTogetherSearch(val) {
+  if (!app.studyTogether) return;
+  app.studyTogether.search = String(val ?? '');
+  const bodyEl = document.getElementById('studyTogetherPopBody');
+  if (bodyEl) bodyEl.innerHTML = renderStudyTogetherPopBody();
+}
+
+function togglePeerClarification(peerId) {
+  const st = app.studyTogether;
+  if (!st || !st.active) return;
+  if (peerId === 'giulia') {
+    st.giuliaOpen = !st.giuliaOpen;
+  } else {
+    st.expandedPeerId = st.expandedPeerId === peerId ? null : peerId;
+  }
+  renderLeftPane();
+}
+
+function addPeerClarificationToNotes(peerId) {
+  const note = getActiveUnitNote();
+  if (!canInsertStudyAsset(note)) {
+    showToast('Torna alla bozza corrente per aggiungere agli appunti');
+    return;
+  }
+  const c = COURSES_DATA[app.courseId];
+  const u = c.units.find(x => x.id === app.unitId) || c.units[0];
+  const peerData = getStudyTogetherPeerData(c, u);
+  const text = peerId === 'giulia' ? peerData.giuliaToNote : peerData.marcoToNote;
+  if (note.noteBlank) {
+    note.noteBlank = false;
+    note.blocks = [];
+  }
+  const previous = note.blocks.at(-1);
+  const block = {
+    id: nextNoteBlockId(),
+    sec: previous?.sec || 'Chiarimenti condivisi',
+    sectionId: previous?.sectionId,
+    kind: 'bullet',
+    origin: 'curated_from_study_together',
+    text
+  };
+  note.blocks.push(block);
+  syncActiveNoteAlias();
+  renderRightPane();
+  showSaveFeedback();
+  if (window.matchMedia('(max-width: 900px)').matches) setMobilePane('right');
+  requestAnimationFrame(() => {
+    const added = document.querySelector(`[data-block-id="${CSS.escape(block.id)}"]`);
+    added?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+  showToast('Chiarimento salvato nei tuoi appunti privati');
+}
+
+function openPeerFollowUp(peerId) {
+  const c = COURSES_DATA[app.courseId];
+  const u = c.units.find(x => x.id === app.unitId) || c.units[0];
+  const peerData = getStudyTogetherPeerData(c, u);
+  const pid = peerData.targetPid;
+  const anchorEl = document.querySelector(`#leftDocSheet .st-clarify-card`)
+    || document.querySelector(`#leftDocSheet .para[data-para-id="${CSS.escape(pid)}"]`)
+    || document.getElementById('leftDocSheet');
+  const paraEl = document.querySelector(`#leftDocSheet .para[data-para-id="${CSS.escape(pid)}"]`);
+  const rect = anchorEl?.getBoundingClientRect();
+  if (!rect) return;
+  lastExplainSelAt = Date.now();
+  positionExplainSelPop(rect, pid, peerData.marcoSnippet, {
+    viaButton: true,
+    sourceFile: paraEl?.dataset.sourceFile || u.src || '',
+    pageNum: Number(paraEl?.dataset.pageNum || 6)
+  });
+  requestAnimationFrame(() => {
+    const inp = document.getElementById('explainSelInput');
+    if (inp) {
+      inp.placeholder = peerId === 'marco' ? 'Chiedi altro sul dubbio di Marco...' : 'Fai una domanda sul passaggio';
+      inp.focus({ preventScroll: true });
+    }
+  });
+}
+
 function renderLeftPane() {
   const c = COURSES_DATA[app.courseId];
   const u = c.units.find(x => x.id === app.unitId) || c.units[0];
@@ -7233,6 +7730,7 @@ function renderLeftPane() {
     srcBtn.textContent = app.showStudioSources ? 'Nascondi fonti' : 'Mostra fonti';
   }
   applyStudyReadingPreferences();
+  renderStudyTogetherControls();
   const sheet = document.getElementById('leftDocSheet');
   const isLamport = app.courseId === 'sistemi' && u.id === 'u13';
   const activeNote = getActiveUnitNote();
@@ -7359,6 +7857,7 @@ function renderLeftPane() {
       ${formula}
       ${app.depth !== 'sintesi' ? renderStudyTransfer('diagram', 'diagram-box', renderStudioDiagram(diagram, u.num), STUDY_DIAGRAMS[diagram]?.title || 'Schema concettuale') : ''}
       ${renderPara('p-custom-' + u.id, paragraph, unitFile, 1, unitFile)}
+      ${renderPeerLowerNoteBlock(c, u, `<p class="studio-rule-reminder">${escapeCourseText(stepLabels[0] || '')}</p>`)}
       ${renderStudioWritingAid(writingMode, stepLabels, example, c, u, false)}
       ${app.depth === 'completa' && !['diretta', 'passaggi'].includes(writingMode) ? `<div class="code-block"><span class="cm"># Traccia di ragionamento (${u.short})</span>\n${stepLabels.join('\n')}</div>` : ''}
       ${nextUnitFooter}`;
@@ -7386,7 +7885,7 @@ function renderLeftPane() {
     `, showCounterexample ? 'Diagramma · Controesempio concorrente' : 'Diagramma interattivo') : ''}
     ${renderPara('p-causa', writingMode === 'diretta' ? 'La causalità impone l’ordine dei timestamp: $a \\to b$ implica $C(a) < C(b)$.' : 'Se $a$ avviene causalmente prima di $b$ <span class="math-nowrap">($a \\to b$)</span>, allora i timestamp logici soddisfano sempre $C(a) < C(b)$.', 'Slide p. 12', 12)}
     ${renderPara('p-viceversa', writingMode === 'diretta' ? 'Un timestamp minore non prova la causalità. Senza una catena di messaggi, gli eventi possono essere concorrenti.' : 'Non vale però l\'implicazione inversa: osservare $C(a) < C(b)$ non dimostra che $a \\to b$, perché due eventi privi di messaggi possono essere concorrenti <span class="math-nowrap">($a \\parallel b$)</span>.', 'Dispensa p. 6', 6, c.units.find(unit => unit.id === 'u12')?.src)}
-    <p class="studio-rule-reminder">A ogni evento interno su $P_i$, il contatore avanza di uno: $C_i \\leftarrow C_i + 1$.</p>
+    ${renderPeerLowerNoteBlock(c, u, '<p class="studio-rule-reminder">A ogni evento interno su $P_i$, il contatore avanza di uno: $C_i \\leftarrow C_i + 1$.</p>')}
     ${renderStudioWritingAid(writingMode, ['Aumenta il contatore locale quando avviene un evento.', 'Alla ricezione, prendi il massimo tra contatore locale e timestamp del messaggio, poi aggiungi uno.', 'Per stabilire la causalità, controlla se gli eventi sono collegati da una catena di messaggi.'], 'Se ricevi un messaggio con timestamp $5$ quando il contatore locale è $3$, il nuovo contatore vale $\\max(3,5)+1=6$.', c, u, true)}
     ${app.depth === 'completa' && !['diretta', 'passaggi'].includes(writingMode) ? `<div class="code-block"><span class="cm"># Regola di aggiornamento alla ricezione di (msg, ts_msg)</span>\n<span class="kw">function</span> onReceive(msg, ts_msg) {\n  clock = Math.max(clock, ts_msg) + 1;\n}</div>` : ''}
     ${nextUnitFooter}`;
@@ -7437,12 +7936,86 @@ function renderClarificationChip(pid) {
   return compare + chip;
 }
 
+function renderPeerClarificationCard(course, unit, pid) {
+  const st = app.studyTogether;
+  if (!st?.active) return '';
+  const peerData = getStudyTogetherPeerData(course, unit);
+  if (pid !== peerData.targetPid) return '';
+  const roomCount = getStudyRoomCount();
+  if (st.expandedPeerId !== 'marco') {
+    return `<div class="st-clarify-collapsed">
+      <button type="button" class="st-peer-note-pill is-indigo" aria-expanded="false" onclick="togglePeerClarification('marco')">
+        <span class="st-peer-dot is-indigo" aria-hidden="true"></span>
+        <span>M · 1 chiarimento</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+    </div>`;
+  }
+  return `
+    <aside class="st-clarify-card" aria-label="Chiarimento condiviso di Marco">
+      <div class="st-clarify-head">
+        <div class="st-clarify-who-wrap">
+          <button type="button" class="st-avatar-sm is-indigo st-peer-av-btn" data-friend-profile-btn="marco" title="Profilo di Marco R." aria-label="Profilo di Marco R." onclick="event.stopPropagation();openStudyFriendProfile('marco', true)">M</button>
+          <button type="button" class="st-clarify-who" onclick="togglePeerClarification('marco')" title="Comprimi chiarimento">
+            <span><b>Marco</b> ha chiesto</span>
+            <span class="st-clarify-chev" aria-hidden="true">▴</span>
+          </button>
+        </div>
+        <span class="st-pool-badge">Condiviso · 1/${roomCount} pool</span>
+      </div>
+      <p class="st-clarify-q">${peerData.marcoQuestion}</p>
+      <div class="st-clarify-answer">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" class="st-clarify-spk" aria-hidden="true"><path d="M8 1.5l1.3 3.7L13 6.5l-3.7 1.3L8 11.5 6.7 7.8 3 6.5l3.7-1.3z" fill="currentColor"/></svg>
+        <div>${peerData.marcoAnswer}</div>
+      </div>
+      <div class="st-clarify-actions">
+        <button type="button" class="st-clarify-add-btn" onclick="addPeerClarificationToNotes('marco')">+ Negli appunti</button>
+        <button type="button" class="st-clarify-ask-btn" onclick="openPeerFollowUp('marco')">Chiedi altro</button>
+      </div>
+    </aside>`;
+}
+
+function renderPeerLowerNoteBlock(course, unit, defaultHtml) {
+  const st = app.studyTogether;
+  if (!st?.active) return defaultHtml;
+  const peerData = getStudyTogetherPeerData(course, unit);
+  const isLamport = course?.id === 'sistemi' && unit?.id === 'u13';
+  const sentenceHtml = isLamport
+    ? '<p class="studio-rule-reminder">Per catturare esattamente causalità e concorrenza si introducono infine gli <b>orologi vettoriali</b> (oltre $C_i \\leftarrow C_i + 1$).</p>'
+    : defaultHtml;
+  return `
+    <div class="st-peer-sentence ${st.giuliaOpen ? 'is-open' : ''}">
+      ${sentenceHtml}
+      <button type="button" class="st-peer-note-pill is-coral" aria-expanded="${Boolean(st.giuliaOpen)}" onclick="togglePeerClarification('giulia')">
+        <span class="st-peer-dot is-coral" aria-hidden="true"></span>
+        <span>G · 1 nota</span>
+        <span class="st-peer-chev" aria-hidden="true">${st.giuliaOpen ? '▴' : '▾'}</span>
+      </button>
+      ${st.giuliaOpen ? `
+        <div class="st-peer-note-body">
+          <div class="st-peer-note-head">
+            <button type="button" class="st-avatar-sm is-coral st-peer-av-btn" data-friend-profile-btn="giulia" title="Profilo di Giulia S." aria-label="Profilo di Giulia S." onclick="event.stopPropagation();openStudyFriendProfile('giulia', true)">G</button>
+            <button type="button" class="st-peer-note-who" onclick="event.stopPropagation();openStudyFriendProfile('giulia', true)"><b>Giulia</b> · nota condivisa</button>
+            <button type="button" class="st-clarify-add-btn is-sm" onclick="addPeerClarificationToNotes('giulia')">+ Negli appunti</button>
+          </div>
+          <p>${peerData.giuliaNote}</p>
+        </div>` : ''}
+    </div>`;
+}
+
 function renderPara(pid, text, citeLabel, pageNum, sourceFile = '') {
   const citation = app.showStudioSources ? renderStudySource(citeLabel, sourceFile, pageNum) : '';
+  const c = COURSES_DATA[app.courseId];
+  const u = c?.units?.find(x => x.id === app.unitId) || c?.units?.[0];
+  const st = app.studyTogether;
+  const peerData = st?.active && c && u ? getStudyTogetherPeerData(c, u) : null;
+  const isPeerShared = Boolean(peerData && pid === peerData.targetPid);
   return `
-    <div class="para" data-para-id="${pid}" data-source-file="${escapeCourseText(sourceFile)}" data-page-num="${pageNum}">
+    <div class="para${isPeerShared ? ' st-shared-para' : ''}" data-para-id="${pid}" data-source-file="${escapeCourseText(sourceFile)}" data-page-num="${pageNum}">
+      ${isPeerShared ? `<button type="button" class="st-margin-avatar is-indigo" data-friend-profile-btn="marco" data-name="Marco R." title="Profilo di Marco R." aria-label="Profilo di Marco R." onclick="event.stopPropagation();openStudyFriendProfile('marco', true)">M</button>` : ''}
       <p>${text}${citation}<button type="button" class="para-act" onclick="event.stopPropagation();openParaAskFromButton('${pid}', this)">Chiedi al tutor</button></p>
     </div>
+    ${isPeerShared ? renderPeerClarificationCard(c, u, pid) : ''}
     ${renderClarificationChip(pid)}`;
 }
 
@@ -7451,14 +8024,14 @@ function renderPara(pid, text, citeLabel, pageNum, sourceFile = '') {
    ============================================================================ */
 function toggleNoteMenu(force) {
   app.noteMenuOpen = typeof force === 'boolean' ? force : !app.noteMenuOpen;
-  if (app.noteMenuOpen) { toggleNoteStyleMenu(false); toggleNoteShareMenu(false); }
+  if (app.noteMenuOpen) { toggleNoteStyleMenu(false); toggleNoteShareMenu(false); if (app.studyTogether?.popoverOpen) toggleStudyTogetherPopover(false); }
   document.getElementById('noteMenuPop').classList.toggle('hidden', !app.noteMenuOpen);
   document.getElementById('noteMenuButton').setAttribute('aria-expanded', String(app.noteMenuOpen));
 }
 
 function toggleNoteStyleMenu(force, restoreFocus = false) {
   app.noteStyleMenuOpen = typeof force === 'boolean' ? force : !app.noteStyleMenuOpen;
-  if (app.noteStyleMenuOpen) { toggleNoteMenu(false); toggleNoteShareMenu(false); }
+  if (app.noteStyleMenuOpen) { toggleNoteMenu(false); toggleNoteShareMenu(false); if (app.studyTogether?.popoverOpen) toggleStudyTogetherPopover(false); }
   const popover = document.getElementById('noteStylePop');
   const trigger = document.getElementById('noteStyleButton');
   popover.classList.toggle('hidden', !app.noteStyleMenuOpen);
@@ -7469,7 +8042,7 @@ function toggleNoteStyleMenu(force, restoreFocus = false) {
 
 function toggleNoteShareMenu(force) {
   app.noteShareMenuOpen = typeof force === 'boolean' ? force : !app.noteShareMenuOpen;
-  if (app.noteShareMenuOpen) { toggleNoteMenu(false); toggleNoteStyleMenu(false); }
+  if (app.noteShareMenuOpen) { toggleNoteMenu(false); toggleNoteStyleMenu(false); if (app.studyTogether?.popoverOpen) toggleStudyTogetherPopover(false); }
   const pop = document.getElementById('noteSharePop');
   if (pop) pop.classList.toggle('hidden', !app.noteShareMenuOpen);
   document.getElementById('noteShareButton')?.setAttribute('aria-expanded', String(app.noteShareMenuOpen));
@@ -7753,6 +8326,7 @@ function renderNoteFlowMath(flow, skipLine = null) {
 const NOTE_SLASH_COMMANDS = [
   { id: 'heading', icon: 'H2', title: 'Nuova sezione', hint: 'Intestazione H2', kind: 'heading' },
   { id: 'bullet', icon: '•', title: 'Elenco puntato', hint: 'Lista a punti (- )', kind: 'bullet' },
+  { id: 'dubbio', icon: '?', title: 'Dubbio', hint: 'Blocco personale da chiarire', kind: 'dubbio' },
   { id: 'quote', icon: '❝', title: 'Citazione / Nota', hint: 'Blocco evidenziato (> )', kind: 'quote' },
   { id: 'formula', icon: 'Σ', title: 'Formula LaTeX', hint: 'Equazione matematica ($$)', kind: 'formula' },
   { id: 'code', icon: '</>', title: 'Blocco codice', hint: 'Pseudocodice (```)', kind: 'code' },
@@ -7784,11 +8358,16 @@ function showNoteSlashPop(flow, line, query = '') {
     targetLine: line,
     items
   };
-  pop.innerHTML = items.map((item, idx) => `
-    <button type="button" role="option" class="note-slash-opt${idx === noteSlashState.activeIdx ? ' is-active' : ''}" aria-selected="${idx === noteSlashState.activeIdx}" onclick="applyNoteSlashAction('${item.id}')">
+  pop.innerHTML = items.map((item, idx) => {
+    const hint = item.id === 'dubbio' && app.studyTogether?.active
+      ? 'Personale · non condiviso con la stanza'
+      : item.hint;
+    return `
+    <button type="button" role="option" class="note-slash-opt${idx === noteSlashState.activeIdx ? ' is-active' : ''}${item.id === 'dubbio' ? ' is-dubbio' : ''}" aria-selected="${idx === noteSlashState.activeIdx}" onclick="applyNoteSlashAction('${item.id}')">
       <span class="note-slash-ico">${item.icon}</span>
-      <span class="note-slash-copy"><strong>${item.title}</strong><small>${item.hint}</small></span>
-    </button>`).join('');
+      <span class="note-slash-copy"><strong>${item.title}</strong><small>${hint}</small></span>
+    </button>`;
+  }).join('');
   const rect = line.getBoundingClientRect();
   pop.classList.remove('hidden');
   const popH = pop.offsetHeight || 240;
@@ -7839,9 +8418,15 @@ function applyNoteSlashAction(id) {
   targetLine.innerHTML = '<br>';
   targetLine.dataset.kind = id;
   targetLine.classList.toggle('note-edit-code', id === 'code');
+  const noteObj = findEditableNote(flow);
+  if (noteObj) {
+    noteObj.noteBlank = false;
+    flow.closest('.note-page')?.classList.remove('is-empty');
+  }
   setNoteCaret(targetLine, false);
   updateNoteFlow(flow);
   rememberNoteCursor(flow);
+  if (id === 'dubbio' && noteObj) renderNoteFooter(noteObj, 'write');
 }
 
 function handleNoteScrollClick(event) {
@@ -7851,7 +8436,7 @@ function handleNoteScrollClick(event) {
   if (!flow || !note) return;
   hideNoteSlashPop();
   let last = [...flow.children].reverse().find(el => el.classList.contains('note-block'));
-  const needFresh = !last || ['formula', 'code'].includes(last.dataset.kind);
+  const needFresh = !last || ['formula', 'code', 'dubbio'].includes(last.dataset.kind);
   if (needFresh) {
     const tail = document.createElement('div');
     tail.className = 'note-block';
@@ -7919,7 +8504,7 @@ function handleNoteMathKeydown(event) {
       r.setEnd(selection.focusNode, selection.focusOffset);
       return r.toString().length === 0;
     })() : false;
-    if (line && ['bullet', 'quote', 'formula', 'code'].includes(kind) && (atStart && beforeRange || !line.textContent.trim())) {
+    if (line && ['bullet', 'quote', 'dubbio', 'formula', 'code'].includes(kind) && (atStart && beforeRange || !line.textContent.trim())) {
       event.preventDefault();
       line.dataset.kind = 'paragraph';
       line.classList.remove('note-edit-code');
@@ -7981,6 +8566,25 @@ function prepareNoteFlowInput(event) {
   if (['formula', 'code'].includes(line?.dataset.kind)) {
     event.preventDefault();
     document.execCommand('insertLineBreak');
+  } else if (line?.dataset.kind === 'dubbio') {
+    event.preventDefault();
+    if (!line.textContent.trim()) {
+      line.dataset.kind = 'paragraph';
+      updateNoteFlow(flow);
+    } else {
+      const para = document.createElement('div');
+      para.className = 'note-block';
+      para.dataset.kind = 'paragraph';
+      const tailRange = document.createRange();
+      tailRange.setStart(selection.focusNode, selection.focusOffset);
+      tailRange.setEnd(line, line.childNodes.length);
+      const extracted = tailRange.extractContents();
+      if (extracted.textContent.trim()) para.append(extracted);
+      else para.innerHTML = '<br>';
+      line.after(para);
+      setNoteCaret(para, false);
+      updateNoteFlow(flow);
+    }
   } else if (['bullet', 'quote'].includes(line?.dataset.kind) && !line.textContent.trim()) {
     event.preventDefault();
     line.dataset.kind = 'paragraph';
@@ -8119,7 +8723,7 @@ function updateNoteFlow(flow, inputType) {
       continue;
     }
     const domKind = el.dataset.kind;
-    const kind = ['bullet', 'quote', 'formula', 'code', 'paragraph'].includes(domKind)
+    const kind = ['bullet', 'quote', 'dubbio', 'formula', 'code', 'paragraph'].includes(domKind)
       ? domKind
       : (previous && previous.kind !== 'bullet' ? previous.kind || 'paragraph' : 'paragraph');
     const content = readNoteBlock(el);
@@ -8472,6 +9076,7 @@ function serializeNoteBlockMarkdown(block) {
   if (block.kind === 'formula') return noteFormula(block.text);
   if (block.kind === 'code') return '\`\`\`\n' + block.text + '\n\`\`\`';
   if (block.kind === 'bullet') return '- ' + block.text.replace(/\n/g, '\n  ');
+  if (block.kind === 'dubbio') return '> **[DUBBIO]** ' + block.text.replace(/\n/g, '\n> ');
   if (block.kind === 'quote') return '> ' + block.text.replace(/\n/g, '\n> ');
   if (block.studyKind !== 'diagram') return block.text;
   const topic = STUDY_DIAGRAMS[block.diagram];
@@ -8493,7 +9098,10 @@ function startNoteReview(blockId) {
   if (!canInsertStudyAsset(un)) return;
   const reviewable = un.blocks.filter(block => !block.studyKind && block.text.trim());
   if (un.noteBlank || !reviewable.length) { showToast('Scrivi qualche riga nei tuoi appunti prima di verificare'); return; }
-  const target = reviewable.find(block => block.id === blockId) || reviewable.find(block => block.isTargetErr) || reviewable.at(-1);
+  const target = reviewable.find(block => block.id === blockId)
+    || reviewable.find(block => block.kind === 'dubbio')
+    || reviewable.find(block => block.isTargetErr)
+    || reviewable.at(-1);
   un.reviewBlockId = target.id;
   const example = un.reviewExample;
   un.reviewManual = target.id !== example?.id || target.text !== example.text;
@@ -8676,7 +9284,7 @@ function renderRightPane() {
     }).join('')
   ).join('');
   const lastBlock = blocks.at(-1);
-  const tail = !empty && (lastBlock?.studyKind || lastBlock?.isTargetErr || ['formula', 'code'].includes(lastBlock?.kind))
+  const tail = !empty && (lastBlock?.studyKind || lastBlock?.isTargetErr || ['formula', 'code', 'dubbio'].includes(lastBlock?.kind))
     ? '<div class="note-block" data-note-tail><br></div>' : '';
   scrollEl.innerHTML = `<div class="note-page ${empty ? 'is-empty' : ''}${marginThread ? ' has-rev-spine' : ''}" data-note-key="${escapeCourseText(app.courseId + ':' + app.unitId)}">
     ${marginThread}
@@ -8916,6 +9524,12 @@ function startRipassoSessionFor(courseId, unitId, format = 'mcq', reminderId = n
   const cid = COURSES_DATA[courseId] ? courseId : app.courseId;
   const c = COURSES_DATA[cid];
   const uid = (c.units.find(x => x.id === unitId) || c.units.find(x => x.stato === 'da_ripassare') || c.units[0]).id;
+  if (app.studyTogether?.active) {
+    app.studyTogether.active = false;
+    app.studyTogether.popoverOpen = false;
+    app.studyTogether.profileFriendId = null;
+    showToast('Study Together sospeso durante la verifica senza aiuti');
+  }
   app.ripassoSessionCourseId = cid;
   app.ripassoSessionUnitId = uid;
   app.ripassoSessionReminderId = reminderId;
@@ -10801,6 +11415,7 @@ function updateDemoJson() {
     corso: { id: app.courseId, percorso: COURSES_DATA[app.courseId].percorso, unita: COURSES_DATA[app.courseId].units.length },
     unita: app.unitId,
     appunto: { versione: app.version, parole: app.wordCount, fase: app.rightPhase, diff: app.diffStatus },
+    study_together: { attiva: Boolean(app.studyTogether?.active), partecipanti: getStudyRoomCount() },
     padronanza: mList.map(m => ({ concetto: m.name, stato: m.stato }))
   }, null, 2);
 }
@@ -10808,6 +11423,7 @@ function updateDemoJson() {
 function renderAll() {
   syncActiveNoteAlias();
   renderSidebar();
+  renderStudyTogetherControls();
   renderHomeView();
   renderCourseDetailView();
   renderLeftPane();
@@ -10843,6 +11459,12 @@ document.addEventListener('click', event => {
   if (app.noteStyleMenuOpen) toggleNoteStyleMenu(false);
   if (app.noteShareMenuOpen) toggleNoteShareMenu(false);
   if (app.sbCourseMenuOpen) toggleSidebarCourseMenu(false);
+  if (app.studyTogether?.popoverOpen && !event.target.closest?.('#studyTogetherPop') && !event.target.closest?.('#studyTogetherTriggerBtn')) {
+    toggleStudyTogetherPopover(false);
+  }
+  if (app.studyTogether?.profileFriendId && !event.target.closest?.('#studyFriendCardPop') && !event.target.closest?.('[data-friend-profile-btn]')) {
+    closeStudyFriendProfile();
+  }
   if (!event.target.closest?.('#noteSlashPop')) hideNoteSlashPop();
   if (!event.target.closest?.('#noteScrollArea') && !event.target.closest?.('#noteSelectionPop')) hideNoteSelectionPop();
   if (Date.now() - lastExplainSelAt > 240 && !event.target.closest?.('#explainSelPop') && !event.target.closest?.('.para-act')) {
@@ -10876,6 +11498,16 @@ document.addEventListener('keydown', e => {
     if (app.noteStyleMenuOpen) {
       e.preventDefault();
       toggleNoteStyleMenu(false, true);
+      return;
+    }
+    if (app.studyTogether?.popoverOpen) {
+      e.preventDefault();
+      toggleStudyTogetherPopover(false, true);
+      return;
+    }
+    if (app.studyTogether?.profileFriendId) {
+      e.preventDefault();
+      closeStudyFriendProfile(true);
       return;
     }
     const insert = document.getElementById('noteInsert');

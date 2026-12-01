@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <title>TutorAI · Studio — Study Together (Vista condivisa + Appunti privati + Invita)</title>
+  <defs>
+    <style>
+      .sans{font-family:Inter,'Segoe UI',system-ui,sans-serif}
+      .serif{font-family:Newsreader,'Source Serif 4',Georgia,serif}
+      .mono{font-family:'JetBrains Mono',Consolas,monospace}
+      .it{font-style:italic}
+    </style>
+    <linearGradient id="cobalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b86ff"/>
+      <stop offset=".55" stop-color="#1565f2"/>
+      <stop offset="1" stop-color="#0b4fd6"/>
+    </linearGradient>
+    <linearGradient id="cobaltH" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b86ff"/>
+      <stop offset="1" stop-color="#0b4fd6"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#48c788"/>
+      <stop offset="1" stop-color="#248a5c"/>
+    </linearGradient>
+    <linearGradient id="studyPillBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#edf9f2"/>
+      <stop offset="1" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="formulaBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eaf2ff"/>
+      <stop offset="1" stop-color="#f6f9ff"/>
+    </linearGradient>
+    <linearGradient id="amberHl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fdf0cc"/>
+      <stop offset="1" stop-color="#fef7e6" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="indigoHl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eef2ff"/>
+      <stop offset="1" stop-color="#f5f7ff"/>
+    </linearGradient>
+    <pattern id="dotsLight" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#c7d0e0"/>
+    </pattern>
+    <pattern id="dotsWarm" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#ddd5c4"/>
+    </pattern>
+    <pattern id="dotsCobalt" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#ffffff" fill-opacity=".22"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1b2a4a" flood-opacity=".08"/>
+    </filter>
+    <filter id="shadowPop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1b2a4a" flood-opacity=".12"/>
+    </filter>
+    <filter id="shadowSm" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a4a" flood-opacity=".07"/>
+    </filter>
+    <filter id="shadowRail" x="-20%" y="-5%" width="140%" height="110%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0b4fd6" flood-opacity=".22"/>
+    </filter>
+    <path id="spk" d="M0,-8 C1,-2 2,-1 8,0 C2,1 1,2 0,8 C-1,2 -2,1 -8,0 C-2,-1 -1,-2 0,-8Z"/>
+    <clipPath id="shellClip"><rect x="120" y="16" width="1304" height="868" rx="28"/></clipPath>
+    <clipPath id="railClip"><rect x="16" y="16" width="88" height="868" rx="30"/></clipPath>
+    <marker id="arrEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#248a5c"/>
+    </marker>
+    <marker id="arrCo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1565f2"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1440" height="900" fill="#eceef3"/>
+
+  <!-- ================= LEFT FLOWING WAVE RAIL ================= -->
+  <g id="rail">
+    <rect x="16" y="16" width="88" height="868" rx="30" fill="url(#cobalt)" filter="url(#shadowRail)"/>
+    <g clip-path="url(#railClip)">
+      <rect x="16" y="16" width="88" height="868" fill="url(#dotsCobalt)"/>
+      <path d="M16,420 C50,380 70,470 104,430 L104,884 L16,884 Z" fill="#ffffff" fill-opacity=".06"/>
+      <path d="M16,560 C46,520 76,610 104,570 L104,884 L16,884 Z" fill="#ffffff" fill-opacity=".05"/>
+      <path d="M16,250 C40,230 80,290 104,260" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5"/>
+    </g>
+    <!-- brand tile -->
+    <g id="brand">
+      <rect x="28" y="28" width="64" height="64" rx="20" fill="#ffffff"/>
+      <g transform="translate(60 61) rotate(-10)">
+        <rect x="-15" y="-17" width="28" height="34" rx="6" fill="url(#cobaltH)"/>
+        <rect x="-15" y="-17" width="6" height="34" rx="3" fill="#0b4fd6"/>
+        <line x1="-4" y1="-8" x2="8" y2="-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <line x1="-4" y1="-1" x2="8" y2="-1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"/>
+      </g>
+      <use href="#spk" transform="translate(79 41) scale(.85)" fill="#48c788"/>
+      <circle cx="74" cy="78" r="7" fill="#48c788" stroke="#fff" stroke-width="2"/>
+      <path d="M71,78 l2,2 l4,-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- tabs -->
+    <g id="tabs" class="sans" font-size="11" font-weight="600" text-anchor="middle">
+      <!-- Corsi -->
+      <g fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.7">
+        <rect x="51" y="118" width="7" height="7" rx="2"/><rect x="62" y="118" width="7" height="7" rx="2"/>
+        <rect x="51" y="129" width="7" height="7" rx="2"/><rect x="62" y="129" width="7" height="7" rx="2"/>
+      </g>
+      <text x="60" y="154" fill="#ffffff" fill-opacity=".85">Corsi</text>
+      <!-- Studio (active) -->
+      <rect x="26" y="172" width="68" height="64" rx="20" fill="#ffffff" filter="url(#shadowSm)"/>
+      <rect x="51" y="184" width="18" height="20" rx="4" fill="none" stroke="#1565f2" stroke-width="1.8"/>
+      <rect x="51" y="184" width="8" height="20" rx="3" fill="#1565f2"/>
+      <text x="60" y="224" fill="#1565f2" font-weight="700">Studio</text>
+      <!-- Ripasso -->
+      <circle cx="60" cy="268" r="9" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.7"/>
+      <path d="M56,268 l3,3 l5,-6" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="70" cy="259" r="4" fill="#ffc24a" stroke="#1d6df5" stroke-width="1.5"/>
+      <text x="60" y="294" fill="#ffffff" fill-opacity=".85">Ripasso</text>
+      <!-- Archivio -->
+      <path d="M50,330 h7 l2,3 h11 v12 a2,2 0 0 1 -2,2 h-16 a2,2 0 0 1 -2,-2 z" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.7" stroke-linejoin="round"/>
+      <text x="60" y="364" fill="#ffffff" fill-opacity=".85">Archivio</text>
+    </g>
+    <!-- theme switcher -->
+    <g id="theme">
+      <rect x="36" y="688" width="48" height="126" rx="24" fill="#ffffff" fill-opacity=".16"/>
+      <circle cx="60" cy="712" r="18" fill="#ffffff"/>
+      <circle cx="60" cy="712" r="4.5" fill="none" stroke="#1565f2" stroke-width="1.7"/>
+      <g stroke="#1565f2" stroke-width="1.6" stroke-linecap="round">
+        <line x1="60" y1="702" x2="60" y2="704"/><line x1="60" y1="720" x2="60" y2="722"/>
+        <line x1="50" y1="712" x2="52" y2="712"/><line x1="68" y1="712" x2="70" y2="712"/>
+      </g>
+      <rect x="54" y="744" width="12" height="15" rx="2.5" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6"/>
+      <line x1="57" y1="749" x2="63" y2="749" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.4"/>
+      <path d="M64,783 a9,9 0 1 1 -9,-10 a7,7 0 0 0 9,10 z" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <!-- avatar -->
+    <g id="avatar">
+      <circle cx="60" cy="840" r="19" fill="#ffffff"/>
+      <circle cx="60" cy="840" r="15" fill="#248a5c"/>
+      <text x="60" y="845.5" class="serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">L</text>
+      <text x="60" y="874" class="sans" font-size="10.5" font-weight="600" fill="#ffffff" fill-opacity=".85" text-anchor="middle">Profilo</text>
+    </g>
+  </g>
+
+  <!-- ================= MAIN SHELL ================= -->
+  <rect x="120" y="16" width="1304" height="868" rx="28" fill="#ffffff" filter="url(#shadow)"/>
+  <g clip-path="url(#shellClip)">
+
+    <!-- TOPBAR (COLLABORATIVE) -->
+    <g id="topbar" class="sans">
+      <rect x="120" y="16" width="1304" height="60" fill="#ffffff"/>
+      <line x1="120" y1="76" x2="1424" y2="76" stroke="#e2e2e6"/>
+      <!-- Indice pill -->
+      <rect x="144" y="30" width="88" height="32" rx="16" fill="#ffffff" stroke="#e2e2e6"/>
+      <g stroke="#4b4b52" stroke-width="1.6" stroke-linecap="round">
+        <line x1="162" y1="41" x2="172" y2="41"/><line x1="162" y1="46" x2="172" y2="46"/><line x1="162" y1="51" x2="172" y2="51"/>
+      </g>
+      <circle cx="159" cy="41" r=".9" fill="#4b4b52"/>
+      <text x="180" y="50.5" font-size="13" font-weight="600" fill="#141416">Indice</text>
+      <!-- Breadcrumb -->
+      <text x="248" y="50.5" font-size="13.5" font-weight="500" fill="#1565f2">Sistemi Distribuiti</text>
+      <path d="M376,41 l5,5 l-5,5" fill="none" stroke="#8a8a92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="392" y="50.5" font-size="13.5" font-weight="700" fill="#141416">1.3 Orologi Logici di Lamport</text>
+
+      <!-- Study Together · 3 online pill -->
+      <rect x="634" y="31" width="194" height="30" rx="15" fill="url(#studyPillBg)" stroke="#bfe8d1"/>
+      <circle cx="651" cy="46" r="6.5" fill="#48c788" fill-opacity=".22"/>
+      <circle cx="651" cy="46" r="3.5" fill="#48c788"/>
+      <text x="663" y="50" font-size="12" font-weight="600" fill="#1d7a50">Study Together <tspan fill="#6b7280" font-weight="500">· 3 online</tspan></text>
+
+      <!-- Topbar right: Avatar stack + Pool 1/3 + Invita (active) -->
+      <g id="presence-stack">
+        <!-- L (emerald) -->
+        <circle cx="1114" cy="46" r="14" fill="#248a5c" stroke="#ffffff" stroke-width="2.2"/>
+        <text x="1114" y="50.5" class="serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">L</text>
+        <!-- M (indigo) -->
+        <circle cx="1138" cy="46" r="14" fill="#6366f1" stroke="#ffffff" stroke-width="2.2"/>
+        <text x="1138" y="50.5" class="serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">M</text>
+        <!-- G (coral) -->
+        <circle cx="1162" cy="46" r="14" fill="#e05263" stroke="#ffffff" stroke-width="2.2"/>
+        <text x="1162" y="50.5" class="serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">G</text>
+        <!-- Online dots drawn on top layer so none are clipped -->
+        <circle cx="1124" cy="56" r="3.6" fill="#48c788" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="1148" cy="56" r="3.6" fill="#48c788" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="1172" cy="56" r="3.6" fill="#48c788" stroke="#ffffff" stroke-width="1.5"/>
+      </g>
+
+      <!-- Pool 1/3 pill -->
+      <rect x="1188" y="32" width="90" height="28" rx="14" fill="#f4f6fb" stroke="#e2e6ef"/>
+      <use href="#spk" transform="translate(1204 46) scale(.52)" fill="#1565f2"/>
+      <text x="1216" y="50" font-size="11.5" font-weight="600" fill="#4b4b52">Pool <tspan class="mono" fill="#1565f2" font-weight="700">1/3</tspan></text>
+
+      <!-- Invita button (active/open state) -->
+      <rect x="1290" y="30" width="110" height="32" rx="16" fill="url(#cobaltH)" filter="url(#shadowSm)"/>
+      <!-- two-people icon -->
+      <g fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="1313" cy="42.5" r="3.2"/>
+        <path d="M1307,52 c0,-3 2.5,-4.8 6,-4.8 c3.5,0 6,1.8 6,4.8"/>
+        <circle cx="1322.5" cy="43.5" r="2.5"/>
+        <path d="M1322,47.8 c2.6,.2 4.5,1.6 4.5,4.2"/>
+      </g>
+      <text x="1335" y="50.5" font-size="12.5" font-weight="700" fill="#ffffff">Invita</text>
+      <path d="M1378,48 l3.5,-3.5 l3.5,3.5" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- ================= LEFT PANE · SHARED VIEW (Condiviso · 3) ================= -->
+    <g id="left-pane">
+      <!-- Header -->
+      <g class="sans">
+        <rect x="144" y="92" width="206" height="38" rx="19" fill="#f2f3f6"/>
+        <rect x="148" y="96" width="114" height="30" rx="15" fill="#ffffff" filter="url(#shadowSm)"/>
+        <use href="#spk" transform="translate(166 111) scale(.65)" fill="#1565f2"/>
+        <text x="178" y="115.5" font-size="13" font-weight="600" fill="#141416">Spiegazione</text>
+        <rect x="275" y="105" width="12" height="10" rx="2.5" fill="none" stroke="#8a8a92" stroke-width="1.4"/>
+        <text x="294" y="115.5" font-size="13" font-weight="500" fill="#8a8a92">Slide</text>
+
+        <!-- Subtle Condiviso · M · G chip -->
+        <rect x="458" y="96" width="154" height="30" rx="15" fill="#f5f7fc" stroke="#e2e7f4"/>
+        <circle cx="476" cy="111" r="3" fill="#48c788"/>
+        <text x="486" y="115" font-size="12" font-weight="600" fill="#4b4b52">Condiviso · <tspan fill="#6366f1" font-weight="700">M</tspan> · <tspan fill="#e05263" font-weight="700">G</tspan></text>
+
+        <!-- Lettura dropdown -->
+        <rect x="624" y="92" width="112" height="38" rx="19" fill="#ffffff" stroke="#e2e2e6"/>
+        <g stroke="#1565f2" stroke-width="1.5" stroke-linecap="round">
+          <line x1="641" y1="105" x2="653" y2="105"/><line x1="641" y1="111" x2="650" y2="111"/><line x1="641" y1="117" x2="653" y2="117"/>
+        </g>
+        <text x="661" y="115.5" font-size="13" font-weight="600" fill="#141416">Lettura</text>
+        <path d="M714,108 l4,4 l4,-4" fill="none" stroke="#4b4b52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Compact Formula Card -->
+      <g id="formula">
+        <rect x="144" y="144" width="592" height="66" rx="18" fill="url(#formulaBg)" stroke="#d8e6ff"/>
+        <rect x="160" y="157" width="4" height="40" rx="2" fill="url(#cobalt)"/>
+        <text x="180" y="170" class="mono" font-size="10" letter-spacing="1.4" fill="#1565f2">REGOLA DI RICEZIONE</text>
+        <text x="180" y="197" class="serif" font-size="23" fill="#141416"><tspan class="it">C</tspan><tspan font-size="14" dy="4" class="it">j</tspan><tspan dy="-4"> ← max(</tspan><tspan class="it">C</tspan><tspan font-size="14" dy="4" class="it">j</tspan><tspan dy="-4">, </tspan><tspan class="it">t</tspan><tspan font-size="14" dy="4" class="it">m</tspan><tspan dy="-4">) + 1</tspan></text>
+        <rect x="628" y="161" width="92" height="32" rx="16" fill="#ffffff" filter="url(#shadowSm)"/>
+        <text x="674" y="181.5" class="sans" font-size="12.5" font-weight="600" fill="#248a5c" text-anchor="middle">+ Appunti</text>
+      </g>
+
+      <!-- Lamport Dotted-Grid Diagram Card -->
+      <g id="diagram">
+        <rect x="144" y="224" width="592" height="244" rx="20" fill="#ffffff" stroke="#e2e2e6"/>
+        <g class="sans">
+          <g stroke="#141416" stroke-width="1.6" stroke-linecap="round">
+            <line x1="164" y1="242" x2="176" y2="242"/><line x1="164" y1="247" x2="172" y2="247"/><line x1="164" y1="252" x2="176" y2="252"/>
+          </g>
+          <text x="186" y="251.5" font-size="13.5" font-weight="700" fill="#141416">Diagramma interattivo</text>
+          <text x="348" y="251.5" font-size="12" fill="#8a8a92">·  Controesempio concorrente</text>
+          <rect x="608" y="233" width="112" height="28" rx="14" fill="#ffffff" stroke="#e2e2e6"/>
+          <text x="664" y="251.5" font-size="12" font-weight="600" fill="#141416" text-anchor="middle">+ Negli appunti</text>
+        </g>
+
+        <!-- dotted canvas -->
+        <rect x="160" y="268" width="560" height="154" rx="14" fill="url(#dotsLight)" opacity=".75"/>
+        <!-- process lines -->
+        <g stroke="#cfd6e4" stroke-width="2" stroke-linecap="round">
+          <line x1="214" y1="295" x2="708" y2="295"/>
+          <line x1="214" y1="344" x2="708" y2="344"/>
+          <line x1="214" y1="393" x2="708" y2="393"/>
+        </g>
+        <g class="mono" font-size="11.5" font-weight="700" fill="#141416" text-anchor="middle">
+          <rect x="170" y="284" width="32" height="22" rx="7" fill="#ffffff" stroke="#e2e2e6"/>
+          <text x="186" y="299.5">P₁</text>
+          <rect x="170" y="333" width="32" height="22" rx="7" fill="#ffffff" stroke="#e2e2e6"/>
+          <text x="186" y="348.5">P₂</text>
+          <rect x="170" y="382" width="32" height="22" rx="7" fill="#fef7e6" stroke="#f0d78f"/>
+          <text x="186" y="397.5" fill="#a77a06">P₃</text>
+        </g>
+
+        <!-- messages -->
+        <line x1="290" y1="295" x2="462" y2="340" stroke="#248a5c" stroke-width="2" marker-end="url(#arrEm)"/>
+        <rect x="346" y="302" width="64" height="19" rx="9.5" fill="#edf9f2" stroke="#bfe8d1"/>
+        <text x="378" y="315" class="mono" font-size="10" fill="#248a5c" text-anchor="middle">m₁ (t=1)</text>
+        <line x1="476" y1="341" x2="594" y2="299" stroke="#1565f2" stroke-width="2" marker-end="url(#arrCo)"/>
+        <rect x="538" y="324" width="64" height="19" rx="9.5" fill="#eef4ff" stroke="#cfe0ff"/>
+        <text x="570" y="337" class="mono" font-size="10" fill="#1565f2" text-anchor="middle">m₂ (t=2)</text>
+
+        <!-- concurrency dashed link -->
+        <path d="M404,387 C418,366 438,358 462,349" fill="none" stroke="#cf9a12" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <circle cx="431" cy="367" r="8.5" fill="#ffffff" stroke="#cf9a12" stroke-width="1.5"/>
+        <path d="M427.8,363.8 l6.4,6.4 M434.2,363.8 l-6.4,6.4" stroke="#cf9a12" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- events -->
+        <g class="mono" font-size="10" fill="#8a8a92" text-anchor="middle">
+          <circle cx="290" cy="295" r="6.5" fill="#ffffff" stroke="#1565f2" stroke-width="2"/>
+          <text x="290" y="282">C=1</text>
+          <circle cx="358" cy="344" r="6.5" fill="#ffffff" stroke="#1565f2" stroke-width="2"/>
+          <text x="358" y="363">C=1</text>
+          <circle cx="600" cy="295" r="6.5" fill="#ffffff" stroke="#1565f2" stroke-width="2"/>
+          <text x="600" y="282">C=3</text>
+          <circle cx="640" cy="393" r="6.5" fill="#ffffff" stroke="#b9bfcc" stroke-width="2"/>
+          <text x="640" y="413">C=2</text>
+        </g>
+
+        <!-- B (P2, receive) -->
+        <circle cx="470" cy="344" r="15" fill="#2b86ff" fill-opacity=".14"/>
+        <circle cx="470" cy="344" r="7.5" fill="url(#cobaltH)" stroke="#ffffff" stroke-width="2"/>
+        <rect x="484" y="352" width="70" height="20" rx="10" fill="url(#cobaltH)"/>
+        <text x="519" y="365.5" class="mono" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">B · C=2</text>
+
+        <!-- A (P3, internal) -->
+        <circle cx="400" cy="393" r="15" fill="#cf9a12" fill-opacity=".16"/>
+        <circle cx="400" cy="393" r="7.5" fill="#cf9a12" stroke="#ffffff" stroke-width="2"/>
+        <rect x="314" y="395" width="70" height="20" rx="10" fill="#cf9a12"/>
+        <text x="349" y="408.5" class="mono" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">A · C=1</text>
+
+        <!-- floating verdict -->
+        <g filter="url(#shadowSm)">
+          <rect x="572" y="376" width="136" height="28" rx="14" fill="#ffffff" stroke="#f0d78f"/>
+        </g>
+        <text x="640" y="394" class="serif" font-size="13.5" fill="#141416" text-anchor="middle"><tspan class="it">A</tspan> ∥ <tspan class="it">B</tspan><tspan class="sans" font-size="11" fill="#a77a06" font-weight="600">  concorrenti</tspan></text>
+
+        <!-- caption strip -->
+        <rect x="160" y="430" width="560" height="28" rx="10" fill="#fef7e6"/>
+        <circle cx="176" cy="444" r="3.5" fill="#cf9a12"/>
+        <text x="188" y="448" class="sans" font-size="12" fill="#4b4b52"><tspan class="serif it" font-size="13.5" fill="#141416">C(A) = 1 &lt; C(B) = 2</tspan>, ma nessuna catena di messaggi collega A a B.</text>
+      </g>
+
+      <!-- Intro explanation sentence -->
+      <g class="serif" font-size="16" fill="#141416">
+        <text x="144" y="494">Se <tspan class="it">a</tspan> avviene causalmente prima di <tspan class="it">b</tspan> (<tspan class="it">a</tspan> → <tspan class="it">b</tspan>), allora i timestamp logici</text>
+        <text x="144" y="517">soddisfano sempre <tspan class="it">C(a) &lt; C(b)</tspan>.</text>
+      </g>
+
+      <!-- Shared Indigo Highlighted Sentence (by Marco) -->
+      <g id="shared-highlight">
+        <rect x="156" y="534" width="580" height="78" rx="12" fill="url(#indigoHl)"/>
+        <rect x="156" y="534" width="4" height="78" rx="2" fill="#6366f1"/>
+        <!-- Small M avatar tag on left margin -->
+        <circle cx="147" cy="554" r="11" fill="#6366f1" stroke="#ffffff" stroke-width="2"/>
+        <text x="147" y="558" class="serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">M</text>
+        <g class="serif" font-size="16" fill="#1e1b4b">
+          <text x="172" y="557">Non vale però l’implicazione inversa: <tspan font-weight="600">osservare <tspan class="it">C(a) &lt; C(b)</tspan> non</tspan></text>
+          <text x="172" y="579"><tspan font-weight="600">dimostra che <tspan class="it">a</tspan> → <tspan class="it">b</tspan></tspan>: due eventi privi di messaggi possono essere</text>
+          <text x="172" y="601"><tspan font-weight="600" fill="#a77a06">concorrenti</tspan> (<tspan class="it">a</tspan> ∥ <tspan class="it">b</tspan>).</text>
+        </g>
+      </g>
+
+      <!-- Shared Contextual Clarification Popover -->
+      <g id="clarification-popover">
+        <g filter="url(#shadow)">
+          <path d="M174,624 L182,616 L190,624 L718,624 A18,18 0 0,1 736,642 L736,778 A18,18 0 0,1 718,796 L174,796 A18,18 0 0,1 156,778 L156,642 A18,18 0 0,1 174,624 Z" fill="#ffffff" stroke="#dce2f5"/>
+        </g>
+        <!-- Header: M + Marco ha chiesto + Condiviso · 1/3 pool -->
+        <circle cx="182" cy="645" r="11" fill="#6366f1"/>
+        <text x="182" y="649" class="serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">M</text>
+        <text x="200" y="649" class="sans" font-size="13" fill="#4b4b52"><tspan font-weight="700" fill="#141416">Marco</tspan> ha chiesto</text>
+        <rect x="578" y="633" width="140" height="24" rx="12" fill="#eef2ff" stroke="#d8e0fc"/>
+        <text x="648" y="648.5" class="sans" font-size="11" font-weight="600" fill="#4f46e5" text-anchor="middle">Condiviso · 1/3 pool</text>
+
+        <!-- Question -->
+        <text x="172" y="676" class="sans" font-size="13" font-weight="600" fill="#141416">“Se C(A)=1 e C(B)=2 senza messaggi, A può aver causato B?”</text>
+
+        <!-- Concise 2-line Tutor AI answer -->
+        <rect x="172" y="690" width="546" height="54" rx="12" fill="#f5f8fe" stroke="#e4ecfb"/>
+        <use href="#spk" transform="translate(189 708) scale(.62)" fill="#1565f2"/>
+        <text x="204" y="712.5" class="sans" font-size="12.5" fill="#141416">No: senza catena di messaggi i due eventi sono concorrenti (<tspan class="serif it" font-size="13.5">A</tspan> ∥ <tspan class="serif it" font-size="13.5">B</tspan>).</text>
+        <text x="204" y="732" class="sans" font-size="12.5" fill="#4b4b52">I timestamp garantiscono solo l’implicazione diretta.</text>
+
+        <!-- Footer actions -->
+        <g class="sans">
+          <rect x="172" y="756" width="128" height="28" rx="14" fill="#edf9f2" stroke="#bfe8d1"/>
+          <text x="236" y="774" font-size="12" font-weight="600" fill="#248a5c" text-anchor="middle">+ Negli appunti</text>
+          <rect x="310" y="756" width="102" height="28" rx="14" fill="#ffffff" stroke="#e2e2e6"/>
+          <text x="361" y="774" font-size="12" font-weight="600" fill="#1565f2" text-anchor="middle">Chiedi altro</text>
+        </g>
+      </g>
+
+      <!-- Lower sentence with discreet collapsed peer note pill (G · 1 nota) -->
+      <g id="peer-collapsed">
+        <rect x="144" y="810" width="592" height="48" rx="10" fill="#fffafb"/>
+        <rect x="144" y="810" width="3" height="48" rx="1.5" fill="#f2b8c0"/>
+        <g class="serif" font-size="16" fill="#2a2a2e">
+          <text x="158" y="829">Per catturare esattamente causalità e concorrenza si introducono</text>
+          <text x="158" y="851">infine gli <tspan font-weight="600" fill="#141416">orologi vettoriali</tspan>.</text>
+        </g>
+        <!-- Discreet collapsed pill G · 1 nota -->
+        <rect x="366" y="833" width="98" height="24" rx="12" fill="#fef2f4" stroke="#f6cfd5"/>
+        <circle cx="378" cy="845" r="3.5" fill="#e05263"/>
+        <text x="388" y="849" class="sans" font-size="11.5" font-weight="600" fill="#b43a49">G · 1 nota</text>
+        <path d="M448,843 l3,3.5 l3,-3.5" fill="none" stroke="#b43a49" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- DIVIDER -->
+    <line x1="760" y1="76" x2="760" y2="884" stroke="#e2e2e6"/>
+    <rect x="756" y="440" width="8" height="40" rx="4" fill="#ffffff" stroke="#e2e2e6"/>
+
+    <!-- ================= RIGHT PANE · STRICTLY PRIVATE NOTES ================= -->
+    <g id="right-pane">
+      <!-- Warm paper canvas -->
+      <rect x="760.5" y="124" width="664" height="716" fill="#f6f4ef"/>
+      <rect x="760.5" y="124" width="664" height="716" fill="url(#dotsWarm)" opacity=".6"/>
+
+      <!-- Paper Header (left-packed cleanly so right-side popover leaves all controls 100% visible) -->
+      <g class="sans">
+        <rect x="760.5" y="77" width="664" height="47" fill="#ffffff"/>
+        <line x1="760" y1="124" x2="1424" y2="124" stroke="#e2e2e6"/>
+        <!-- Notes icon -->
+        <rect x="782" y="91" width="15" height="18" rx="3.5" fill="none" stroke="#1565f2" stroke-width="1.7"/>
+        <line x1="786" y1="97" x2="793" y2="97" stroke="#1565f2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="786" y1="102" x2="791" y2="102" stroke="#1565f2" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="805" y="105" font-size="14" font-weight="700" fill="#141416">I miei appunti</text>
+
+        <!-- Clear Solo tuoi lock badge -->
+        <rect x="910" y="88" width="90" height="25" rx="12.5" fill="#f3f1eb" stroke="#ded8ca"/>
+        <!-- crisp lock icon -->
+        <g fill="none" stroke="#5a564c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="920" y="99.5" width="8.5" height="6.5" rx="1.5"/>
+          <path d="M922,99.5 v-2 a2.25,2.25 0 0,1 4.5,0 v2"/>
+        </g>
+        <text x="934" y="104.5" font-size="11.5" font-weight="600" fill="#4b4840">Solo tuoi</text>
+
+        <!-- Aa & v1 dropdown -->
+        <text x="1016" y="105.5" font-size="13.5" font-weight="600" fill="#4b4b52" text-anchor="middle">Aa</text>
+        <rect x="1034" y="88" width="50" height="26" rx="13" fill="#eef4ff" stroke="#cfe0ff"/>
+        <text x="1048" y="105" class="mono" font-size="11.5" font-weight="700" fill="#1565f2">v1</text>
+        <path d="M1069,99 l3.5,3.5 l3.5,-3.5" fill="none" stroke="#1565f2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Personal Notes Content -->
+      <g id="private-notes">
+        <text x="788" y="156" class="mono" font-size="10" letter-spacing="1.2" fill="#8a8478">APPUNTI PRIVATI · LEZIONE 1.3</text>
+        <text x="788" y="185" class="sans" font-size="17" font-weight="700" fill="#141416">Orologi Logici di Lamport</text>
+
+        <!-- Bullet 1 (cleanly clear of top-right popover) -->
+        <g class="serif" font-size="16" fill="#2a2a2e">
+          <circle cx="794" cy="216" r="2.2" fill="#8a8478"/>
+          <text x="806" y="221">Ogni evento locale incrementa <tspan class="it">C</tspan><tspan font-size="11" dy="3" class="it">i</tspan><tspan dy="-3"> di 1;</tspan></text>
+          <text x="806" y="245">alla ricezione <tspan class="it">C</tspan><tspan font-size="11" dy="3" class="it">j</tspan><tspan dy="-3"> ← max(</tspan><tspan class="it">C</tspan><tspan font-size="11" dy="3" class="it">j</tspan><tspan dy="-3">, </tspan><tspan class="it">t</tspan><tspan font-size="11" dy="3" class="it">m</tspan><tspan dy="-3">) + 1.</tspan></text>
+        </g>
+
+        <!-- Bullet 2 -->
+        <g class="serif" font-size="16" fill="#2a2a2e">
+          <circle cx="794" cy="279" r="2.2" fill="#8a8478"/>
+          <text x="806" y="284">Se <tspan class="it">a</tspan> → <tspan class="it">b</tspan> allora vale <tspan class="it">C(a) &lt; C(b)</tspan>,</text>
+          <text x="806" y="308">ma l’inverso non è garantito.</text>
+        </g>
+
+        <!-- Subtle private provenance note -->
+        <g class="sans" font-size="11.5" fill="#8a8478">
+          <rect x="788" y="336" width="248" height="26" rx="13" fill="#ede9df"/>
+          <path d="M800,349 l2.5,2.5 l5,-5" fill="none" stroke="#248a5c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="814" y="353" fill="#5a564c" font-weight="500">Visibile solo a te · salvato in bozza</text>
+        </g>
+
+        <!-- Discreet Amber Dubbio Block (below the top-right popover, full width) -->
+        <g id="dubbio-block">
+          <rect x="788" y="446" width="608" height="114" rx="16" fill="url(#amberHl)" stroke="#f0dfb0"/>
+          <rect x="788" y="446" width="4" height="114" rx="2" fill="#cf9a12"/>
+          <!-- badge -->
+          <rect x="808" y="463" width="70" height="22" rx="11" fill="#f9e6ad"/>
+          <circle cx="820" cy="474" r="3" fill="#cf9a12"/>
+          <text x="829" y="478" class="mono" font-size="10" font-weight="700" letter-spacing="1" fill="#8f6704">DUBBIO</text>
+          <text x="888" y="478" class="sans" font-size="11.5" fill="#8f7535">personale · non condiviso con la stanza</text>
+          <!-- body -->
+          <g class="serif" font-size="16" fill="#5c470c">
+            <text x="808" y="509">Come distinguo velocemente due eventi concorrenti da una catena</text>
+            <text x="808" y="534">causale indiretta se conosco soltanto i valori scalari <tspan class="it">C(A)</tspan> e <tspan class="it">C(B)</tspan>?</text>
+          </g>
+        </g>
+
+        <!-- Quiet writing line -->
+        <g class="sans">
+          <line x1="788" y1="590" x2="788" y2="610" stroke="#1565f2" stroke-width="1.8" stroke-linecap="round"/>
+          <text x="798" y="604.5" font-size="13.5" fill="#9e9788">Continua a scrivere o aggiungi un chiarimento dalla vista condivisa...</text>
+        </g>
+      </g>
+
+      <!-- Paper Footer with CTA -->
+      <g class="sans">
+        <rect x="760.5" y="840" width="664" height="44" fill="#ffffff"/>
+        <line x1="760" y1="840" x2="1424" y2="840" stroke="#e2e2e6"/>
+        <rect x="784" y="850" width="154" height="24" rx="12" fill="#f3f1eb"/>
+        <g fill="none" stroke="#5a564c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="796" y="861" width="7.5" height="5.5" rx="1.2"/>
+          <path d="M797.8,861 v-1.8 a1.95,1.95 0 0,1 3.9,0 v1.8"/>
+        </g>
+        <text x="810" y="866" font-size="11.5" font-weight="600" fill="#4b4840">Solo tuoi · Salvato</text>
+
+        <!-- Rivedi i miei appunti → CTA -->
+        <rect x="1202" y="847" width="198" height="30" rx="15" fill="url(#cobaltH)" filter="url(#shadowSm)"/>
+        <text x="1301" y="866" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Rivedi i miei appunti →</text>
+      </g>
+
+      <!-- ================= FLOATING "AMICI DI STUDIO" POPOVER ================= -->
+      <g id="invite-popover">
+        <g filter="url(#shadowPop)">
+          <path d="M1114,72 L1337,72 L1345,63 L1353,72 L1392,72 A20,20 0 0,1 1412,92 L1412,396 A20,20 0 0,1 1392,416 L1114,416 A20,20 0 0,1 1094,396 L1094,92 A20,20 0 0,1 1114,72 Z" fill="#ffffff" stroke="#dfe4f0"/>
+        </g>
+
+        <!-- Popover Header -->
+        <text x="1110" y="99" class="sans" font-size="13.5" font-weight="700" fill="#141416">Amici di studio</text>
+        <circle cx="1322" cy="94.5" r="3" fill="#48c788"/>
+        <text x="1330" y="98.5" class="sans" font-size="11" font-weight="600" fill="#248a5c">Stanza attiva</text>
+
+        <!-- Compact Search Field -->
+        <rect x="1110" y="110" width="286" height="32" rx="10" fill="#f6f7fa" stroke="#e4e7ef"/>
+        <g fill="none" stroke="#8a8a92" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="1125" cy="125" r="4.5"/>
+          <line x1="1128.5" y1="128.5" x2="1132" y2="132"/>
+        </g>
+        <text x="1138" y="130" class="sans" font-size="12" fill="#8a8a92">Cerca amico o @handle...</text>
+
+        <!-- IN STANZA (3) -->
+        <text x="1110" y="161" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#8a8a92">IN STANZA (3)</text>
+        <!-- chip L Luca (tu) -->
+        <rect x="1110" y="170" width="100" height="24" rx="12" fill="#edf9f2" stroke="#c5ebd6"/>
+        <circle cx="1122" cy="182" r="8" fill="#248a5c"/>
+        <text x="1122" y="185.5" class="serif" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">L</text>
+        <text x="1135" y="186" class="sans" font-size="11.5" font-weight="600" fill="#141416">Luca (tu)</text>
+
+        <!-- chip M Marco -->
+        <rect x="1216" y="170" width="78" height="24" rx="12" fill="#eef2ff" stroke="#d8e0fc"/>
+        <circle cx="1228" cy="182" r="8" fill="#6366f1"/>
+        <text x="1228" y="185.5" class="serif" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">M</text>
+        <text x="1240" y="186" class="sans" font-size="11.5" font-weight="600" fill="#141416">Marco</text>
+
+        <!-- chip G Giulia -->
+        <rect x="1300" y="170" width="76" height="24" rx="12" fill="#fef2f4" stroke="#f6cfd5"/>
+        <circle cx="1312" cy="182" r="8" fill="#e05263"/>
+        <text x="1312" y="185.5" class="serif" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">G</text>
+        <text x="1324" y="186" class="sans" font-size="11.5" font-weight="600" fill="#141416">Giulia</text>
+
+        <!-- AMICI DI STUDIO -->
+        <text x="1110" y="213" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#8a8a92">AMICI DI STUDIO</text>
+
+        <!-- Row 1: Matteo B. -->
+        <g id="friend-matteo">
+          <circle cx="1124" cy="239" r="13.5" fill="#e8f0fe"/>
+          <text x="1124" y="243" class="sans" font-size="11.5" font-weight="700" fill="#1565f2" text-anchor="middle">M</text>
+          <circle cx="1134" cy="249" r="3.5" fill="#48c788" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="1146" y="236" class="sans" font-size="12.5" font-weight="600" fill="#141416">Matteo B.</text>
+          <text x="1146" y="250" class="sans" font-size="10.5" fill="#6b6b73">Online · Sistemi Distribuiti</text>
+          <rect x="1332" y="226" width="64" height="26" rx="13" fill="url(#cobaltH)"/>
+          <text x="1364" y="243" class="sans" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Invita</text>
+        </g>
+
+        <!-- Row 2: Sara V. -->
+        <g id="friend-sara">
+          <circle cx="1124" cy="279" r="13.5" fill="#edf9f2"/>
+          <text x="1124" y="283" class="sans" font-size="11.5" font-weight="700" fill="#248a5c" text-anchor="middle">S</text>
+          <circle cx="1134" cy="289" r="3.5" fill="#48c788" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="1146" y="276" class="sans" font-size="12.5" font-weight="600" fill="#141416">Sara V.</text>
+          <text x="1146" y="290" class="sans" font-size="10.5" fill="#6b6b73">Online · Algoritmi</text>
+          <rect x="1314" y="266" width="82" height="26" rx="13" fill="#edf9f2" stroke="#bfe8d1"/>
+          <text x="1355" y="283" class="sans" font-size="11.5" font-weight="600" fill="#248a5c" text-anchor="middle">Invitata ✓</text>
+        </g>
+
+        <!-- Row 3: Andrea L. -->
+        <g id="friend-andrea">
+          <circle cx="1124" cy="319" r="13.5" fill="#f2f3f6"/>
+          <text x="1124" y="323" class="sans" font-size="11.5" font-weight="700" fill="#8a8a92" text-anchor="middle">A</text>
+          <circle cx="1134" cy="329" r="3.5" fill="#b9bfcc" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="1146" y="316" class="sans" font-size="12.5" font-weight="600" fill="#6b6b73">Andrea L.</text>
+          <text x="1146" y="330" class="sans" font-size="10.5" fill="#9a9aa2">Offline</text>
+          <text x="1394" y="323" class="sans" font-size="11" font-weight="500" fill="#9a9aa2" text-anchor="end">Offline</text>
+        </g>
+
+        <!-- Popover Footer -->
+        <line x1="1110" y1="346" x2="1396" y2="346" stroke="#eceef3"/>
+        <rect x="1110" y="356" width="286" height="32" rx="11" fill="#f4f7fd" stroke="#d5e2fc"/>
+        <!-- link icon -->
+        <g fill="none" stroke="#1565f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1191 372) rotate(-45)">
+          <rect x="-7" y="-2.8" width="6.5" height="5.6" rx="2.8"/>
+          <rect x=".5" y="-2.8" width="6.5" height="5.6" rx="2.8"/>
+          <line x1="-2.5" y1="0" x2="2.5" y2="0"/>
+        </g>
+        <text x="1206" y="376" class="sans" font-size="12" font-weight="600" fill="#1565f2">Copia link stanza</text>
+
+        <text x="1253" y="403" class="sans" font-size="10" fill="#8a8a92" text-anchor="middle">Solo vista sinistra condivisa · file docente protetti</text>
+      </g>
+    </g>
+  </g>
+</svg>
