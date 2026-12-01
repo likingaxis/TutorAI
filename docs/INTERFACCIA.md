@@ -37,6 +37,8 @@ Gli SVG sono disegni dimostrativi; le slide sono una presentazione e non un'appl
 
 **P.** Navigazione principale: Corso, Studio e Ripasso. Fonti e piano si aprono dal corso o dal contesto, con possibilità di tornare allo stesso punto. Non richiedono un terzo pannello permanente. La separazione tra le due aree può essere ridimensionata; posizione di lettura e modifica restano indipendenti.
 
+**V/P (Estensione *Study Together*, Fasi 3–4).** Nella barra superiore destra dello spazio di Studio è previsto l'accesso a **Study Together** (pulsante con icona di un gruppo di utenti e, a sessione attiva, stack di avatar dei partecipanti in stile Google Docs). In questa modalità il pannello sinistro resta condiviso tra i partecipanti alla stanza mentre il pannello destro (*I miei appunti*) rimane separato e privato per ciascuno.
+
 Il lato destro resta il documento dello studente. Un richiamo a “Obsidian” descrive pagina pulita, scrittura e struttura libera: non prescrive un plugin Obsidian, un vault sul filesystem o una libreria editor specifica.
 
 ## 3 Linguaggio visivo
@@ -91,6 +93,8 @@ La tabella è una proposta di organizzazione P: alcune schermate possono essere 
 **P.** Il popup compare vicino alla selezione senza coprire il passaggio essenziale, mostra un breve richiamo al testo e mantiene il contesto dell'unità. La risposta resta recuperabile come annotazione comprimibile. Chiudere il popup restituisce il punto di lettura. Una risposta lunga si apre in un'area contestuale leggibile, senza generare una serie di finestre sovrapposte.
 
 Mostra fonte porta al file e al passaggio corretto, con ritorno alla selezione. Le immagini tratte dalle slide mantengono pagina e provenienza; un diagramma illustrativo AI porta un'etichetta diversa. Modificare una spiegazione non può far apparire un chiarimento vecchio come se si riferisse alla versione nuova.
+
+**V/P (Chiarimenti condivisi in *Study Together*, Fasi 3–4).** Quando la modalità *Study Together* è attiva, ogni passaggio su cui un partecipante ha chiesto un chiarimento a sinistra rimane visivamente evidenziato per tutta la sessione: il passaggio mostra domanda e risposta nel popup contestuale (anteprima rapida su hover desktop e apertura esplicita tramite click/tap o tastiera per rispettare i requisiti di accessibilità).
 
 ## 6 Revisione sugli appunti
 

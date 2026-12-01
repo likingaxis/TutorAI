@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <title>TutorAI · Dettaglio Corso — Mappa Percorso (Sistemi Distribuiti)</title>
+  <defs>
+    <style>
+      .sans{font-family:Inter,'Segoe UI',system-ui,sans-serif}
+      .serif{font-family:Newsreader,'Source Serif 4',Georgia,serif}
+      .mono{font-family:'JetBrains Mono',Consolas,monospace}
+    </style>
+    <linearGradient id="gRail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b86ff"/>
+      <stop offset=".55" stop-color="#1565f2"/>
+      <stop offset="1" stop-color="#0b4fd6"/>
+    </linearGradient>
+    <linearGradient id="gCob" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b86ff"/>
+      <stop offset=".55" stop-color="#1565f2"/>
+      <stop offset="1" stop-color="#0b4fd6"/>
+    </linearGradient>
+    <linearGradient id="gHero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b86ff"/>
+      <stop offset=".5" stop-color="#1565f2"/>
+      <stop offset="1" stop-color="#0b4fd6"/>
+    </linearGradient>
+    <linearGradient id="gEm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ee0b5"/>
+      <stop offset="1" stop-color="#48c788"/>
+    </linearGradient>
+    <linearGradient id="gEmD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#48c788"/>
+      <stop offset="1" stop-color="#248a5c"/>
+    </linearGradient>
+    <linearGradient id="gGrey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef0f4"/>
+      <stop offset="1" stop-color="#e2e4ea"/>
+    </linearGradient>
+    <linearGradient id="gPath" x1="325" y1="0" x2="845" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#48c788"/>
+      <stop offset=".6" stop-color="#48c788"/>
+      <stop offset="1" stop-color="#1565f2"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#c7d0e0"/>
+    </pattern>
+    <pattern id="dotsW" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity=".22"/>
+    </pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1b2a4a" flood-opacity=".08"/>
+    </filter>
+    <filter id="shSoft" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#1b2a4a" flood-opacity=".07"/>
+    </filter>
+    <filter id="shCob" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#1565f2" flood-opacity=".22"/>
+    </filter>
+    <clipPath id="clipRail"><rect x="16" y="16" width="88" height="868" rx="30"/></clipPath>
+    <clipPath id="clipHero"><rect x="160" y="92" width="1224" height="144" rx="26"/></clipPath>
+    <clipPath id="clipMap"><rect x="160" y="308" width="1224" height="556" rx="26"/></clipPath>
+    <path id="spk" d="M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10Z"/>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1440" height="900" fill="#eceef3"/>
+
+  <!-- ============ LEFT FLOWING WAVE RAIL ============ -->
+  <g id="rail">
+    <rect x="16" y="16" width="88" height="868" rx="30" fill="url(#gRail)" filter="url(#sh)"/>
+    <g clip-path="url(#clipRail)">
+      <path d="M16 520 C46 480 74 600 104 548 L104 884 L16 884Z" fill="#ffffff" fill-opacity=".07"/>
+      <path d="M16 640 C50 600 70 720 104 670 L104 884 L16 884Z" fill="#ffffff" fill-opacity=".06"/>
+      <path d="M16 300 C40 260 80 360 104 320" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
+    </g>
+    <!-- brand tile -->
+    <g id="brand">
+      <rect x="32" y="32" width="56" height="56" rx="16" fill="#ffffff"/>
+      <g transform="rotate(-12 58 60)">
+        <rect x="46" y="45" width="24" height="30" rx="4" fill="url(#gCob)"/>
+        <path d="M52 53 H65 M52 59 H65 M52 65 H61" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <use href="#spk" transform="translate(76 43) scale(.55)" fill="#48c788"/>
+      <circle cx="74" cy="75" r="6.5" fill="#48c788" stroke="#ffffff" stroke-width="1.5"/>
+      <path d="M71 75 l2 2 l4 -4.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- tabs -->
+    <g id="tab-corsi">
+      <rect x="28" y="110" width="64" height="58" rx="16" fill="#ffffff"/>
+      <rect x="51" y="120" width="8" height="8" rx="2" fill="#1565f2"/>
+      <rect x="61" y="120" width="8" height="8" rx="2" fill="#48c788"/>
+      <rect x="51" y="130" width="8" height="8" rx="2" fill="#1565f2"/>
+      <rect x="61" y="130" width="8" height="8" rx="2" fill="#1565f2" fill-opacity=".45"/>
+      <text x="60" y="158" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#1565f2">Corsi</text>
+    </g>
+    <g id="tab-studio" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M48 190 Q54 187 60 191 Q66 187 72 190 V204 Q66 201 60 205 Q54 201 48 204Z"/>
+      <path d="M60 191 V205"/>
+      <text x="60" y="222" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#ffffff" stroke="none">Studio</text>
+    </g>
+    <g id="tab-ripasso">
+      <circle cx="60" cy="260" r="10" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+      <path d="M55 260 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="71" cy="251" r="4" fill="#f5b82e" stroke="#1d6ff0" stroke-width="1.5"/>
+      <text x="60" y="286" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#ffffff">Ripasso</text>
+    </g>
+    <g id="tab-archivio">
+      <path d="M48 318 h8 l3 3 h13 v13 h-24z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+      <text x="60" y="350" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#ffffff">Archivio</text>
+    </g>
+    <!-- theme switcher -->
+    <g id="theme-switcher">
+      <rect x="38" y="690" width="44" height="122" rx="22" fill="#ffffff" fill-opacity=".16"/>
+      <circle cx="60" cy="712" r="16" fill="#ffffff"/>
+      <circle cx="60" cy="712" r="4" fill="none" stroke="#1565f2" stroke-width="1.6"/>
+      <path d="M60 703.5 v2 M60 718.5 v2 M51.5 712 h2 M66.5 712 h2 M54 706 l1.4 1.4 M64.6 716.6 l1.4 1.4 M54 718 l1.4 -1.4 M64.6 707.4 l1.4 -1.4" stroke="#1565f2" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="54" y="743" width="12" height="15" rx="2" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+      <path d="M57 748 h6" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M63 782 A8 8 0 1 0 67 794 A6 6 0 0 1 63 782Z" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <!-- avatar -->
+    <g id="profilo">
+      <circle cx="60" cy="842" r="17" fill="url(#gEmD)" stroke="#ffffff" stroke-width="2.5"/>
+      <text x="60" y="848" text-anchor="middle" class="serif" font-size="17" font-weight="600" fill="#ffffff">L</text>
+      <text x="60" y="875" text-anchor="middle" class="sans" font-size="10" font-weight="500" fill="#ffffff">Profilo</text>
+    </g>
+  </g>
+
+  <!-- ============ MAIN PANEL ============ -->
+  <rect x="120" y="16" width="1304" height="868" rx="30" fill="#fafafb" filter="url(#sh)"/>
+
+  <!-- Top bar -->
+  <g id="topbar">
+    <rect x="160" y="40" width="92" height="36" rx="18" fill="#ffffff" stroke="#e2e2e6" filter="url(#shSoft)"/>
+    <text x="206" y="63" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#141416">← Corsi</text>
+    <text x="270" y="62" class="mono" font-size="11" letter-spacing="1" fill="#8a8a92">CORSI  /  <tspan fill="#4b4b52">SISTEMI DISTRIBUITI</tspan></text>
+    <circle cx="1206" cy="58" r="6.5" fill="none" stroke="#8a8a92" stroke-width="1.4"/>
+    <path d="M1206 54.5 V58 L1208.5 59.5" fill="none" stroke="#8a8a92" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="1384" y="62" text-anchor="end" class="sans" font-size="12" fill="#8a8a92">Ultima sessione · oggi, 10:24</text>
+  </g>
+
+  <!-- ============ HERO ============ -->
+  <g id="hero">
+    <rect x="160" y="92" width="1224" height="144" rx="26" fill="url(#gHero)" filter="url(#shCob)"/>
+    <g clip-path="url(#clipHero)">
+      <rect x="860" y="92" width="524" height="144" fill="url(#dotsW)"/>
+      <path d="M160 214 C420 170 640 250 900 206 S1260 160 1384 196" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5"/>
+      <path d="M160 228 C440 196 700 262 960 222 S1280 190 1384 214" fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-width="1.5"/>
+    </g>
+    <!-- course icon tile -->
+    <rect x="190" y="128" width="72" height="72" rx="20" fill="#ffffff"/>
+    <path d="M213 180 L226 152 L239 180" fill="none" stroke="#1565f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M213 180 H239" stroke="#1565f2" stroke-width="2.4" stroke-dasharray="3 4" stroke-linecap="round"/>
+    <circle cx="226" cy="152" r="6" fill="url(#gCob)"/>
+    <circle cx="213" cy="180" r="6" fill="#1565f2"/>
+    <circle cx="239" cy="180" r="6" fill="#48c788"/>
+    <use href="#spk" transform="translate(246 142) scale(.55)" fill="#48c788"/>
+    <!-- title -->
+    <text x="288" y="158" class="serif" font-size="40" font-weight="500" fill="#ffffff">Sistemi Distribuiti</text>
+    <text x="288" y="184" class="sans" font-size="13.5" fill="#ffffff" fill-opacity=".84">Lezione per lezione · 4 lezioni</text>
+    <!-- segmented progress -->
+    <rect x="288" y="200" width="46" height="6" rx="3" fill="#48c788"/>
+    <rect x="340" y="200" width="46" height="6" rx="3" fill="#48c788"/>
+    <rect x="392" y="200" width="46" height="6" rx="3" fill="#ffffff" fill-opacity=".25"/>
+    <rect x="392" y="200" width="28" height="6" rx="3" fill="#ffffff" fill-opacity=".85"/>
+    <rect x="444" y="200" width="46" height="6" rx="3" fill="#ffffff" fill-opacity=".22"/>
+    <text x="504" y="207" class="mono" font-size="10.5" letter-spacing="1.4" fill="#ffffff" fill-opacity=".92">2 DI 4 UNITÀ VERIFICATE</text>
+    <!-- Lamport micro-illustration -->
+    <g id="hero-lamport" class="mono">
+      <text x="1012" y="132" font-size="10" fill="#ffffff" fill-opacity=".7">P1</text>
+      <text x="1012" y="168" font-size="10" fill="#ffffff" fill-opacity=".7">P2</text>
+      <text x="1012" y="204" font-size="10" fill="#ffffff" fill-opacity=".7">P3</text>
+      <path d="M1036 128 H1336 M1036 164 H1336 M1036 200 H1336" stroke="#ffffff" stroke-opacity=".32" stroke-width="1.4"/>
+      <path d="M1084 128 L1158 162" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.4"/>
+      <path d="M1152 157 L1158 162 L1150 163.5" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.4"/>
+      <path d="M1200 164 L1262 198" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.4"/>
+      <path d="M1256 193 L1262 198 L1254 199" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.4"/>
+      <path d="M1290 200 L1318 130" stroke="#8ee0b5" stroke-width="1.6"/>
+      <path d="M1312 134 L1318 130 L1319 137.5" fill="none" stroke="#8ee0b5" stroke-width="1.6"/>
+      <circle cx="1084" cy="128" r="4" fill="#ffffff"/>
+      <circle cx="1158" cy="164" r="4" fill="#ffffff"/>
+      <circle cx="1200" cy="164" r="4" fill="#ffffff"/>
+      <circle cx="1262" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="1290" cy="200" r="4" fill="#8ee0b5"/>
+      <circle cx="1318" cy="128" r="4" fill="#8ee0b5"/>
+      <text x="1084" y="119" text-anchor="middle" font-size="9" fill="#ffffff" fill-opacity=".8">1</text>
+      <text x="1158" y="155" text-anchor="middle" font-size="9" fill="#ffffff" fill-opacity=".8">2</text>
+      <text x="1200" y="155" text-anchor="middle" font-size="9" fill="#ffffff" fill-opacity=".8">3</text>
+      <text x="1262" y="217" text-anchor="middle" font-size="9" fill="#ffffff" fill-opacity=".8">4</text>
+      <text x="1290" y="217" text-anchor="middle" font-size="9" fill="#8ee0b5">5</text>
+      <text x="1318" y="119" text-anchor="middle" font-size="9" fill="#8ee0b5">6</text>
+      <use href="#spk" transform="translate(1356 110) scale(.7)" fill="#8ee0b5"/>
+    </g>
+  </g>
+
+  <!-- ============ SECTION HEADER + DISCREET ACTIONS ============ -->
+  <g id="section-header">
+    <text x="160" y="284" class="serif" font-size="28" font-weight="500" fill="#141416">Il tuo percorso</text>
+    <text x="364" y="283" class="sans" font-size="12.5" fill="#8a8a92">Ogni tappa si sblocca dopo la verifica</text>
+    <!-- OCR amber pill -->
+    <g id="ocr-pill">
+      <rect x="958" y="262" width="134" height="28" rx="14" fill="#fef7e6" stroke="#f5e2b0"/>
+      <path d="M974 270 L981 282 H967Z" fill="none" stroke="#cf9a12" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M974 274 v3.5" stroke="#cf9a12" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="988" y="280" class="sans" font-size="12" font-weight="600" fill="#9a720c">1 file senza OCR</text>
+    </g>
+    <!-- Materiali (drawer closed by default) -->
+    <g id="materiali-btn">
+      <rect x="1102" y="258" width="124" height="36" rx="18" fill="#ffffff" stroke="#e2e2e6" filter="url(#shSoft)"/>
+      <path d="M1118 270 h6 l2 2 h9 v10 h-17z" fill="none" stroke="#141416" stroke-width="1.5" stroke-linejoin="round"/>
+      <text x="1142" y="281" class="sans" font-size="13" font-weight="600" fill="#141416">Materiali · 4</text>
+    </g>
+    <g id="aggiungi-btn">
+      <rect x="1236" y="258" width="148" height="36" rx="18" fill="#eef4ff"/>
+      <path d="M1258 276 h10 M1263 271 v10" stroke="#1565f2" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="1276" y="281" class="sans" font-size="13" font-weight="600" fill="#1565f2">Aggiungi lezione</text>
+    </g>
+  </g>
+
+  <!-- ============ JOURNEY MAP (FULL WIDTH) ============ -->
+  <g id="journey-map">
+    <rect x="160" y="308" width="1224" height="556" rx="26" fill="#f4f5f8" stroke="#e2e2e6"/>
+    <g clip-path="url(#clipMap)">
+      <rect x="160" y="308" width="1224" height="556" fill="url(#dots)" opacity=".75"/>
+    </g>
+    <text x="192" y="344" class="mono" font-size="11" letter-spacing="1.3" fill="#8a8a92">MAPPA DEL PERCORSO</text>
+    <text x="344" y="344" class="sans" font-size="11.5" fill="#8a8a92">· 4 tappe · ~2h 10m</text>
+
+    <!-- curved path -->
+    <g id="path">
+      <path d="M210 596 Q268 594 311 584" fill="none" stroke="#48c788" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+      <circle cx="210" cy="596" r="4" fill="#48c788" fill-opacity=".55"/>
+      <text x="210" y="620" text-anchor="middle" class="mono" font-size="9.5" letter-spacing="1" fill="#8a8a92">INIZIO</text>
+      <path d="M325 582 C415 554 485 636 575 612 C665 588 755 548 845 574" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+      <path d="M325 582 C415 554 485 636 575 612 C665 588 755 548 845 574" fill="none" stroke="url(#gPath)" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M845 574 C935 600 1025 632 1115 608 C1205 584 1260 572 1310 584" fill="none" stroke="#b9bfcc" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <!-- exam flag -->
+      <path d="M1310 584 V542" stroke="#141416" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M1310 542 L1336 549.5 L1310 557Z" fill="#141416"/>
+      <circle cx="1310" cy="584" r="4" fill="#141416"/>
+      <text x="1310" y="606" text-anchor="middle" class="mono" font-size="10" letter-spacing="1" fill="#4b4b52">ESAME</text>
+      <text x="1310" y="620" text-anchor="middle" class="mono" font-size="9.5" fill="#8a8a92">12 feb</text>
+    </g>
+
+    <!-- active halo (under node) -->
+    <circle cx="845" cy="574" r="36" fill="#2b86ff" fill-opacity=".07"/>
+    <circle cx="845" cy="574" r="27" fill="#2b86ff" fill-opacity=".13"/>
+
+    <!-- stems -->
+    <path d="M325 546 V568" stroke="#48c788" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+    <path d="M575 626 V648" stroke="#48c788" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+    <path d="M845 536 V555" stroke="#1565f2" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+    <path d="M1115 621 V648" stroke="#b9bfcc" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+
+    <!-- Card 1.1 -->
+    <g id="unit-1-1" transform="translate(207 384)">
+      <rect width="236" height="162" rx="22" fill="url(#gEm)" filter="url(#sh)"/>
+      <rect x="5" y="5" width="226" height="152" rx="18" fill="#ffffff"/>
+      <rect x="18" y="18" width="32" height="32" rx="10" fill="#e9f8f0"/>
+      <path d="M29 39 C33 31 35 41 39 30" fill="none" stroke="#248a5c" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+      <circle cx="26" cy="41" r="3.5" fill="#248a5c"/>
+      <circle cx="42" cy="27" r="3.5" fill="#48c788"/>
+      <text x="60" y="31" class="mono" font-size="11" fill="#8a8a92">1.1</text>
+      <text x="60" y="46" class="sans" font-size="10.5" fill="#8a8a92">25 min</text>
+      <circle cx="206" cy="34" r="11" fill="#48c788"/>
+      <path d="M201 34 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="18" y="80" class="serif" font-size="18" font-weight="500" fill="#141416">Modello di sistema</text>
+      <text x="18" y="101" class="serif" font-size="18" font-weight="500" fill="#141416">asincrono</text>
+      <path d="M18 116 H218" stroke="#eef0f3"/>
+      <rect x="18" y="126" width="90" height="22" rx="11" fill="#e9f8f0"/>
+      <text x="63" y="141" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#248a5c">✓ Verificata</text>
+      <text x="184" y="141" text-anchor="end" class="mono" font-size="10" fill="#8a8a92">9/10</text>
+      <circle cx="205" cy="137" r="11" fill="#f3f4f7"/>
+      <path d="M200 137 h9 M206 133.5 l3.5 3.5 l-3.5 3.5" fill="none" stroke="#4b4b52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Card 1.2 -->
+    <g id="unit-1-2" transform="translate(457 648)">
+      <rect width="236" height="162" rx="22" fill="url(#gEm)" filter="url(#sh)"/>
+      <rect x="5" y="5" width="226" height="152" rx="18" fill="#ffffff"/>
+      <rect x="18" y="18" width="32" height="32" rx="10" fill="#e9f8f0"/>
+      <circle cx="25" cy="34" r="3.5" fill="#248a5c"/>
+      <circle cx="43" cy="34" r="3.5" fill="#48c788"/>
+      <path d="M29.5 34 H38 M35 30.5 L38.5 34 L35 37.5" fill="none" stroke="#248a5c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="60" y="31" class="mono" font-size="11" fill="#8a8a92">1.2</text>
+      <text x="60" y="46" class="sans" font-size="10.5" fill="#8a8a92">30 min</text>
+      <circle cx="206" cy="34" r="11" fill="#48c788"/>
+      <path d="M201 34 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="18" y="80" class="serif" font-size="18" font-weight="500" fill="#141416">Relazione</text>
+      <text x="18" y="101" class="serif" font-size="18" font-weight="500" fill="#141416">Happened-Before</text>
+      <path d="M18 116 H218" stroke="#eef0f3"/>
+      <rect x="18" y="126" width="90" height="22" rx="11" fill="#e9f8f0"/>
+      <text x="63" y="141" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#248a5c">✓ Verificata</text>
+      <text x="184" y="141" text-anchor="end" class="mono" font-size="10" fill="#8a8a92">8/10</text>
+      <circle cx="205" cy="137" r="11" fill="#f3f4f7"/>
+      <path d="M200 137 h9 M206 133.5 l3.5 3.5 l-3.5 3.5" fill="none" stroke="#4b4b52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Card 1.3 (active) -->
+    <g id="unit-1-3" transform="translate(703 334)">
+      <rect x="-4" y="-4" width="292" height="210" rx="28" fill="none" stroke="#2b86ff" stroke-opacity=".14" stroke-width="6"/>
+      <rect width="284" height="202" rx="24" fill="url(#gCob)" filter="url(#shCob)"/>
+      <rect x="5" y="5" width="274" height="192" rx="20" fill="#ffffff"/>
+      <rect x="18" y="18" width="36" height="36" rx="11" fill="url(#gCob)"/>
+      <circle cx="36" cy="36" r="10" fill="none" stroke="#ffffff" stroke-width="2"/>
+      <path d="M36 30 V36 L40 39" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="64" y="32" class="mono" font-size="11" font-weight="600" letter-spacing=".8" fill="#1565f2">1.3 · IN CORSO</text>
+      <text x="64" y="48" class="sans" font-size="10.5" fill="#8a8a92">40 min · ripreso ieri</text>
+      <use href="#spk" transform="translate(256 32) scale(.8)" fill="url(#gEmD)"/>
+      <text x="18" y="88" class="serif" font-size="22" font-weight="500" fill="#141416">Orologi Logici</text>
+      <text x="18" y="112" class="serif" font-size="22" font-weight="500" fill="#141416">di Lamport</text>
+      <rect x="18" y="124" width="248" height="6" rx="3" fill="#e8eefc"/>
+      <rect x="18" y="124" width="149" height="6" rx="3" fill="url(#gCob)"/>
+      <text x="18" y="146" class="sans" font-size="10.5" fill="#8a8a92">Sezione 3 di 5</text>
+      <text x="266" y="146" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#1565f2">60%</text>
+      <rect x="18" y="156" width="124" height="32" rx="16" fill="url(#gCob)"/>
+      <text x="80" y="177" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#ffffff">Riprendi →</text>
+      <rect x="152" y="156" width="114" height="32" rx="16" fill="#e9f8f0" stroke="#c6ecd8"/>
+      <text x="209" y="177" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#248a5c">+ Quiz · 5</text>
+    </g>
+
+    <!-- Card 1.4 (locked) -->
+    <g id="unit-1-4" transform="translate(997 648)">
+      <rect width="236" height="162" rx="22" fill="url(#gGrey)" filter="url(#shSoft)"/>
+      <rect x="5" y="5" width="226" height="152" rx="18" fill="#fbfbfc"/>
+      <rect x="18" y="18" width="32" height="32" rx="10" fill="#f1f2f5"/>
+      <path d="M26 27 h-3 v14 h3 M42 27 h3 v14 h-3" fill="none" stroke="#8a8a92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="29" cy="34" r="1.8" fill="#8a8a92"/>
+      <circle cx="34" cy="34" r="1.8" fill="#8a8a92"/>
+      <circle cx="39" cy="34" r="1.8" fill="#8a8a92"/>
+      <text x="60" y="31" class="mono" font-size="11" fill="#8a8a92">1.4</text>
+      <text x="60" y="46" class="sans" font-size="10.5" fill="#8a8a92">35 min</text>
+      <circle cx="206" cy="34" r="11" fill="#f1f2f5"/>
+      <rect x="201" y="34" width="10" height="7" rx="1.5" fill="#8a8a92"/>
+      <path d="M203 34 v-2.5 a3 3 0 0 1 6 0 v2.5" fill="none" stroke="#8a8a92" stroke-width="1.5"/>
+      <text x="18" y="80" class="serif" font-size="18" font-weight="500" fill="#4b4b52">Orologi Vettoriali</text>
+      <text x="18" y="101" class="sans" font-size="12" fill="#8a8a92">Da iniziare</text>
+      <path d="M18 116 H218" stroke="#eef0f3"/>
+      <rect x="18" y="126" width="120" height="22" rx="11" fill="#f1f4fb" stroke="#dbe5fb"/>
+      <rect x="27" y="137" width="7" height="5" rx="1" fill="#4b6aa8"/>
+      <path d="M28.5 137 v-1.8 a2 2 0 0 1 4 0 v1.8" fill="none" stroke="#4b6aa8" stroke-width="1.2"/>
+      <text x="41" y="141" class="sans" font-size="11" font-weight="500" fill="#4b6aa8">Prerequisito 1.3</text>
+      <circle cx="205" cy="137" r="11" fill="#f1f2f5"/>
+      <path d="M200 137 h9 M206 133.5 l3.5 3.5 l-3.5 3.5" fill="none" stroke="#b9bfcc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- nodes -->
+    <g id="nodes">
+      <circle cx="325" cy="582" r="14" fill="#48c788" stroke="#ffffff" stroke-width="4" filter="url(#shSoft)"/>
+      <path d="M319.5 582 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="575" cy="612" r="14" fill="#48c788" stroke="#ffffff" stroke-width="4" filter="url(#shSoft)"/>
+      <path d="M569.5 612 l3.5 3.5 l6.5 -7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="845" cy="574" r="19" fill="url(#gCob)" stroke="#ffffff" stroke-width="4" filter="url(#shCob)"/>
+      <path d="M841 567 L852 574 L841 581Z" fill="#ffffff"/>
+      <circle cx="1115" cy="608" r="13" fill="#ffffff" stroke="#b9bfcc" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="1115" y="612" text-anchor="middle" class="mono" font-size="11" fill="#8a8a92">4</text>
+    </g>
+
+    <!-- subtle bottom legend -->
+    <g id="legend" class="sans" font-size="11.5" fill="#4b4b52">
+      <circle cx="1102" cy="838" r="5" fill="#48c788"/>
+      <text x="1112" y="842">Verificata</text>
+      <circle cx="1192" cy="838" r="5" fill="#1565f2"/>
+      <text x="1202" y="842">In corso</text>
+      <circle cx="1272" cy="838" r="4.5" fill="#ffffff" stroke="#b9bfcc" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <text x="1282" y="842">Da iniziare</text>
+    </g>
+  </g>
+</svg>

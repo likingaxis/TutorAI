@@ -3152,11 +3152,8 @@ mark.hl-green { background: rgba(56, 198, 134, 0.28); color: inherit; padding: 0
             <span class="chip g" id="saveChip" role="status"><span class="d" aria-hidden="true"></span><span id="saveText">Salvato in sessione</span></span>
           </div>
           <div class="studio-note-controls">
-            <button type="button" class="studio-control icon-only" id="noteToolsButton" aria-label="Fissa barra degli strumenti" title="Fissa barra degli strumenti" aria-controls="paperDockWrap" aria-pressed="false" onclick="toggleNoteTools()">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 5 3 4v2H7v-2l3-4-1-5Zm3 11v7"/></svg>
-            </button>
             <div class="note-menu-wrap static-pop">
-              <button type="button" class="studio-control icon-only" id="noteStyleButton" aria-label="Aspetto del foglio" title="Aspetto del foglio" aria-controls="noteStylePop" aria-expanded="false" onclick="event.stopPropagation();toggleNoteStyleMenu()">Aa</button>
+              <button type="button" class="studio-control note-ctrl-aa" id="noteStyleButton" aria-label="Aspetto del foglio" title="Aspetto del foglio" aria-controls="noteStylePop" aria-expanded="false" onclick="event.stopPropagation();toggleNoteStyleMenu()">Aa</button>
               <div class="note-style-pop hidden" id="noteStylePop" role="region" aria-labelledby="noteAppearanceLabel" onclick="event.stopPropagation()" onchange="changeNoteAppearance(event.target)">
                 <div class="note-appearance-head">
                   <strong id="noteAppearanceLabel">Aspetto del foglio</strong>
@@ -3204,20 +3201,8 @@ mark.hl-green { background: rgba(56, 198, 134, 0.28); color: inherit; padding: 0
                 </fieldset>
               </div>
             </div>
-            <div class="note-menu-wrap static-pop">
-              <button type="button" class="studio-control icon-only" id="noteShareButton" aria-label="Condividi appunti" title="Condividi appunti" aria-controls="noteSharePop" aria-expanded="false" onclick="event.stopPropagation();toggleNoteShareMenu()">
-                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
-              </button>
-              <div class="note-share-pop hidden" id="noteSharePop" onclick="event.stopPropagation()">
-                <div class="note-style-title">Condivisione &amp; Obsidian</div>
-                <button type="button" onclick="copyNoteShareLink();toggleNoteShareMenu(false)">Copia link nota <span>🔗</span></button>
-                <button type="button" onclick="copyNoteObsidianMarkdown();toggleNoteShareMenu(false)">Copia per Obsidian <span>.md</span></button>
-                <button type="button" onclick="exportMarkdown();toggleNoteShareMenu(false)">Scarica file Markdown <span>↓</span></button>
-                <div class="note-share-linkbox" id="noteSharePreviewUrl">tutorai.app/note/lamport-v1</div>
-              </div>
-            </div>
-            <select class="studio-note-revision" id="revSelect" aria-label="Versione degli appunti" onchange="switchRevision(this.value)">
-              <option value="v1">v1 · Bozza</option>
+            <select class="studio-note-revision mono" id="revSelect" aria-label="Versione degli appunti" onchange="switchRevision(this.value)">
+              <option value="v1">v1</option>
             </select>
             <div class="note-menu-wrap">
               <button type="button" class="studio-control icon-only" id="noteMenuButton" aria-label="Azioni sugli appunti" title="Azioni sugli appunti" aria-controls="noteMenuPop" aria-expanded="false" onclick="event.stopPropagation();toggleNoteMenu()">⋯</button>
@@ -3228,7 +3213,11 @@ mark.hl-green { background: rgba(56, 198, 134, 0.28); color: inherit; padding: 0
                 <button data-note-write onclick="toggleNoteMenu(false);insertFromNoteDock('formula')">Nuova formula <span>Σ</span></button>
                 <button data-note-write onclick="toggleNoteMenu(false);insertFromNoteDock('code')">Nuovo blocco di codice <span>&lt;/&gt;</span></button>
                 <div class="note-menu-sep"></div>
-                <button onclick="exportMarkdown();toggleNoteMenu(false)">Esporta Markdown <span>.md</span></button>
+                <button type="button" id="noteToolsButton" data-note-write aria-controls="paperDockWrap" aria-pressed="false" onclick="toggleNoteTools();toggleNoteMenu(false)">Barra strumenti fissa <span id="noteToolsState">Off</span></button>
+                <button type="button" onclick="copyNoteShareLink();toggleNoteMenu(false)">Copia link nota <span>🔗</span></button>
+                <button type="button" onclick="copyNoteObsidianMarkdown();toggleNoteMenu(false)">Copia per Obsidian <span>.md</span></button>
+                <button type="button" onclick="exportMarkdown();toggleNoteMenu(false)">Esporta Markdown <span>↓</span></button>
+                <div class="note-menu-sep"></div>
                 <button id="btnBlankToggle" data-note-write style="color:var(--red-i)" onclick="toggleEmptyNote();toggleNoteMenu(false)">Svuota foglio</button>
               </div>
             </div>
@@ -4013,6 +4002,8 @@ function makeInitialState() {
     profileBrainMode: 'constellation',
     attivitaFilter: 'tutto',
     onboardingDiagStates: {},
+    courseMaterialsOpen: false,
+    courseMaterialsFilter: 'all',
     addLessonSelectedFile: '',
     addLessonPending: null,
     masteryByCourse: {
@@ -4220,6 +4211,8 @@ function setView(v) {
 
 function openHomeHub() { app.homeSubView = 'hub'; setView('corso'); }
 function openCourseDetail(cid) {
+  app.courseMaterialsOpen = false;
+  app.courseMaterialsFilter = 'all';
   if (cid && COURSES_DATA[cid]) selectCourse(cid);
   setView('dettaglio');
 }
@@ -4596,12 +4589,13 @@ function renderHomeView() {
   const figure = document.getElementById('resumeLessonFigure');
   const diagram = getUnitStudyDiagram(unit);
   figure.classList.toggle('hidden', !diagram);
-  const sig = diagram ? `${diagram}:${unit?.id || ''}` : '';
+  const activeEv = diagram === 'lamport' ? (app.activeDiagramEvent || 'e22') : '';
+  const sig = diagram ? `${diagram}:${unit?.id || ''}:${activeEv}` : '';
   if (figure.dataset.diagram !== sig) {
     figure.dataset.diagram = sig;
     const title = diagram === 'lamport' ? 'Eventi e messaggi tra processi' : STUDY_DIAGRAMS[diagram]?.title;
     figure.innerHTML = title
-      ? `${renderHeroBlueprintDiagram(diagram, unit, course)}<figcaption>${escapeCourseText(title)}</figcaption>`
+      ? `${renderHeroBlueprintDiagram(diagram, unit, course)}<figcaption><span>${escapeCourseText(title)}</span></figcaption>`
       : '';
   }
 
@@ -4679,73 +4673,16 @@ function noteExcerpt(note) {
 }
 
 function renderHeroBlueprintDiagram(kind, unit, course) {
-  if (kind === 'lamport') {
-    return `<svg class="hero-blueprint-svg" viewBox="0 0 460 156" width="100%" role="img" aria-label="Schema messaggi ed eventi tra processi P1, P2 e P3">
-      <defs>
-        <pattern id="hero-bp-dots" width="16" height="16" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="0.9" fill="rgba(255,255,255,0.22)"/>
-        </pattern>
-        <marker id="hero-bp-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1.5 9 5 1 8.5" fill="none" stroke="#7ef7c5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-        <marker id="hero-bp-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1.5 9 5 1 8.5" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-      </defs>
-      <rect x="2" y="2" width="456" height="152" rx="12" fill="url(#hero-bp-dots)" stroke="rgba(255,255,255,0.12)"/>
-      <g font-family="var(--mono)" font-size="10.5" font-weight="700">
-        <rect x="12" y="24" width="32" height="22" rx="7" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.24)"/><text x="28" y="39" text-anchor="middle" fill="#fff">P₁</text>
-        <rect x="12" y="68" width="32" height="22" rx="7" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.24)"/><text x="28" y="83" text-anchor="middle" fill="#fff">P₂</text>
-        <rect x="12" y="112" width="32" height="22" rx="7" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.24)"/><text x="28" y="127" text-anchor="middle" fill="#fff">P₃</text>
-      </g>
-      <g stroke="rgba(255,255,255,0.28)" stroke-width="1.4" stroke-linecap="round">
-        <line x1="52" y1="35" x2="438" y2="35"/><line x1="52" y1="79" x2="438" y2="79"/><line x1="52" y1="123" x2="438" y2="123"/>
-      </g>
-      <path class="hero-msg-flow" d="M108 38 L224 76" stroke="#7ef7c5" stroke-width="2" fill="none" marker-end="url(#hero-bp-mint)"/>
-      <path class="hero-msg-flow hero-msg-flow-alt" d="M236 77 L334 38" stroke="rgba(255,255,255,0.92)" stroke-width="2" fill="none" marker-end="url(#hero-bp-white)"/>
-      <rect x="148" y="42" width="56" height="16" rx="8" fill="rgba(126,247,197,0.16)" stroke="rgba(126,247,197,0.45)"/>
-      <text x="176" y="53" text-anchor="middle" font-size="9" font-weight="700" font-family="var(--mono)" fill="#9effd6">m₁ (t=1)</text>
-      <rect x="298" y="54" width="56" height="16" rx="8" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
-      <text x="326" y="65" text-anchor="middle" font-size="9" font-weight="700" font-family="var(--mono)" fill="#fff">m₂ (t=2)</text>
-      <circle cx="104" cy="35" r="5" fill="#fff" stroke="#184fc8" stroke-width="2"/>
-      <circle cx="152" cy="79" r="5" fill="#fff" stroke="#184fc8" stroke-width="2"/>
-      <circle class="hero-pulse-ring" cx="232" cy="79" r="13" fill="rgba(126,247,197,0.24)"/>
-      <circle class="hero-spark" cx="232" cy="79" r="6" fill="#7ef7c5" stroke="#0d2f7e" stroke-width="2"/>
-      <circle cx="342" cy="35" r="5" fill="#fff" stroke="#184fc8" stroke-width="2"/>
-      <circle cx="284" cy="123" r="5" fill="rgba(255,255,255,0.85)" stroke="#184fc8" stroke-width="2"/>
-      <g font-family="var(--mono)" font-size="9.5" font-weight="700" fill="#fff">
-        <rect x="86" y="10" width="36" height="16" rx="8" fill="rgba(8,25,68,0.52)" stroke="rgba(255,255,255,0.2)"/><text x="104" y="21" text-anchor="middle">C=1</text>
-        <rect x="210" y="92" width="44" height="17" rx="8.5" fill="#7ef7c5"/><text x="232" y="104" text-anchor="middle" fill="#09235c">C=2</text>
-        <rect x="324" y="10" width="36" height="16" rx="8" fill="rgba(8,25,68,0.52)" stroke="rgba(255,255,255,0.2)"/><text x="342" y="21" text-anchor="middle">C=3</text>
-        <rect x="260" y="132" width="48" height="15" rx="7.5" fill="rgba(8,25,68,0.45)" stroke="rgba(126,247,197,0.42)"/><text x="284" y="143" text-anchor="middle" fill="#9effd6">C=1 (∥)</text>
-      </g>
-    </svg>`;
-  }
-  const spec = STUDY_DIAGRAMS[kind];
-  if (spec) {
-    const scaleX = x => Math.round(x * 460 / 560);
-    const scaleY = y => Math.round(y * 150 / 170);
-    const halfW = 58;
-    const edges = spec.edges.map(([from, to, label]) => {
-      const a = spec.nodes[from], b = spec.nodes[to];
-      const x1 = scaleX(a.x) + halfW + 2, y1 = scaleY(a.y);
-      const x2 = scaleX(b.x) - halfW - 4, y2 = scaleY(b.y);
-      return `<path class="hero-msg-flow" d="M${x1} ${y1} L${x2} ${y2}" stroke="#7ef7c5" stroke-width="2" fill="none" marker-end="url(#hero-bp-topic-arr)"/>
-        ${label ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 7}" text-anchor="middle" font-size="11" font-weight="700" fill="#9effd6">${escapeCourseText(label)}</text>` : ''}`;
-    }).join('');
-    const nodes = spec.nodes.map(({ x, y, label, detail }, idx) => {
-      const cx = scaleX(x), cy = scaleY(y);
-      const isLast = idx === spec.nodes.length - 1;
-      return `<rect x="${cx - halfW}" y="${cy - 20}" width="${halfW * 2}" height="40" rx="10" fill="${isLast ? 'rgba(126,247,197,0.18)' : 'rgba(255,255,255,0.12)'}" stroke="${isLast ? 'rgba(126,247,197,0.56)' : 'rgba(255,255,255,0.24)'}"/>
-        <text x="${cx}" y="${cy + (detail ? -2 : 4)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${escapeCourseText(label)}</text>
-        ${detail ? `<text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,0.78)">${escapeCourseText(detail)}</text>` : ''}`;
-    }).join('');
-    return `<svg class="hero-blueprint-svg" viewBox="0 0 460 150" width="100%" role="img" aria-label="${escapeCourseText(spec.description)}">
-      <defs>
-        <pattern id="hero-bp-topic-dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="rgba(255,255,255,0.2)"/></pattern>
-        <marker id="hero-bp-topic-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1.5 9 5 1 8.5" fill="none" stroke="#7ef7c5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-      </defs>
-      <rect x="2" y="2" width="456" height="146" rx="12" fill="url(#hero-bp-topic-dots)" stroke="rgba(255,255,255,0.12)"/>
-      ${edges}${nodes}
-    </svg>`;
-  }
-  return renderStudioDiagram(kind, unit?.num || '', 'home-study-arrow', 'e22');
+  const activeEvent = kind === 'lamport' ? (app.activeDiagramEvent || 'e22') : undefined;
+  const realSvg = renderStudioDiagram(kind, unit?.num || '', 'home-study-arrow', activeEvent, false);
+  return `
+    <div class="hero-diagram-frame">
+      <div class="hero-diagram-bar">
+        <span class="hero-ai-svg-badge">${icon('i-study-spark')} SVG generato dall'AI</span>
+        ${unit?.num ? `<span class="hero-diagram-unit mono">${escapeCourseText(unit.num)}</span>` : ''}
+      </div>
+      <div class="hero-diagram-canvas">${realSvg}</div>
+    </div>`;
 }
 
 function renderDeskNote(recent) {
@@ -4795,6 +4732,52 @@ function openDeskNote(courseId, unitId) {
   setMobilePane('right');
 }
 
+function toggleCourseMaterialsDrawer(force, filter = null) {
+  app.courseMaterialsOpen = typeof force === 'boolean' ? force : !app.courseMaterialsOpen;
+  if (filter) app.courseMaterialsFilter = filter;
+  else if (app.courseMaterialsOpen && !app.courseMaterialsFilter) app.courseMaterialsFilter = 'all';
+  renderCourseDetailView();
+  if (app.courseMaterialsOpen) {
+    requestAnimationFrame(() => document.querySelector('#courseMaterialsDrawer .materials-drawer-close')?.focus({ preventScroll: true }));
+  } else {
+    requestAnimationFrame(() => document.querySelector('#courseDetailContainer .detail-materials-btn')?.focus({ preventScroll: true }));
+  }
+}
+
+function setCourseMaterialsFilter(filter) {
+  app.courseMaterialsFilter = filter || 'all';
+  renderCourseDetailView();
+}
+
+function runCourseSourceOcr(courseId, sourceIndex) {
+  const course = COURSES_DATA[courseId];
+  const src = course?.sources?.[sourceIndex];
+  if (!src) return;
+  src.ok = true;
+  src.info = `${src.pages || 6} pagine · OCR completato e indicizzato`;
+  renderCourseDetailView();
+  renderSidebar();
+  renderFileFinder();
+  showToast(`OCR completato per ${src.nome}`);
+}
+
+function formatShortExamDate(isoDate) {
+  if (!isoDate) return '12 feb';
+  const d = new Date(`${isoDate}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return String(isoDate);
+  return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }).replace('.', '');
+}
+
+function renderJourneyCardMotif(unit, statusTone) {
+  if (statusTone === 'done') {
+    return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M5 17C9 9 11 19 15 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.5 2.5"/><circle cx="5" cy="17" r="2.3" fill="currentColor"/><circle cx="17" cy="7" r="2.3" fill="#48c788"/></svg>`;
+  }
+  if (statusTone === 'cur' || statusTone === 'review') {
+    return `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.9"/><path d="M12 8v4l3 2.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+  return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M8 7H5v10h3M16 7h3v10h-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="14.5" cy="12" r="1.3" fill="currentColor"/></svg>`;
+}
+
 function renderCourseDetailView() {
   const target = document.getElementById('courseDetailContainer');
   if (!target) return;
@@ -4803,16 +4786,60 @@ function renderCourseDetailView() {
   const recent = app.lastStudied;
   const next = course.units.find(u => u.stato === 'studiato_da_verificare' && u.id === app.unitId)
     || course.units.find(u => u.stato === 'in_corso' && (u.id === app.unitId || (recent?.courseId === course.id && u.id === recent.unitId)))
-    || course.units.find(u => ['in_corso', 'studiato_da_verificare', 'non_studiato'].includes(u.stato));
-  const labels = {
-    dimostrato: 'Verificata', in_corso: 'Riprendi',
-    studiato_da_verificare: 'Studiata', da_ripassare: 'Da ripassare', non_studiato: 'Da iniziare'
-  };
+    || course.units.find(u => ['in_corso', 'studiato_da_verificare', 'da_ripassare', 'non_studiato'].includes(u.stato));
   const ocrIssues = course.sources.filter(s => !s.ok).length;
   const verifiedCount = course.units.filter(unit => unit.stato === 'dimostrato').length;
+  const n = Math.max(1, course.units.length);
+  const svgW = Math.max(760, n * 260);
+  const svgH = 120;
+  const cxSvg = i => ((i + 0.5) / n) * svgW;
+  const cxPct = i => ((i + 0.5) / n) * 100;
+  const cySvg = i => (n === 1 ? 60 : (i % 2 === 0 ? 44 : 76));
+
+  const gradId = `journey-em-cob-${course.id}`;
+  const pathSegments = [];
+  if (course.units.length) {
+    const firstDone = course.units[0].stato === 'dimostrato';
+    const x0 = cxSvg(0), y0 = cySvg(0);
+    pathSegments.push(`<path d="M 22 60 Q ${(22 + x0) / 2} 60 ${x0} ${y0}" fill="none" stroke="${firstDone ? 'var(--green)' : 'var(--faint)'}" stroke-opacity="${firstDone ? '0.65' : '0.55'}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>`);
+    for (let i = 0; i < course.units.length - 1; i++) {
+      const a = course.units[i];
+      const b = course.units[i + 1];
+      const x1 = cxSvg(i), y1 = cySvg(i);
+      const x2 = cxSvg(i + 1), y2 = cySvg(i + 1);
+      const mx = (x1 + x2) / 2;
+      const d = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+      const bothDone = a.stato === 'dimostrato' && b.stato === 'dimostrato';
+      const toActive = a.stato === 'dimostrato' && (b.id === next?.id || ['in_corso', 'studiato_da_verificare', 'da_ripassare'].includes(b.stato));
+      if (bothDone) {
+        pathSegments.push(`<path d="${d}" fill="none" stroke="var(--card)" stroke-opacity="0.9" stroke-width="11" stroke-linecap="round"/>`);
+        pathSegments.push(`<path d="${d}" fill="none" stroke="var(--green)" stroke-width="4.2" stroke-linecap="round"/>`);
+      } else if (toActive) {
+        pathSegments.push(`<path d="${d}" fill="none" stroke="var(--card)" stroke-opacity="0.9" stroke-width="11" stroke-linecap="round"/>`);
+        pathSegments.push(`<path d="${d}" fill="none" stroke="url(#${gradId})" stroke-width="4.2" stroke-linecap="round"/>`);
+      } else {
+        pathSegments.push(`<path d="${d}" fill="none" stroke="var(--faint)" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>`);
+      }
+    }
+    const lastUnit = course.units[course.units.length - 1];
+    const xl = cxSvg(course.units.length - 1), yl = cySvg(course.units.length - 1);
+    const lastDone = lastUnit.stato === 'dimostrato';
+    pathSegments.push(`<path d="M ${xl} ${yl} Q ${(xl + svgW - 26) / 2} 60 ${svgW - 26} 60" fill="none" stroke="${lastDone ? 'var(--green)' : 'var(--faint)'}" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>`);
+  }
+
+  const totalMinutes = course.units.reduce((acc, u) => acc + Math.max(15, Math.round((u.slides || 24) * 1.15)), 0);
+  const hours = Math.floor(totalMinutes / 60);
+  const mins = totalMinutes % 60;
+  const durationLabel = hours ? `${hours}h ${mins ? mins + 'm' : ''}`.trim() : `${mins}m`;
+  const examLabel = formatShortExamDate(course.dataEsame);
+  const matFilter = app.courseMaterialsFilter || 'all';
+  const filteredSources = course.sources.map((s, idx) => ({ ...s, idx })).filter(s => matFilter === 'all' ? true : matFilter === 'ocr' ? !s.ok : s.ok);
 
   target.innerHTML = `
-    <button type="button" class="btn ghost detail-back" onclick="openHomeHub()">← Corsi</button>
+    <div class="detail-topbar">
+      <button type="button" class="btn ghost detail-back" onclick="openHomeHub()">← Corsi</button>
+      <span class="detail-crumb mono">CORSI <span>/</span> <b>${escapeCourseText(course.nome.toUpperCase())}</b></span>
+    </div>
     <header class="course-heading study-band">
       <svg class="study-band-waves" viewBox="0 0 1180 220" preserveAspectRatio="none" aria-hidden="true"><use href="#study-waves"/></svg>
       <span class="course-heading-badge" aria-hidden="true">${renderSubjectSvg(course.kind, course.accent)}</span>
@@ -4820,41 +4847,190 @@ function renderCourseDetailView() {
         <h1>${escapeCourseText(course.nome)}</h1>
         <p>${course.percorso === 'lezione' ? 'Lezione per lezione' : 'Preparazione esame'} · ${plural(course.units.length, 'lezione', 'lezioni')}</p>
         <div class="course-heading-progress">
+          <div class="course-hero-segments" style="--segments:${n}" aria-hidden="true">
+            ${course.units.map(u => `<i class="${u.stato === 'dimostrato' ? 'verified' : (u.stato === 'in_corso' || u.stato === 'studiato_da_verificare') ? 'in-progress' : u.stato === 'da_ripassare' ? 'review' : ''}"></i>`).join('')}
+          </div>
           <span>${verifiedCount} di ${course.units.length} unità verificate</span>
-          <progress aria-hidden="true" value="${verifiedCount}" max="${course.units.length}"></progress>
         </div>
+      </div>
+      <div class="course-heading-art" aria-hidden="true">
+        <svg viewBox="0 0 260 110" width="260" height="110">
+          <g font-family="var(--mono)" font-size="9" fill="rgba(255,255,255,0.72)">
+            <text x="6" y="22">P1</text><text x="6" y="56">P2</text><text x="6" y="90">P3</text>
+          </g>
+          <path d="M26 19H248M26 53H248M26 87H248" stroke="rgba(255,255,255,0.3)" stroke-width="1.3"/>
+          <path d="M62 19L120 51M156 53L202 85M222 87L240 21" stroke="rgba(255,255,255,0.8)" stroke-width="1.4" fill="none"/>
+          <circle cx="62" cy="19" r="3.5" fill="#fff"/><circle cx="120" cy="53" r="3.5" fill="#fff"/>
+          <circle cx="156" cy="53" r="3.5" fill="#fff"/><circle cx="202" cy="87" r="3.5" fill="#fff"/>
+          <circle cx="222" cy="87" r="3.5" fill="#8ee0b5"/><circle cx="240" cy="19" r="3.5" fill="#8ee0b5"/>
+        </svg>
       </div>
     </header>
     <section aria-labelledby="courseLessonsTitle" style="--course-accent:${course.accent}">
       <header class="detail-actions">
-        <h2 id="courseLessonsTitle">Lezioni del corso</h2>
+        <div class="detail-title-group">
+          <h2 id="courseLessonsTitle">Il tuo percorso</h2>
+          <span class="detail-subtitle">Ogni tappa si sblocca dopo la verifica</span>
+        </div>
         <div>
-          ${ocrIssues ? `<button type="button" class="btn ghost detail-ocr-notice" onclick="openFileFinder('${course.id}', 'sources')">${icon('i-alert')} ${plural(ocrIssues, 'file senza OCR', 'file senza OCR')}</button>` : ''}
-          <button type="button" class="btn" onclick="openFileFinder('${course.id}')">${icon('i-folder')} Materiali</button>
+          ${ocrIssues ? `<button type="button" class="btn ghost detail-ocr-notice" onclick="toggleCourseMaterialsDrawer(true, 'ocr')">${icon('i-alert')} ${plural(ocrIssues, 'file senza OCR', 'file senza OCR')}</button>` : ''}
+          <button type="button" class="btn detail-materials-btn" aria-expanded="${Boolean(app.courseMaterialsOpen)}" onclick="toggleCourseMaterialsDrawer()">${icon('i-folder')} Materiali · ${course.sources.length}</button>
           <button type="button" class="btn add-lesson-trigger" onclick="openAddLessonModal('${course.id}')">${icon('i-course-plus')} Aggiungi lezione</button>
         </div>
       </header>
-      <ol class="course-lessons">
-        ${course.units.map(u => {
-          const state = labels[u.stato] || 'Apri';
-          const highlighted = u.id === next?.id;
-          const verified = u.stato === 'dimostrato';
-          const needsQuiz = ['studiato_da_verificare', 'da_ripassare'].includes(u.stato);
-          return `
-            <li class="unit-row-wrap">
-              <button type="button" class="unit-row ${highlighted ? 'cur' : ''}"${highlighted ? ' aria-current="step"' : ''} onclick="selectUnit('${u.id}')">
-                <span class="unit-num-box ${verified ? 'done' : highlighted ? 'cur' : ''}" aria-hidden="true">${verified ? icon('i-check') : escapeCourseText(u.num)}</span>
-                <strong>${escapeCourseText(u.titolo.startsWith(u.num + ' ') ? u.titolo.slice(u.num.length + 1) : u.titolo)}</strong>
-                <span class="unit-row-end">
-                  <span class="unit-state">${highlighted && u.stato === 'non_studiato' ? 'Inizia' : state}</span>
-                  <span class="unit-chevron" aria-hidden="true">${icon('i-course-arrow')}</span>
-                </span>
-              </button>
-              ${needsQuiz ? `<button type="button" class="unit-quick-quiz" onclick="startRipassoSessionFor('${course.id}', '${u.id}')">${u.stato === 'da_ripassare' ? 'Ripassa →' : 'Fai il quiz →'}</button>` : ''}
-            </li>`;
-        }).join('')}
-      </ol>
-    </section>`;
+      <div class="journey-map-panel">
+        <div class="journey-map-top">
+          <span class="journey-map-kicker mono">MAPPA DEL PERCORSO</span>
+          <span class="journey-map-meta">· ${plural(course.units.length, 'tappa', 'tappe')} · ~${durationLabel}</span>
+        </div>
+        <div class="journey-track-scroll">
+          <div class="journey-grid" style="--journey-cols:${n}">
+            ${course.units.map((u, idx) => {
+              const verified = u.stato === 'dimostrato';
+              const highlighted = u.id === next?.id;
+              const isReview = u.stato === 'da_ripassare';
+              const isActive = highlighted || u.stato === 'in_corso' || u.stato === 'studiato_da_verificare' || isReview;
+              const tone = verified ? 'done' : highlighted ? 'cur' : isReview ? 'review' : isActive ? 'cur' : 'idle';
+              const cleanTitle = u.titolo.startsWith(u.num + ' ') ? u.titolo.slice(u.num.length + 1) : u.titolo;
+              const estMin = Math.max(15, Math.round((u.slides || 24) * 1.15));
+              const prevUnit = idx > 0 ? course.units[idx - 1] : null;
+              const examRecord = app.completedExams.find(ex => ex.courseId === course.id && ex.unitId === u.id);
+              const pct = u.stato === 'studiato_da_verificare' ? 90 : u.stato === 'in_corso' ? 60 : isReview ? 45 : 0;
+              const rowPlacement = `grid-column:${idx + 1};grid-row:${idx % 2 === 0 ? 1 : 3}`;
+              const nodeTone = verified ? 'done' : highlighted ? 'cur' : isReview ? 'review' : 'idle';
+              return `
+                <article class="journey-card is-${tone}${idx % 2 === 0 ? ' is-top' : ' is-bottom'}" style="${rowPlacement}">
+                  <div class="journey-mobile-node is-${nodeTone}" aria-hidden="true">${verified ? icon('i-check') : highlighted ? '▶' : escapeCourseText(u.num)}</div>
+                  <div class="journey-card-head">
+                    <span class="journey-card-icon">${renderJourneyCardMotif(u, tone)}</span>
+                    <div class="journey-card-meta">
+                      <span class="journey-card-num mono">${escapeCourseText(u.num)}${highlighted && !verified ? ' · IN CORSO' : isReview ? ' · DA RIPASSARE' : ''}</span>
+                      <small>${estMin} min${highlighted && !verified ? ' · attiva' : ''}</small>
+                    </div>
+                    <span class="journey-card-corner ${verified ? 'is-done' : highlighted ? 'is-cur' : ''}" aria-hidden="true">
+                      ${verified ? icon('i-check') : highlighted ? icon('i-study-spark') : u.prereqOk === false ? icon('i-lock') : ''}
+                    </span>
+                  </div>
+                  <h3 class="journey-card-title">${escapeCourseText(cleanTitle)}</h3>
+                  ${highlighted && !verified ? `
+                    <div class="journey-card-prog">
+                      <div class="journey-card-prog-bar"><span style="width:${pct}%"></span></div>
+                      <div class="journey-card-prog-labels"><span>${u.stato === 'studiato_da_verificare' ? 'Pronta per verifica' : 'In corso'}</span><span class="mono">${pct}%</span></div>
+                    </div>
+                    <div class="journey-card-cta-row">
+                      <button type="button" class="btn blue-pri journey-btn-resume" onclick="selectUnit('${u.id}')">Riprendi →</button>
+                      <button type="button" class="btn journey-btn-quiz" onclick="startRipassoSessionFor('${course.id}', '${u.id}')">Fai il quiz →</button>
+                    </div>
+                  ` : verified ? `
+                    <div class="journey-card-foot">
+                      <span class="journey-status-pill is-done">✓ Verificata</span>
+                      ${examRecord ? `<span class="journey-score mono">${examRecord.correct}/${examRecord.total}</span>` : ''}
+                      <button type="button" class="journey-open-arrow" aria-label="Apri ${escapeCourseText(u.titolo)}" onclick="selectUnit('${u.id}')">${icon('i-course-arrow')}</button>
+                    </div>
+                  ` : isReview ? `
+                    <div class="journey-card-foot">
+                      <span class="journey-status-pill is-review">↻ Da ripassare</span>
+                      <button type="button" class="btn journey-btn-quiz" onclick="startRipassoSessionFor('${course.id}', '${u.id}')">Ripassa →</button>
+                      <button type="button" class="journey-open-arrow" aria-label="Apri ${escapeCourseText(u.titolo)}" onclick="selectUnit('${u.id}')">${icon('i-course-arrow')}</button>
+                    </div>
+                  ` : `
+                    <p class="journey-card-sub">Da iniziare</p>
+                    <div class="journey-card-foot">
+                      ${u.prereqOk === false && prevUnit ? `<span class="journey-prereq-pill">${icon('i-lock')} Prerequisito ${escapeCourseText(prevUnit.num)}</span>` : '<span class="journey-status-pill is-idle">In programma</span>'}
+                      <button type="button" class="journey-open-arrow" aria-label="Apri ${escapeCourseText(u.titolo)}" onclick="selectUnit('${u.id}')">${icon('i-course-arrow')}</button>
+                    </div>
+                  `}
+                </article>`;
+            }).join('')}
+            <div class="journey-spine-band" aria-hidden="true">
+              <svg class="journey-curve-svg" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="var(--green)"/>
+                    <stop offset="100%" stop-color="var(--blue)"/>
+                  </linearGradient>
+                </defs>
+                ${pathSegments.join('')}
+              </svg>
+              <div class="journey-anchor-start">
+                <span class="journey-anchor-dot"></span>
+                <span class="mono">INIZIO</span>
+              </div>
+              ${course.units.map((u, idx) => {
+                const verified = u.stato === 'dimostrato';
+                const highlighted = u.id === next?.id;
+                const isReview = u.stato === 'da_ripassare';
+                const nodeTone = verified ? 'done' : highlighted ? 'cur' : isReview ? 'review' : 'idle';
+                const y = cySvg(idx);
+                const isTop = idx % 2 === 0;
+                const stemTop = isTop ? 0 : y;
+                const stemH = isTop ? y : svgH - y;
+                return `
+                  <span class="journey-stem is-${nodeTone}" style="left:${cxPct(idx)}%;top:${stemTop}px;height:${stemH}px"></span>
+                  <button type="button" class="journey-node is-${nodeTone}" style="left:${cxPct(idx)}%;top:${y}px" aria-label="Apri ${escapeCourseText(u.titolo)}" onclick="selectUnit('${u.id}')">
+                    ${verified ? icon('i-check') : highlighted ? '<span class="journey-play-tri"></span>' : escapeCourseText(String(idx + 1))}
+                  </button>`;
+              }).join('')}
+              <div class="journey-anchor-end">
+                <span class="journey-flag-pole"></span>
+                <span class="journey-flag-dot"></span>
+                <span class="mono">ESAME</span>
+                <small class="mono">${escapeCourseText(examLabel)}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-map-legend" aria-hidden="true">
+          <span><i class="leg-dot is-done"></i> Verificata</span>
+          <span><i class="leg-dot is-cur"></i> In corso</span>
+          <span><i class="leg-dot is-idle"></i> Da iniziare</span>
+        </div>
+      </div>
+    </section>
+    ${app.courseMaterialsOpen ? `
+      <div class="course-materials-backdrop" onclick="toggleCourseMaterialsDrawer(false)"></div>
+      <aside class="course-materials-drawer" id="courseMaterialsDrawer" role="dialog" aria-modal="true" aria-labelledby="materialsDrawerTitle">
+        <header class="materials-drawer-head">
+          <div>
+            <span class="mono materials-drawer-kicker">MATERIALI DEL CORSO</span>
+            <h3 id="materialsDrawerTitle">${escapeCourseText(course.nome)}</h3>
+          </div>
+          <button type="button" class="btn ghost materials-drawer-close" aria-label="Chiudi materiali" onclick="toggleCourseMaterialsDrawer(false)">✕</button>
+        </header>
+        <div class="materials-drawer-tabs" role="tablist" aria-label="Filtra materiali">
+          <button type="button" role="tab" aria-selected="${matFilter === 'all'}" onclick="setCourseMaterialsFilter('all')">Tutti · ${course.sources.length}</button>
+          <button type="button" role="tab" aria-selected="${matFilter === 'ok'}" onclick="setCourseMaterialsFilter('ok')">Indicizzati · ${course.sources.length - ocrIssues}</button>
+          <button type="button" role="tab" aria-selected="${matFilter === 'ocr'}" onclick="setCourseMaterialsFilter('ocr')">Senza OCR · ${ocrIssues}</button>
+        </div>
+        ${ocrIssues ? `
+          <div class="materials-ocr-banner">
+            <div>
+              <strong>${plural(ocrIssues, 'file richiede riconoscimento OCR', 'file richiedono riconoscimento OCR')}</strong>
+              <small>Avvia la scansione testuale per indicizzare formule e concetti.</small>
+            </div>
+            <button type="button" class="btn blue-pri" onclick="runCourseSourceOcr('${course.id}', ${course.sources.findIndex(s => !s.ok)})">Avvia OCR</button>
+          </div>` : ''}
+        <div class="materials-drawer-list">
+          ${filteredSources.length ? filteredSources.map(s => `
+            <div class="materials-file-row ${s.ok ? '' : 'is-ocr'}">
+              <span class="materials-file-ic">${icon(s.ok ? 'i-file' : 'i-alert')}</span>
+              <div class="materials-file-copy">
+                <b>${escapeCourseText(s.nome)}</b>
+                <small>${escapeCourseText(s.info)}</small>
+              </div>
+              <div class="materials-file-actions">
+                ${s.ok
+                  ? `<span class="chip g">Pronto</span>`
+                  : `<button type="button" class="chip a" onclick="runCourseSourceOcr('${course.id}', ${s.idx})">Avvia OCR</button>`}
+                <button type="button" class="btn ghost" aria-label="Rimuovi ${escapeCourseText(s.nome)}" onclick="removeCourseSource(${s.idx});renderCourseDetailView()">${icon('i-trash')}</button>
+              </div>
+            </div>`).join('') : '<p class="materials-empty">Nessun materiale in questo filtro.</p>'}
+        </div>
+        <footer class="materials-drawer-foot">
+          <button type="button" class="btn" onclick="toggleCourseMaterialsDrawer(false);openFileFinder('${course.id}', 'sources')">Apri Archivio</button>
+          <button type="button" class="btn blue-pri" onclick="toggleCourseMaterialsDrawer(false);openAddLessonModal('${course.id}')">+ Aggiungi lezione</button>
+        </footer>
+      </aside>` : ''}`;
 }
 
 const FINDER_FOLDERS = [
@@ -5913,6 +6089,47 @@ function setWizardDiagState(uid, st) {
   renderWizardStep3();
 }
 
+function cycleWizardDiagState(uid, idx) {
+  const order = ['non_studiato', 'da_ripassare', 'studiato_da_verificare'];
+  const cur = (app.onboardingDiagStates && app.onboardingDiagStates[uid]) || (idx === 0 ? 'studiato_da_verificare' : 'non_studiato');
+  const next = order[(order.indexOf(cur) + 1) % order.length];
+  setWizardDiagState(uid, next);
+  requestAnimationFrame(() => document.getElementById(`wizDiagChip_${idx}`)?.focus({ preventScroll: true }));
+}
+
+function getWizardUnitDiag(u, idx) {
+  const diagMap = app.onboardingDiagStates || {};
+  return diagMap[u.id] || (idx === 0 ? 'studiato_da_verificare' : 'non_studiato');
+}
+
+function computeWizardRoadmapSummary(units) {
+  const priorityUnit = units.find((u, i) => getWizardUnitDiag(u, i) === 'da_ripassare')
+    || units.find((u, i) => getWizardUnitDiag(u, i) === 'non_studiato')
+    || units[0];
+  const rawTitle = (priorityUnit?.titolo || 'Prima unità').replace(/^\d+\.\d+\s+/, '').trim();
+  const shortPriority = rawTitle.length > 28 ? rawTitle.slice(0, 26).trim() + '…' : rawTitle;
+  const verifyCount = units.filter((u, i) => getWizardUnitDiag(u, i) === 'studiato_da_verificare').length;
+  const studyCount = units.length - verifyCount;
+  return {
+    priorityLabel: shortPriority || 'Prime unità',
+    studyChip: studyCount > 0 ? plural(studyCount, 'lezione da fare', 'lezioni da fare') : 'Ripasso rapido',
+    verifyChip: verifyCount > 0 ? plural(verifyCount, 'verifica rapida', 'verifiche rapide') : 'Quiz a fine unità',
+    examChip: formatShortExamDate(app.onboardingExamDate)
+  };
+}
+
+function updateWizardRoadmapLive() {
+  const box = document.getElementById('wizardRoadmapPanel');
+  if (!box) return;
+  const summary = computeWizardRoadmapSummary(app.extractedUnits);
+  const n1 = document.getElementById('wizRoadmapNode1Title');
+  const n1c = document.getElementById('wizRoadmapNode1Chip');
+  const n2c = document.getElementById('wizRoadmapNode2Chip');
+  if (n1) n1.textContent = `1 · Parti da: ${summary.priorityLabel}`;
+  if (n1c) n1c.textContent = summary.studyChip;
+  if (n2c) n2c.textContent = summary.verifyChip;
+}
+
 function createAndOpenNewCourse() {
   const name = getWizardCourseName();
   if (!name || !app.extractedUnits.length) return;
@@ -6045,52 +6262,76 @@ function renderWizardStep3() {
   const outEl = document.getElementById('extractedOutlineBox');
   const isExam = app.onboardingPath === 'esame';
   const units = app.extractedUnits;
-  const diagMap = app.onboardingDiagStates || {};
+  const courseName = getWizardCourseName() || 'Nuovo corso';
+  const examDateShort = formatShortExamDate(app.onboardingExamDate);
+
+  const diagLabels = {
+    studiato_da_verificare: { text: '✓ Già vista ▾', cls: 'is-known', hint: 'Già vista: passa subito alla verifica' },
+    non_studiato: { text: '● Nuova ▾', cls: 'is-new', hint: 'Nuova: studiala da zero' },
+    da_ripassare: { text: '↻ Da ripassare ▾', cls: 'is-review', hint: 'Da ripassare: priorità alta' }
+  };
 
   const unitsHtml = units.map((u, idx) => {
-    const curD = diagMap[u.id] || (idx === 0 ? 'studiato_da_verificare' : 'non_studiato');
+    const curD = getWizardUnitDiag(u, idx);
+    const chip = diagLabels[curD] || diagLabels.non_studiato;
     return `
       <div class="wizard-unit-row">
         <span class="num-pill">1.${idx + 1}</span>
-        <input class="input-field" aria-label="Titolo unità 1.${idx + 1}" maxlength="160" value="${escapeCourseText(u.titolo.replace(/^\d+\.\d+\s+/, ''))}" oninput="app.extractedUnits[${idx}].titolo=this.value">
+        <input class="input-field wizard-unit-title-input" aria-label="Titolo unità 1.${idx + 1}" maxlength="160" value="${escapeCourseText(u.titolo.replace(/^\d+\.\d+\s+/, ''))}" oninput="app.extractedUnits[${idx}].titolo=this.value;updateWizardRoadmapLive()">
         ${isExam ? `
-          <div class="diag-options" role="group" aria-label="Preparazione per l’unità 1.${idx + 1}">
-            <button type="button" class="diag-btn ${curD === 'non_studiato' ? 'on' : ''}" onclick="setWizardDiagState('${u.id}','non_studiato')">Nuova</button>
-            <button type="button" class="diag-btn ${curD === 'da_ripassare' ? 'on' : ''}" onclick="setWizardDiagState('${u.id}','da_ripassare')">Da ripassare</button>
-            <button type="button" class="diag-btn ${curD === 'studiato_da_verificare' ? 'on' : ''}" onclick="setWizardDiagState('${u.id}','studiato_da_verificare')">Già vista</button>
-          </div>` : `<span style="font-size:11.5px;color:var(--mut);white-space:nowrap">${u.note || 'Pronta'}</span>`}
-        ${units.length > 1 ? `<button type="button" class="btn ghost" aria-label="Rimuovi unità 1.${idx + 1}" style="width:26px;height:26px;padding:0;color:var(--mut)" onclick="app.extractedUnits.splice(${idx},1);renderWizardStep3()">✕</button>` : ''}
+          <button type="button" id="wizDiagChip_${idx}" class="wizard-level-chip ${chip.cls}" title="${chip.hint} (clicca per cambiare)" aria-label="Livello unità 1.${idx + 1}: ${chip.text.replace('▾', '').trim()}. Clicca per cambiare" onclick="cycleWizardDiagState('${u.id}', ${idx})">${chip.text}</button>` : `<span class="wizard-unit-ready">${escapeCourseText(u.note || 'Pronta')}</span>`}
+        ${units.length > 1 ? `<button type="button" class="btn ghost wizard-unit-remove" aria-label="Rimuovi unità 1.${idx + 1}" onclick="app.extractedUnits.splice(${idx},1);renderWizardStep3()">✕</button>` : ''}
       </div>`;
   }).join('');
 
+  const summary = computeWizardRoadmapSummary(units);
   const examRoadmapHtml = isExam ? `
-    <div style="margin-top:16px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <b style="font-size:13.5px">Piano personalizzato fino all'esame (${app.onboardingExamDate})</b>
-        <span class="chip a">${app.onboardingHours}h / sett · Diagnosi salvata</span>
-      </div>
-      <div class="roadmap-grid">
-        <div class="roadmap-phase">
-          <b style="color:var(--blue);display:block;margin-bottom:3px">Priorità 1 · Lacune & Basi</b>
-          <span>${escapeCourseText(units.find(x => diagMap[x.id] === 'da_ripassare')?.titolo || units[0]?.titolo || 'Prime unità')}</span>
-        </div>
-        <div class="roadmap-phase">
-          <b style="color:var(--amber-i);display:block;margin-bottom:3px">Settimana 3 · Verifiche</b>
-          <span>Test senza aiuti sulle unità "Già viste" per certificarle</span>
-        </div>
-        <div class="roadmap-phase">
-          <b style="color:var(--green-i);display:block;margin-bottom:3px">Pre-esame · ${app.onboardingExamDate}</b>
-          <span>Simulazione finale con esercizi del docente</span>
+    <div class="wizard-roadmap-panel" id="wizardRoadmapPanel">
+      <div class="wizard-roadmap-canvas" aria-live="polite">
+        <svg class="wizard-roadmap-svg" viewBox="0 0 760 88" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="wizRoadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--blue)"/>
+              <stop offset="52%" stop-color="#2286b8"/>
+              <stop offset="100%" stop-color="var(--green)"/>
+            </linearGradient>
+          </defs>
+          <path d="M126 50 C250 50 265 44 380 44 C495 44 510 38 634 38" fill="none" stroke="color-mix(in srgb, var(--blue) 14%, transparent)" stroke-width="12" stroke-linecap="round"/>
+          <path d="M126 50 C250 50 265 44 380 44 C495 44 510 38 634 38" fill="none" stroke="url(#wizRoadGrad)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 7"/>
+        </svg>
+        <div class="wizard-roadmap-nodes">
+          <div class="wizard-road-node is-start">
+            <span class="wizard-road-dot">1</span>
+            <strong id="wizRoadmapNode1Title">1 · Parti da: ${escapeCourseText(summary.priorityLabel)}</strong>
+            <span class="wizard-road-pill mono" id="wizRoadmapNode1Chip">${escapeCourseText(summary.studyChip)}</span>
+          </div>
+          <div class="wizard-road-node is-mid">
+            <span class="wizard-road-dot">2</span>
+            <strong>2 · Verifiche</strong>
+            <span class="wizard-road-pill mono" id="wizRoadmapNode2Chip">${escapeCourseText(summary.verifyChip)}</span>
+          </div>
+          <div class="wizard-road-node is-exam">
+            <span class="wizard-road-dot">⚑</span>
+            <strong>⚑ Esame</strong>
+            <span class="wizard-road-pill is-green mono">${escapeCourseText(summary.examChip)}</span>
+          </div>
         </div>
       </div>
     </div>` : '';
 
   outEl.innerHTML = `
-    <h3 class="wizard-progress-head" tabindex="-1">
-      <span>${isExam ? 'Conferma il piano d’esame' : 'Conferma le unità'}</span>
+    <div class="wizard-step3-head">
+      <div>
+        <h3 class="wizard-progress-head" tabindex="-1">
+          <span>${isExam ? 'Segna cosa conosci già' : 'Conferma le lezioni'}</span>
+        </h3>
+        <p class="wizard-step3-sub">${isExam ? 'Adattiamo l\'ordine delle lezioni e saltiamo i ripassi inutili.' : 'Conferma le lezioni estratte dai tuoi file'}</p>
+        ${isExam ? `<p class="wizard-step3-meta">${escapeCourseText(courseName)} · ${app.onboardingHours} h/sett · Esame ${escapeCourseText(examDateShort)}</p>` : ''}
+      </div>
       <span class="chip g">${plural(units.length, 'unità', 'unità')}</span>
-    </h3>
-    <div>${unitsHtml}</div>
+    </div>
+    ${isExam ? `<div class="wizard-units-cols"><span>Lezioni</span><span>Il tuo livello</span></div>` : ''}
+    <div class="wizard-units-list">${unitsHtml}</div>
     ${examRoadmapHtml}`;
 }
 
@@ -6134,8 +6375,8 @@ function syncRevSelect() {
   const sel = document.getElementById('revSelect');
   if (!sel) return;
   sel.innerHTML = app.version === 'v2'
-    ? `<option value="v1" ${app.inspectingVersion==='v1'?'selected':''}>v1 · Bozza</option><option value="v2" ${app.inspectingVersion==='v2'?'selected':''}>v2 · Revisionata</option>`
-    : `<option value="v1" selected>v1 · Bozza</option>`;
+    ? `<option value="v1" ${app.inspectingVersion==='v1'?'selected':''}>v1 · Bozza</option><option value="v2" ${app.inspectingVersion==='v2'?'selected':''}>v2 · Rivista</option>`
+    : `<option value="v1" selected>v1</option>`;
 }
 
 function renderSidebar() {
@@ -6718,7 +6959,7 @@ const LAMPORT_STUDY_FORMULA = '$$C_j \\leftarrow \\max(C_j, t_m) + 1$$';
 
 const LAMPORT_STUDY_EVENTS = [
   ['e11', 118, 40, 'C=1'], ['e21', 170, 96, 'C=1'], ['e22', 286, 96, 'C=2'],
-  ['e12', 406, 40, 'C=3'], ['e31', 338, 152, 'C=1 (∥)']
+  ['e12', 406, 40, 'C=3'], ['e31', 228, 152, 'C=1 (∥)']
 ];
 
 function renderStudyTransfer(kind, className, content, headerLabel = '') {
@@ -6873,9 +7114,9 @@ function renderTopicDiagram(diagram, markerId) {
     </svg>`;
 }
 
-function renderStudioDiagram(kind, unitNumber, markerId = 'studio-study-arrow', activeEvent, interactive = false) {
+function renderStudioDiagram(kind, unitNumber, markerId = 'studio-study-arrow', activeEvent, interactive = false, counterexample = false) {
   if (kind === 'lamport') return `
-    <svg viewBox="0 0 580 186" width="100%" style="display:block" role="${interactive ? 'group' : 'img'}" aria-label="Messaggi ed eventi nei processi P1, P2 e P3">
+    <svg viewBox="0 0 580 186" width="100%" style="display:block" role="${interactive ? 'group' : 'img'}" aria-label="Messaggi ed eventi nei processi P1, P2 e P3${counterexample ? '. Controesempio concorrente A parallelo B evidenziato' : ''}">
       <defs>
         <pattern id="${markerId}-dots" width="15" height="15" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="0.95" fill="var(--blue)" fill-opacity="0.22"/>
@@ -6888,8 +7129,8 @@ function renderStudioDiagram(kind, unitNumber, markerId = 'studio-study-arrow', 
       <text x="27" y="44" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--ink)">P₁</text>
       <rect x="10" y="84" width="34" height="24" rx="8" fill="var(--card)" stroke="var(--line)"/>
       <text x="27" y="100" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--ink)">P₂</text>
-      <rect x="10" y="140" width="34" height="24" rx="8" fill="var(--card)" stroke="var(--line)"/>
-      <text x="27" y="156" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--ink)">P₃</text>
+      <rect x="10" y="140" width="34" height="24" rx="8" fill="${counterexample ? 'var(--amber-s)' : 'var(--card)'}" stroke="${counterexample ? 'var(--amber)' : 'var(--line)'}"/>
+      <text x="27" y="156" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="${counterexample ? 'var(--amber-i)' : 'var(--ink)'}">P₃</text>
       <line x1="54" y1="40" x2="554" y2="40" stroke="var(--faint)" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round"/>
       <line x1="54" y1="96" x2="554" y2="96" stroke="var(--faint)" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round"/>
       <line x1="54" y1="152" x2="554" y2="152" stroke="var(--faint)" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round"/>
@@ -6899,7 +7140,14 @@ function renderStudioDiagram(kind, unitNumber, markerId = 'studio-study-arrow', 
       <text x="230" y="58" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--mono)" fill="var(--green-i)">m₁ (t=1)</text>
       <rect x="352" y="72" width="64" height="17" rx="8.5" fill="var(--card)" stroke="color-mix(in srgb, var(--blue) 32%, var(--line))"/>
       <text x="384" y="84" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--mono)" fill="var(--blue-i)">m₂ (t=2)</text>
-      ${LAMPORT_STUDY_EVENTS.map(([id, x, y, label]) => renderSvgNode(id, x, y, label, activeEvent, interactive)).join('')}
+      ${counterexample ? `
+        <path d="M234 146 C248 122 264 114 279 102" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <circle cx="257" cy="123" r="9" fill="var(--card)" stroke="var(--amber)" stroke-width="1.5"/>
+        <path d="M253.5 119.5l7 7M260.5 119.5l-7 7" stroke="var(--amber)" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="424" y="132" width="136" height="28" rx="14" fill="var(--card)" stroke="var(--amber)"/>
+        <text x="492" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber-i)"><tspan font-family="var(--serif)" font-style="italic" fill="var(--ink)">A ∥ B</tspan> concorrenti</text>
+      ` : ''}
+      ${LAMPORT_STUDY_EVENTS.map(([id, x, y, label]) => renderSvgNode(id, x, y, label, activeEvent, interactive, counterexample)).join('')}
     </svg>`;
   if (STUDY_DIAGRAMS[kind]) return renderTopicDiagram(STUDY_DIAGRAMS[kind], markerId);
   return `
@@ -6917,6 +7165,32 @@ function renderStudioDiagram(kind, unitNumber, markerId = 'studio-study-arrow', 
       <rect x="384" y="21" width="148" height="50" rx="13" fill="var(--green-s)" stroke="var(--green)" stroke-width="1.6"/>
       <text x="458" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--green-i)">3 · Caso limite</text>
     </svg>`;
+}
+
+function appendSlideSummaryToNote(pg) {
+  const note = getActiveUnitNote();
+  if (!canInsertStudyAsset(note)) {
+    showToast('Torna alla bozza corrente per salvare dalla slide');
+    return;
+  }
+  const c = COURSES_DATA[app.courseId];
+  const u = c.units.find(x => x.id === app.unitId) || c.units[0];
+  const prof = getUnitTopicProfile(c, u);
+  const isLamport = app.courseId === 'sistemi' && u.id === 'u13';
+  const snippet = isLamport
+    ? `• Slide ${pg}: Se $a \\to b$ allora $C(a) < C(b)$, ma non vale il viceversa ($A \\parallel B$).`
+    : `• Slide ${pg}: ${prof.noteFix.replace(/^•\s*/, '')}`;
+  if (note.noteBlank) {
+    note.noteBlank = false;
+    note.blocks = [];
+  }
+  const previous = note.blocks.at(-1);
+  note.blocks.push({ id: nextNoteBlockId(), sec: previous?.sec || `Dalla slide ${pg}`, sectionId: previous?.sectionId, text: snippet });
+  syncActiveNoteAlias();
+  renderRightPane();
+  showSaveFeedback();
+  if (window.matchMedia('(max-width: 900px)').matches) setMobilePane('right');
+  showToast(`Concetto dalla slide ${pg} aggiunto agli appunti`);
 }
 
 function renderLeftPane() {
@@ -6961,44 +7235,75 @@ function renderLeftPane() {
   applyStudyReadingPreferences();
   const sheet = document.getElementById('leftDocSheet');
   const isLamport = app.courseId === 'sistemi' && u.id === 'u13';
+  const activeNote = getActiveUnitNote();
+  const showCounterexample = isLamport && ['review', 'socratic', 'diff'].includes(activeNote.rightPhase);
   sheet.classList.toggle('slide-workspace', app.leftTab === 'slides');
   sheet.classList.toggle('lamport-explanation', isLamport && app.leftTab !== 'slides');
   const prof = getUnitTopicProfile(c, u);
 
   if (app.leftTab === 'slides') {
     const pg = Math.max(1, Math.min(totalSlides, app.slidePage || 1));
-    let slideBody = '';
-    if (isLamport) {
-      const lSlides = {
-        11: '<b>Contesto asincrono:</b> Nessun clock fisico condiviso; ogni nodo mantiene il proprio contatore scalare $C_i$.',
-        12: '<b>Definizione 2.1:</b> $C_i \\leftarrow C_i + 1$ ad ogni evento; alla ricezione di $(m,t)$, $C_j \\leftarrow \\max(C_j, t) + 1$.<br><b>Teorema:</b> $a\\to b \\implies C(a) &lt; C(b)$, non vale il viceversa.',
-        13: '<b>Concorrenza ($a \\parallel b$):</b> Due eventi su processi distinti senza catene di messaggi possono avere $C(a) &lt; C(b)$ pur essendo indipendenti.',
-        14: '<b>Passaggio agli orologi vettoriali:</b> Estendendo lo scalare a un vettore $V[1..N]$ si ottiene anche la condizione sufficiente.'
-      };
-      slideBody = lSlides[pg] || lSlides[12];
-    } else {
-      slideBody = prof.slides[((pg - 1) % 2) + 1] + `<br><br>${prof.para}`;
-    }
+    const slideEntries = isLamport
+      ? {
+          11: { title: 'Contesto asincrono', body: 'Nessun clock fisico condiviso; ogni nodo mantiene il proprio contatore scalare $C_i$.', theorem: '$C_i \\leftarrow C_i + 1$ ad ogni evento interno', caveat: 'Senza tempo globale' },
+          12: { title: 'Orologi logici di Lamport', body: '<b>Definizione 2.1:</b> $C_i \\leftarrow C_i + 1$ ad ogni evento; alla ricezione di $(m,t)$, $C_j \\leftarrow \\max(C_j, t) + 1$.', theorem: '$a \\to b \\implies C(a) < C(b)$', caveat: 'Non vale il viceversa' },
+          13: { title: 'Concorrenza ($a \\parallel b$)', body: 'Due eventi su processi distinti senza catene di messaggi possono avere $C(a) < C(b)$ pur essendo indipendenti.', theorem: '$C(a) < C(b) \\not\\implies a \\to b$', caveat: 'Possibile $a \\parallel b$' },
+          14: { title: 'Verso gli orologi vettoriali', body: 'Estendendo lo scalare a un vettore $V[1..N]$ si ottiene anche la condizione sufficiente per caratterizzare la causalità.', theorem: '$a \\to b \\iff V(a) < V(b)$', caveat: 'Doppia implicazione' }
+        }
+      : {
+          1: { title: 'Definizione formale', body: prof.slides[1], theorem: prof.formula, caveat: prof.steps[0] || '' },
+          2: { title: 'Applicazione e casi limite', body: `${prof.slides[2]}<br><br>${prof.para}`, theorem: prof.formula, caveat: prof.steps[1] || '' }
+        };
+    const activeSlide = isLamport ? (slideEntries[pg] || slideEntries[12]) : slideEntries[((pg - 1) % 2) + 1];
+    const progressPct = Math.round((pg / totalSlides) * 100);
+    const thumbStart = Math.max(1, Math.min(totalSlides - 2, pg - 1));
+    const thumbPages = Array.from({ length: Math.min(3, totalSlides) }, (_, i) => thumbStart + i);
+
     sheet.innerHTML = `
       <div class="slide-nav">
         <button type="button" class="slide-file-btn" data-source-name="${escapeCourseText(unitFile)}" onclick="openSourceModal(this.dataset.sourceName, ${pg})" title="${escapeCourseText(unitFile)}">
           <span class="slide-file-icon">${icon('i-file')}</span>
           <span class="slide-file-name">${escapeCourseText(unitFile)}</span>
         </button>
-        <nav class="slide-pager" aria-label="Navigazione slide">
-          <button type="button" class="slide-pager-arrow" data-slide-step="-1" ${pg <= 1 ? 'disabled' : ''} aria-label="Slide precedente" onclick="stepStudySlide(${pg - 1},-1)">${icon('i-course-arrow')}</button>
-          <span class="slide-pager-count" aria-label="Slide ${pg} di ${totalSlides}"><b>${pg}</b> / ${totalSlides}</span>
-          <button type="button" class="slide-pager-arrow" data-slide-step="1" ${pg >= totalSlides ? 'disabled' : ''} aria-label="Slide successiva" onclick="stepStudySlide(${pg + 1},1)">${icon('i-course-arrow')}</button>
-        </nav>
+        <div class="slide-nav-right">
+          <button type="button" class="btn slide-note-btn" onclick="appendSlideSummaryToNote(${pg})">+ Appunti</button>
+          <nav class="slide-pager" aria-label="Navigazione slide">
+            <button type="button" class="slide-pager-arrow" data-slide-step="-1" ${pg <= 1 ? 'disabled' : ''} aria-label="Slide precedente" onclick="stepStudySlide(${pg - 1},-1)">${icon('i-course-arrow')}</button>
+            <span class="slide-pager-count" aria-label="Slide ${pg} di ${totalSlides}"><b>${pg}</b> / ${totalSlides}</span>
+            <button type="button" class="slide-pager-arrow" data-slide-step="1" ${pg >= totalSlides ? 'disabled' : ''} aria-label="Slide successiva" onclick="stepStudySlide(${pg + 1},1)">${icon('i-course-arrow')}</button>
+          </nav>
+        </div>
       </div>
+      <div class="slide-progress-track" aria-hidden="true"><span style="width:${progressPct}%"></span></div>
       <div class="slide-reading-mat">
         <article class="slide-frame" data-para-id="p-slide-${pg}" data-source-file="${escapeCourseText(unitFile)}" data-page-num="${pg}">
           <header class="slide-sheet-head">
-            <span>${escapeCourseText(c.nome)}</span>
+            <div class="slide-sheet-top">
+              <span>${escapeCourseText(c.nome)} · Slide ${pg}</span>
+              <span class="slide-sheet-tag mono">${escapeCourseText(u.num)}</span>
+            </div>
             <h1>${escapeCourseText(u.titolo)}</h1>
           </header>
-          <div class="slide-sheet-copy">${slideBody}</div>
+          <div class="slide-sheet-copy">${activeSlide.body}</div>
+          <div class="slide-theorem-callout">
+            <div class="slide-theorem-head">
+              <span class="mono slide-theorem-kicker">TEOREMA</span>
+              ${activeSlide.caveat ? `<span class="slide-theorem-caveat">${escapeCourseText(activeSlide.caveat)}</span>` : ''}
+            </div>
+            <div class="slide-theorem-formula">${activeSlide.theorem}</div>
+          </div>
         </article>
+        <div class="slide-thumb-strip" role="group" aria-label="Anteprima rapida slide">
+          ${thumbPages.map(num => {
+            const thumb = isLamport ? (slideEntries[num] || slideEntries[12]) : slideEntries[((num - 1) % 2) + 1];
+            const isCur = num === pg;
+            return `
+              <button type="button" class="slide-thumb-card ${isCur ? 'is-active' : ''}" ${isCur ? 'aria-current="step"' : ''} onclick="stepStudySlide(${num}, ${num >= pg ? 1 : -1})">
+                <span class="slide-thumb-num mono">Slide ${num}</span>
+                <strong class="slide-thumb-title">${escapeCourseText(thumb.title)}</strong>
+              </button>`;
+          }).join('')}
+        </div>
       </div>
       <div class="slide-clarify-slot">${renderClarificationChip('p-slide-' + pg)}</div>`;
     renderMath(sheet);
@@ -7023,7 +7328,19 @@ function renderLeftPane() {
 
   const uIdx = Math.max(0, c.units.findIndex(x => x.id === u.id));
   const nextU = c.units[uIdx + 1];
-  const nextUnitFooter = nextU ? `<div class="studio-next-unit-wrap"><button type="button" class="btn studio-next-unit-pill" onclick="selectUnit('${nextU.id}')"><span class="mono studio-next-eyebrow">PROSSIMO</span><b>${escapeCourseText(nextU.short)}</b><span aria-hidden="true">→</span></button></div>` : '';
+  const nextUnitFooter = `
+    <div class="studio-lesson-end-bar">
+      <div class="studio-lesson-end-copy">
+        <strong>Finito di studiare?</strong>
+        <small>Verifica subito la comprensione o passa alla tappa successiva.</small>
+      </div>
+      <div class="studio-lesson-end-actions">
+        <button type="button" class="btn studio-end-quiz-btn" onclick="startRipassoSessionFor('${c.id}', '${u.id}')">${icon('i-check')} Verifica con 3 domande</button>
+        ${nextU
+          ? `<button type="button" class="btn blue-pri studio-end-next-btn" onclick="selectUnit('${nextU.id}')">Prossima: ${escapeCourseText(nextU.short)} →</button>`
+          : `<button type="button" class="btn blue-pri studio-end-next-btn" onclick="openCourseDetail('${c.id}')">Torna al percorso →</button>`}
+      </div>
+    </div>`;
 
   if (!isLamport) {
     const stepLabels = prof.steps;
@@ -7062,9 +7379,11 @@ function renderLeftPane() {
     <h1 class="doc-title studio-reading-title">${escapeCourseText(u.titolo)}</h1>
     ${renderStudyTransfer('formula', 'callout', `<div class="callout-math-main">${LAMPORT_STUDY_FORMULA}</div>`, 'Regola di ricezione')}
     ${app.depth !== 'sintesi' ? renderStudyTransfer('diagram', 'diagram-box', `
-      ${renderStudioDiagram('lamport', u.num, 'explanation-arrow', app.activeDiagramEvent, true)}
-      <div class="diag-readout" aria-live="polite"><span class="diag-dot" aria-hidden="true"></span><span>${diagNotes[app.activeDiagramEvent]}</span></div>
-    `, 'Diagramma interattivo') : ''}
+      ${renderStudioDiagram('lamport', u.num, 'explanation-arrow', app.activeDiagramEvent, true, showCounterexample)}
+      ${showCounterexample
+        ? `<div class="diag-counterexample-strip" aria-live="polite"><span class="diag-ce-dot" aria-hidden="true"></span><span><b>$C(A)=1 &lt; C(B)=2$</b>, ma nessuna catena di messaggi collega $A$ a $B$.</span></div>`
+        : `<div class="diag-readout" aria-live="polite"><span class="diag-dot" aria-hidden="true"></span><span>${diagNotes[app.activeDiagramEvent]}</span></div>`}
+    `, showCounterexample ? 'Diagramma · Controesempio concorrente' : 'Diagramma interattivo') : ''}
     ${renderPara('p-causa', writingMode === 'diretta' ? 'La causalità impone l’ordine dei timestamp: $a \\to b$ implica $C(a) < C(b)$.' : 'Se $a$ avviene causalmente prima di $b$ <span class="math-nowrap">($a \\to b$)</span>, allora i timestamp logici soddisfano sempre $C(a) < C(b)$.', 'Slide p. 12', 12)}
     ${renderPara('p-viceversa', writingMode === 'diretta' ? 'Un timestamp minore non prova la causalità. Senza una catena di messaggi, gli eventi possono essere concorrenti.' : 'Non vale però l\'implicazione inversa: osservare $C(a) < C(b)$ non dimostra che $a \\to b$, perché due eventi privi di messaggi possono essere concorrenti <span class="math-nowrap">($a \\parallel b$)</span>.', 'Dispensa p. 6', 6, c.units.find(unit => unit.id === 'u12')?.src)}
     <p class="studio-rule-reminder">A ogni evento interno su $P_i$, il contatore avanza di uno: $C_i \\leftarrow C_i + 1$.</p>
@@ -7074,18 +7393,22 @@ function renderLeftPane() {
   renderMath(sheet);
 }
 
-function renderSvgNode(id, cx, cy, label, activeEvent, interactive) {
-  const on = activeEvent === id;
-  const below = id === 'e21' || id === 'e22';
-  const pillY = below ? cy + 14 : cy - 30;
-  const textY = below ? (on ? cy + 25.5 : cy + 21) : cy - 19;
-  const pillW = label.length > 4 ? 54 : 44;
-  return `<g${interactive ? ` class="diag-node" role="button" tabindex="0" data-event="${id}" aria-pressed="${on}" aria-label="Evento ${id.slice(1).split('').join(', ')}, ${label}" onclick="selectDiagramEvent('${id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDiagramEvent('${id}', true)}"` : ''}>
+function renderSvgNode(id, cx, cy, label, activeEvent, interactive, counterexample = false) {
+  const isCeA = counterexample && id === 'e31';
+  const isCeB = counterexample && id === 'e22';
+  const on = isCeA || isCeB || (!counterexample && activeEvent === id);
+  const below = id === 'e21' || id === 'e22' || id === 'e31';
+  const pillY = isCeA ? cy + 12 : isCeB ? cy + 12 : (below ? cy + 14 : cy - 30);
+  const textY = isCeA ? cy + 23.5 : isCeB ? cy + 23.5 : (below ? (on ? cy + 25.5 : cy + 21) : cy - 19);
+  const displayLabel = isCeA ? 'A · C=1' : isCeB ? 'B · C=2' : label;
+  const pillW = displayLabel.length > 6 ? 64 : displayLabel.length > 4 ? 54 : 44;
+  const nodeColor = isCeA ? 'var(--amber)' : 'var(--blue)';
+  return `<g${interactive ? ` class="diag-node" role="button" tabindex="0" data-event="${id}" aria-pressed="${activeEvent === id}" aria-label="Evento ${id.slice(1).split('').join(', ')}, ${displayLabel}" onclick="selectDiagramEvent('${id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDiagramEvent('${id}', true)}"` : ''}>
     ${interactive ? `<circle cx="${cx}" cy="${cy}" r="23" fill="transparent"/>` : ''}
-    ${on ? `<circle class="diag-active-halo" cx="${cx}" cy="${cy}" r="16" fill="var(--blue)" fill-opacity="0.16"/>` : ''}
-    <circle class="diag-node-dot" cx="${cx}" cy="${cy}" r="${on ? 8.5 : 6.5}" fill="${on ? 'var(--blue)' : 'var(--card)'}" stroke="${on ? '#ffffff' : 'var(--blue)'}" stroke-width="${on ? 2.5 : 2}"/>
-    ${on ? `<rect x="${cx - pillW / 2}" y="${pillY}" width="${pillW}" height="17" rx="8.5" fill="var(--blue)"/>` : ''}
-    <text x="${cx}" y="${textY}" text-anchor="middle" font-size="10.2" font-weight="${on ? '700' : '650'}" font-family="var(--mono)" fill="${on ? '#ffffff' : 'var(--mut)'}">${label}</text>
+    ${on ? `<circle class="diag-active-halo" cx="${cx}" cy="${cy}" r="16" fill="${nodeColor}" fill-opacity="0.18"/>` : ''}
+    <circle class="diag-node-dot" cx="${cx}" cy="${cy}" r="${on ? 8.5 : 6.5}" fill="${on ? nodeColor : 'var(--card)'}" stroke="${on ? '#ffffff' : nodeColor}" stroke-width="${on ? 2.5 : 2}"/>
+    ${on ? `<rect x="${cx - pillW / 2}" y="${pillY}" width="${pillW}" height="17" rx="8.5" fill="${nodeColor}"/>` : ''}
+    <text x="${cx}" y="${textY}" text-anchor="middle" font-size="10.2" font-weight="${on ? '700' : '650'}" font-family="var(--mono)" fill="${on ? '#ffffff' : 'var(--mut)'}">${displayLabel}</text>
   </g>`;
 }
 
@@ -7319,8 +7642,12 @@ function renderNoteTools() {
   }
   tools.classList.toggle('hidden', !editable);
   if (!editable) document.getElementById('noteInsert').open = false;
-  trigger.classList.toggle('hidden', !editable);
-  trigger.setAttribute('aria-pressed', String(app.noteToolsPinned));
+  if (trigger) {
+    trigger.disabled = !editable;
+    trigger.setAttribute('aria-pressed', String(app.noteToolsPinned));
+    const st = document.getElementById('noteToolsState');
+    if (st) st.textContent = app.noteToolsPinned ? 'Attiva' : 'Off';
+  }
 }
 
 function sanitizeNoteHtml(html) {
@@ -8181,6 +8508,7 @@ function startNoteReview(blockId) {
   un.rightPhase = 'review';
   app.hintRevealed = false;
   syncActiveNoteAlias();
+  renderLeftPane();
   renderRightPane();
   updateDemoJson();
   focusNoteReviewStage('.dpop');
@@ -8192,6 +8520,7 @@ function submitReviewAnswer() {
   un.diffStatus = 'pending';
   app.editingDiffManual = Boolean(un.reviewManual);
   syncActiveNoteAlias();
+  renderLeftPane();
   renderRightPane();
   updateDemoJson();
   focusNoteReviewStage('.diff-card');
@@ -8207,6 +8536,7 @@ function focusNoteReviewStage(selector) {
 
 function closeNoteReview() {
   getActiveUnitNote().rightPhase = 'write';
+  renderLeftPane();
   renderRightPane();
   document.querySelector('#noteBottomBar button')?.focus({ preventScroll: true });
 }
@@ -8257,6 +8587,7 @@ function applyDiffDecision(decision) {
   }
   un.rightPhase = 'write';
   syncActiveNoteAlias();
+  renderLeftPane();
   renderRightPane();
   renderHomeView();
   updateDemoJson();
@@ -8321,19 +8652,34 @@ function renderRightPane() {
 
   const course = COURSES_DATA[app.courseId];
   const unit = course?.units.find(item => item.id === app.unitId);
+  const isLamport = app.courseId === 'sistemi' && unit?.id === 'u13';
+  const nextVer = un.version === 'v2' ? 'v3' : 'v2';
   const eyebrow = course && unit ? `<div class="note-eyebrow">${escapeCourseText(course.nome)} / ${escapeCourseText(unit.num)}</div>` : '';
+  const marginThread = ['review', 'socratic', 'diff'].includes(phase)
+    ? `<div class="note-revision-spine" aria-hidden="true">
+        <span class="rev-dot is-v1">${escapeCourseText(un.version || 'v1')}</span>
+        ${phase === 'diff' ? `<span class="rev-dot is-ok">✓</span><span class="rev-dot is-v2">${nextVer}</span>` : `<span class="rev-dot is-socratic">?</span>`}
+      </div>`
+    : '';
   const title = history && un.snapshotTitle ? un.snapshotTitle : un.title;
   const content = empty ? renderNotebookBlock({ id: 'note-first-block', flatIdx: 0, text: '' }, true, phase) : groups.map(group =>
     `<h2 class="note-sec note-edit-name" data-section-id="${escapeCourseText(group.id)}">${escapeCourseText(group.title)}</h2>` +
-    group.items.map(block => renderNotebookBlock(block, editable, phase) +
-      (block.flatIdx === reviewIndex && phase === 'review' ? renderSocraticCardHtml() : '') +
-      (block.flatIdx === reviewIndex && phase === 'diff' ? renderDiffCardHtml(block.text) : '')
-    ).join('')
+    group.items.map(block => {
+      const isTarget = block.flatIdx === reviewIndex;
+      const socraticResolved = isTarget && phase === 'diff' && !un.reviewManual
+        ? `<div class="note-socratic-resolved"><span class="note-socratic-chip">✓ Chiarito</span><span class="note-socratic-tag">${isLamport ? '$A \\parallel B$ concorrenti' : 'Ipotesi verificata'}</span></div>`
+        : '';
+      return renderNotebookBlock(block, editable, phase) +
+        (isTarget && (phase === 'review' || phase === 'socratic') ? renderSocraticCardHtml() : '') +
+        socraticResolved +
+        (isTarget && phase === 'diff' ? renderDiffCardHtml(block.text) : '');
+    }).join('')
   ).join('');
   const lastBlock = blocks.at(-1);
   const tail = !empty && (lastBlock?.studyKind || lastBlock?.isTargetErr || ['formula', 'code'].includes(lastBlock?.kind))
     ? '<div class="note-block" data-note-tail><br></div>' : '';
-  scrollEl.innerHTML = `<div class="note-page ${empty ? 'is-empty' : ''}" data-note-key="${escapeCourseText(app.courseId + ':' + app.unitId)}">
+  scrollEl.innerHTML = `<div class="note-page ${empty ? 'is-empty' : ''}${marginThread ? ' has-rev-spine' : ''}" data-note-key="${escapeCourseText(app.courseId + ':' + app.unitId)}">
+    ${marginThread}
     <header class="note-page-heading">
       ${eyebrow}
       <h1 class="note-h1 note-edit-name" aria-label="Titolo degli appunti" ${headingAttrs}>${escapeCourseText(title)}</h1>
@@ -8395,47 +8741,97 @@ function renderSocraticCardHtml() {
     </section>`;
 }
 
+function formatEditorialDiffAfter(oldText, newText) {
+  const cleanOld = String(oldText || '').replace(/^•\s*/, '').trim();
+  const cleanNew = String(newText || '').replace(/^•\s*/, '').trim();
+  const oldWords = new Set(cleanOld.toLowerCase().replace(/\$[^$]+\$/g, '').split(/\s+/).map(w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter(w => w.length >= 4));
+  const tokens = cleanNew.split(/(\$[^$]+\$)/g);
+  const pieces = [];
+  let run = [];
+  const flushRun = () => {
+    if (!run.length) return;
+    pieces.push(`<mark class="diff-hl-em">${run.join('')}</mark>`);
+    run = [];
+  };
+  for (const part of tokens) {
+    if (!part) continue;
+    if (part.startsWith('$') && part.endsWith('$')) {
+      flushRun();
+      pieces.push(escapeCourseText(part));
+      continue;
+    }
+    const wordsAndSpaces = part.split(/(\s+)/);
+    for (const seg of wordsAndSpaces) {
+      if (!seg) continue;
+      if (/^\s+$/.test(seg)) {
+        if (run.length) run.push(seg);
+        else pieces.push(seg);
+        continue;
+      }
+      const norm = seg.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+      const isNovel = norm.length >= 4 && !oldWords.has(norm);
+      const isBridge = norm.length > 0 && norm.length <= 3 && run.length > 0;
+      if (isNovel || isBridge) {
+        run.push(escapeCourseText(seg));
+      } else {
+        flushRun();
+        pieces.push(escapeCourseText(seg));
+      }
+    }
+  }
+  flushRun();
+  return pieces.join('').replace(/<mark class="diff-hl-em">(\s+)<\/mark>/g, '$1');
+}
+
 function renderDiffCardHtml(oldText) {
   const un = getActiveUnitNote();
   const c = COURSES_DATA[app.courseId];
   const u = c.units.find(x => x.id === app.unitId) || c.units[0];
   const isLamport = app.courseId === 'sistemi' && u.id === 'u13';
+  const curVer = un.version || 'v1';
+  const nextVer = curVer === 'v2' ? 'v3' : 'v2';
   const reasonText = un.reviewManual
     ? 'Riscrivi il passaggio e confrontalo con la tua bozza.'
     : isLamport
-    ? 'La sola disuguaglianza C(A) < C(B) non implica causalità.'
-    : "Precisazione sulle condizioni formali dell’unità.";
+    ? 'La sola disuguaglianza $C(A) < C(B)$ non implica causalità.'
+    : 'Precisazione sulle condizioni formali dell’unità.';
   const sources = isLamport
     ? renderStudySource('Dispensa p. 6', c.units.find(unit => unit.id === 'u12')?.src, 6) + renderStudySource('Slide p. 12', u.src, 12)
     : renderStudySource(u.src || 'Documento dell’unità', u.src, 1);
+  const cleanBefore = String(oldText || '').replace(/^•\s*/, '').trim();
+  const formattedAfter = formatEditorialDiffAfter(oldText, un.diffText);
   return `
-    <section class="diff-card" aria-labelledby="noteDiffHeading">
-      <header class="note-review-head">
+    <section class="diff-card is-editorial-v2" aria-labelledby="noteDiffHeading">
+      <header class="diff-v2-head">
         <span class="note-review-icon is-diff">${icon('i-pencil')}</span>
         <h2 id="noteDiffHeading" tabindex="-1">${un.reviewManual ? 'Modifica del passaggio' : 'Proposta di aggiornamento'}</h2>
+        <span class="diff-ver-pill mono">${escapeCourseText(curVer)} → ${escapeCourseText(nextVer)}</span>
         ${app.conflictSimulated ? '<span class="chip r">Conflitto 409</span>' : ''}
       </header>
-      <div class="diff-reason">
-        ${escapeCourseText(reasonText)}
-        <details class="diff-sources">
-          <summary>Mostra fonti</summary>
-          <div>${sources}</div>
-        </details>
-      </div>
-      <div class="note-diff-pair">
-        <div class="note-diff-version hl-old">
-          <span>Bozza</span><div>${escapeCourseText(oldText)}</div>
+      <p class="diff-summary-line">${reasonText}</p>
+      <div class="note-diff-vertical">
+        <div class="note-diff-block is-before">
+          <span class="note-diff-tag mono">PRIMA · ${escapeCourseText(curVer)}</span>
+          <div class="note-diff-text">${escapeCourseText(cleanBefore)}</div>
         </div>
-        <div class="note-diff-version hl-new">
+        <div class="note-diff-arrow-row" aria-hidden="true">
+          <span class="note-diff-arrow">↓</span>
+        </div>
+        <div class="note-diff-block is-after">
+          <span class="note-diff-tag mono">DOPO · ${escapeCourseText(nextVer)}</span>
           ${app.editingDiffManual
-            ? `<label for="manualDiffBox">Proposta</label><textarea id="manualDiffBox" oninput="getActiveUnitNote().diffText=this.value">${escapeCourseText(un.diffText)}</textarea>`
-            : `<span>Proposta</span><div>${escapeCourseText(un.diffText)}</div>`}
+            ? `<label class="sr-only" for="manualDiffBox">Testo modificato</label><textarea id="manualDiffBox" oninput="getActiveUnitNote().diffText=this.value">${escapeCourseText(un.diffText)}</textarea>`
+            : `<div class="note-diff-text">${formattedAfter}</div>`}
         </div>
       </div>
+      <details class="diff-sources">
+        <summary>Mostra fonti</summary>
+        <div class="diff-sources-list">${sources}</div>
+      </details>
       <div class="note-review-actions diff-actions">
-        <button type="button" class="btn ghost" id="manualDiffToggle" aria-pressed="${app.editingDiffManual}" onclick="toggleManualNoteDiff()">${app.editingDiffManual ? 'Anteprima' : 'Modifica a mano'}</button>
+        <button type="button" class="btn ghost" id="manualDiffToggle" aria-pressed="${app.editingDiffManual}" onclick="toggleManualNoteDiff()">${app.editingDiffManual ? 'Anteprima' : 'Modifica'}</button>
         <button type="button" class="btn ghost note-diff-reject" onclick="applyDiffDecision('rejected')">Rifiuta</button>
-        <button type="button" class="btn blue-pri" onclick="applyDiffDecision('accepted')">Accetta modifica ${icon('i-check')}</button>
+        <button type="button" class="btn blue-pri" onclick="applyDiffDecision('accepted')">Accetta ${icon('i-check')}</button>
       </div>
     </section>`;
 }
@@ -8974,7 +9370,7 @@ function renderRipassoView() {
           <button type="button" class="btn ghost recall-back" onclick="openRipassoLobby()">${icon('i-course-arrow')} Ripasso</button>
           <span>${recallText(c.nome)}</span>
         </header>
-        <div class="recall-workbench-banner focus-banner">
+        <header class="focus-session-header">
           <div class="focus-banner-tools">
             <span class="focus-format">${icon(written ? 'i-pencil' : 'i-list')} ${written ? 'Risposta scritta' : 'Scelta multipla'}</span>
             <span class="focus-aid${app.ripassoSessionAidUsed ? ' hint-used' : ''}">
@@ -8987,7 +9383,7 @@ function renderRipassoView() {
             <span class="focus-count">Domanda ${idx + 1} di ${questions.length}</span>
             <div class="focus-prog-segs" aria-hidden="true">${segments}</div>
           </div>
-        </div>
+        </header>
         <section class="focus-stage" aria-labelledby="recallQuestion">
           <h2 id="recallQuestion" tabindex="-1">${recallText(question.prompt)}</h2>
           <p class="focus-context">${recallText(question.sub)}</p>
@@ -9541,11 +9937,10 @@ function renderProfileWaves() {
 
 function renderProfileScreenHeader(title, backPage, backLabel, subtitle = '') {
   return `<button type="button" class="btn profile-back" onclick="openAccountPage('${backPage}')">← ${backLabel}</button>
-    <header class="profile-screen-hero">
-      ${renderProfileWaves()}
-      <div class="profile-screen-hero-copy">
+    <header class="profile-screen-header">
+      <div class="profile-screen-header-copy">
         <h1 id="accountHeading" tabindex="-1">${title}</h1>
-        ${subtitle ? `<p class="profile-hero-sub">${subtitle}</p>` : ''}
+        ${subtitle ? `<p class="profile-header-sub">${subtitle}</p>` : ''}
       </div>
     </header>`;
 }
@@ -9626,10 +10021,10 @@ function renderAccountScreen(page) {
 
   return `
     <div class="profile-screen">
-      ${renderProfileScreenHeader('Impostazioni', 'activity', 'Profilo', 'Personalizza lettura, modalità del tutor, appunti Obsidian e aspetto visivo')}
+      ${renderProfileScreenHeader('Impostazioni', 'activity', 'Profilo', 'Preferenze principali per lettura, studio e aspetto')}
       <div class="profile-settings">
         <section class="profile-settings-section profile-settings-preferences" aria-labelledby="profileStudioTitle">
-          <h2 id="profileStudioTitle"><span class="profile-section-icon">${icon('i-book')}</span> Lettura e spiegazioni</h2>
+          <h2 id="profileStudioTitle"><span class="profile-section-icon">${icon('i-book')}</span> Lettura e studio</h2>
 
           <div class="settings-block">
             <span class="settings-block-label">Modalità di lettura del tutor</span>
@@ -9642,88 +10037,86 @@ function renderAccountScreen(page) {
             </div>
           </div>
 
-          <div class="settings-grid-controls">
-            <div class="settings-control-item">
-              <span class="settings-block-label">Livello di dettaglio</span>
-              <div class="settings-pill-group" role="group" aria-label="Livello di dettaglio">
-                ${depths.map(([id, label]) => `<button type="button" aria-pressed="${app.depth === id}" onclick="setStudyChoice('depth','${id}')">${label}</button>`).join('')}
-              </div>
-            </div>
-            <div class="settings-control-item">
-              <span class="settings-block-label">Carattere di lettura</span>
-              <div class="settings-pill-group" role="group" aria-label="Carattere di lettura">
-                ${[['serif', 'Serif editoriale'], ['sans', 'Sans pulito']].map(([id, label]) => `<button type="button" aria-pressed="${(app.studyReadingFont || 'serif') === id}" onclick="setStudyChoice('studyReadingFont','${id}')">${label}</button>`).join('')}
-              </div>
-            </div>
-            <div class="settings-control-item">
-              <span class="settings-block-label">Interlinea</span>
-              <div class="settings-pill-group" role="group" aria-label="Interlinea di lettura">
-                ${[['compact', 'Compatta'], ['normal', 'Normale'], ['airy', 'Ariosa']].map(([id, label]) => `<button type="button" aria-pressed="${(app.studyLineHeight || 'normal') === id}" onclick="setStudyChoice('studyLineHeight','${id}')">${label}</button>`).join('')}
-              </div>
-            </div>
-            <div class="settings-control-item">
-              <span class="settings-block-label">Larghezza colonna</span>
-              <div class="settings-pill-group" role="group" aria-label="Larghezza colonna di lettura">
-                ${[['narrow', 'Stretta'], ['standard', 'Bilanciata'], ['wide', 'Ampia']].map(([id, label]) => `<button type="button" aria-pressed="${(app.studyReadingWidth || 'standard') === id}" onclick="setStudyChoice('studyReadingWidth','${id}')">${label}</button>`).join('')}
-              </div>
+          <div class="settings-block">
+            <span class="settings-block-label">Livello di dettaglio</span>
+            <div class="settings-pill-group" role="group" aria-label="Livello di dettaglio">
+              ${depths.map(([id, label]) => `<button type="button" aria-pressed="${app.depth === id}" onclick="setStudyChoice('depth','${id}')">${label}</button>`).join('')}
             </div>
           </div>
 
-          <div class="profile-settings-row">
-            <label for="settingsFontSizeRange">Dimensione testo in Studio <strong id="settingsStudySizeVal">${app.studyFontSize || 17} px</strong></label>
-            <div class="settings-size-control">
-              <button type="button" class="btn" aria-label="Riduci testo" onclick="adjustStudyFontSize(-1)">−</button>
-              <input id="settingsFontSizeRange" type="range" min="13" max="22" value="${app.studyFontSize || 17}" aria-label="Dimensione testo Studio" oninput="adjustStudyFontSize(this.valueAsNumber - app.studyFontSize)">
-              <button type="button" class="btn" aria-label="Ingrandisci testo" onclick="adjustStudyFontSize(1)">+</button>
-            </div>
-          </div>
+          <label class="preference-switch-row">
+            <span><strong>Modalità Focus in Studio</strong><small id="studyFocusModeHint">Attenua gli elementi secondari mentre leggi spiegazioni e formule.</small></span>
+            <input type="checkbox" role="switch" aria-label="Modalità Focus in Studio" aria-describedby="studyFocusModeHint" name="studyFocusMode" ${app.studyFocusMode ? 'checked' : ''} onchange="setStudyPreference(this)">
+          </label>
 
-          ${[
-            ['studyFocusMode', 'Modalità Focus in Studio', 'Attenua gli elementi secondari mentre leggi spiegazioni e formule.'],
-            ['studyHighlightMath', 'Evidenzia formule e blocchi LaTeX', 'Mette in risalto equazioni chiave ed esempi rispetto al testo.'],
-            ['showStudioSources', 'Fonti accanto al testo', 'Mostra il riferimento alla slide nei paragrafi della spiegazione.']
-          ].map(([key, label, hint]) => `
-            <label class="preference-switch-row">
-              <span><strong>${label}</strong><small id="${key}Hint">${hint}</small></span>
-              <input type="checkbox" role="switch" aria-label="${label}" aria-describedby="${key}Hint" name="${key}" ${app[key] ? 'checked' : ''} onchange="setStudyPreference(this)">
-            </label>`).join('')}
+          <details class="settings-advanced">
+            <summary>Impostazioni avanzate di lettura</summary>
+            <div class="settings-advanced-body">
+              <div class="settings-grid-controls">
+                <div class="settings-control-item">
+                  <span class="settings-block-label">Carattere di lettura</span>
+                  <div class="settings-pill-group" role="group" aria-label="Carattere di lettura">
+                    ${[['serif', 'Serif editoriale'], ['sans', 'Sans pulito']].map(([id, label]) => `<button type="button" aria-pressed="${(app.studyReadingFont || 'serif') === id}" onclick="setStudyChoice('studyReadingFont','${id}')">${label}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="settings-control-item">
+                  <span class="settings-block-label">Interlinea</span>
+                  <div class="settings-pill-group" role="group" aria-label="Interlinea di lettura">
+                    ${[['compact', 'Compatta'], ['normal', 'Normale'], ['airy', 'Ariosa']].map(([id, label]) => `<button type="button" aria-pressed="${(app.studyLineHeight || 'normal') === id}" onclick="setStudyChoice('studyLineHeight','${id}')">${label}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="settings-control-item">
+                  <span class="settings-block-label">Larghezza colonna</span>
+                  <div class="settings-pill-group" role="group" aria-label="Larghezza colonna di lettura">
+                    ${[['narrow', 'Stretta'], ['standard', 'Bilanciata'], ['wide', 'Ampia']].map(([id, label]) => `<button type="button" aria-pressed="${(app.studyReadingWidth || 'standard') === id}" onclick="setStudyChoice('studyReadingWidth','${id}')">${label}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="settings-control-item">
+                  <span class="settings-block-label">Tono carta appunti</span>
+                  <div class="settings-pill-group" role="group" aria-label="Tono della carta">
+                    ${[['neutral', 'Neutro'], ['warm', 'Caldo'], ['contrast', 'Alto contrasto']].map(([id, label]) => `<button type="button" aria-pressed="${app.noteTone === id}" onclick="setStudyChoice('noteTone','${id}')">${label}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="settings-control-item">
+                  <span class="settings-block-label">Trama appunti</span>
+                  <div class="settings-pill-group" role="group" aria-label="Trama del foglio">
+                    ${[['plain', 'Pulito'], ['grid', 'Puntinato'], ['lined', 'Righe']].map(([id, label]) => `<button type="button" aria-pressed="${app.notePattern === id}" onclick="setStudyChoice('notePattern','${id}')">${label}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="settings-control-item">
+                  <span class="settings-block-label">Carattere appunti</span>
+                  <div class="settings-pill-group" role="group" aria-label="Carattere appunti">
+                    ${[['serif', 'Serif'], ['sans', 'Sans'], ['mono', 'Mono']].map(([id, label]) => `<button type="button" aria-pressed="${app.noteFont === id}" onclick="setStudyChoice('noteFont','${id}')">${label}</button>`).join('')}
+                  </div>
+                </div>
+              </div>
 
-          <div class="settings-preview-wrap">
-            <span class="settings-block-label">Anteprima dal vivo</span>
-            <div class="settings-live-preview" id="settingsReadingPreview" aria-live="polite"></div>
-          </div>
-        </section>
+              <div class="profile-settings-row">
+                <label for="settingsFontSizeRange">Dimensione testo in Studio <strong id="settingsStudySizeVal">${app.studyFontSize || 17} px</strong></label>
+                <div class="settings-size-control">
+                  <button type="button" class="btn" aria-label="Riduci testo" onclick="adjustStudyFontSize(-1)">−</button>
+                  <input id="settingsFontSizeRange" type="range" min="13" max="22" value="${app.studyFontSize || 17}" aria-label="Dimensione testo Studio" oninput="adjustStudyFontSize(this.valueAsNumber - app.studyFontSize)">
+                  <button type="button" class="btn" aria-label="Ingrandisci testo" onclick="adjustStudyFontSize(1)">+</button>
+                </div>
+              </div>
 
-        <section class="profile-settings-section" aria-labelledby="profileNotesTitle">
-          <h2 id="profileNotesTitle"><span class="profile-section-icon">${icon('i-pencil')}</span> Appunti &amp; Fogli</h2>
-          <div class="settings-grid-controls">
-            <div class="settings-control-item">
-              <span class="settings-block-label">Tono della carta</span>
-              <div class="settings-pill-group" role="group" aria-label="Tono della carta">
-                ${[['neutral', 'Neutro'], ['warm', 'Caldo'], ['contrast', 'Alto contrasto']].map(([id, label]) => `<button type="button" aria-pressed="${app.noteTone === id}" onclick="setStudyChoice('noteTone','${id}')">${label}</button>`).join('')}
+              ${[
+                ['studyHighlightMath', 'Evidenzia formule e blocchi LaTeX', 'Mette in risalto equazioni chiave ed esempi rispetto al testo.'],
+                ['showStudioSources', 'Fonti accanto al testo', 'Mostra il riferimento alla slide nei paragrafi della spiegazione.'],
+                ['noteSlashCommands', 'Comandi rapidi `/` nell’editor', 'Digita `/` a inizio riga per inserire formule, codice, sezioni o schemi.'],
+                ['noteSpellcheck', 'Correttore ortografico negli appunti', 'Sottolinea le parole da controllare mentre scrivi.']
+              ].map(([key, label, hint]) => `
+                <label class="preference-switch-row">
+                  <span><strong>${label}</strong><small id="${key}Hint">${hint}</small></span>
+                  <input type="checkbox" role="switch" aria-label="${label}" aria-describedby="${key}Hint" name="${key}" ${app[key] ? 'checked' : ''} onchange="setStudyPreference(this)">
+                </label>`).join('')}
+
+              <div class="settings-preview-wrap">
+                <span class="settings-block-label">Anteprima dal vivo</span>
+                <div class="settings-live-preview" id="settingsReadingPreview" aria-live="polite"></div>
               </div>
             </div>
-            <div class="settings-control-item">
-              <span class="settings-block-label">Trama del foglio</span>
-              <div class="settings-pill-group" role="group" aria-label="Trama del foglio">
-                ${[['plain', 'Pulito'], ['grid', 'Puntinato'], ['lined', 'Righe']].map(([id, label]) => `<button type="button" aria-pressed="${app.notePattern === id}" onclick="setStudyChoice('notePattern','${id}')">${label}</button>`).join('')}
-              </div>
-            </div>
-            <div class="settings-control-item">
-              <span class="settings-block-label">Carattere appunti</span>
-              <div class="settings-pill-group" role="group" aria-label="Carattere appunti">
-                ${[['serif', 'Serif'], ['sans', 'Sans'], ['mono', 'Mono']].map(([id, label]) => `<button type="button" aria-pressed="${app.noteFont === id}" onclick="setStudyChoice('noteFont','${id}')">${label}</button>`).join('')}
-              </div>
-            </div>
-          </div>
-          ${[
-            ['noteSlashCommands', 'Comandi rapidi `/` nell’editor', 'Digita `/` a inizio riga per inserire formule, codice, sezioni o schemi della lezione.'],
-            ['noteSpellcheck', 'Correttore ortografico negli appunti', 'Sottolinea le parole da controllare mentre scrivi.']
-          ].map(([key, label, hint]) => `
-            <label class="preference-switch-row">
-              <span><strong>${label}</strong><small id="${key}Hint">${hint}</small></span>
-              <input type="checkbox" role="switch" aria-label="${label}" aria-describedby="${key}Hint" name="${key}" ${app[key] ? 'checked' : ''} onchange="setStudyPreference(this)">
-            </label>`).join('')}
+          </details>
         </section>
 
         <section class="profile-settings-section" aria-labelledby="profileAppearanceTitle">
@@ -10000,6 +10393,7 @@ function renderProfileBrain(entries, selectedIndex) {
       </div>`;
   }
 
+  const brainModeLabels = { constellation: 'Costellazione', graph: 'Grafo', ascii: 'ASCII Live' };
   panel.innerHTML = `
     <div class="profile-brain-controls">
       <label class="profile-brain-course">
@@ -10009,10 +10403,16 @@ function renderProfileBrain(entries, selectedIndex) {
           ${courses.map(course => `<option value="${course.id}"${course.id === app.profileBrainCourse ? ' selected' : ''}>${escapeCourseText(course.nome)}</option>`).join('')}
         </select>
       </label>
-      <div class="profile-brain-modes" role="group" aria-label="Visualizzazione Knowledge Brain">
-        ${[['constellation', 'Costellazione'], ['graph', 'Grafo'], ['ascii', 'ASCII Live']].map(([id, lbl]) => `
-          <button type="button" aria-pressed="${mode === id}" onclick="setProfileBrainMode('${id}')">${lbl}</button>`).join('')}
-      </div>
+      <details class="brain-mode-dropdown">
+        <summary class="brain-mode-pill" aria-label="Visualizzazione Knowledge Brain">
+          <span>Vista: <b>${brainModeLabels[mode] || 'Costellazione'}</b></span>
+          <span aria-hidden="true">▾</span>
+        </summary>
+        <div class="brain-mode-pop" role="menu" aria-label="Cambia vista mappa">
+          ${[['constellation', 'Costellazione'], ['graph', 'Grafo'], ['ascii', 'ASCII Live']].map(([id, lbl]) => `
+            <button type="button" role="menuitemradio" aria-checked="${mode === id}" onclick="setProfileBrainMode('${id}')"><span>${lbl}</span>${mode === id ? icon('i-check') : ''}</button>`).join('')}
+        </div>
+      </details>
       ${mode === 'constellation' && scoped.length > perPage ? `<div class="profile-brain-pages" role="group" aria-label="Pagine della mappa">
         <button type="button" data-brain-page="-1" aria-label="Lezioni precedenti"${pageStart === 0 ? ' disabled' : ''}>‹</button>
         <span>${pageStart + 1}–${pageStart + visibleEntries.length} di ${scoped.length}</span>
@@ -10448,6 +10848,9 @@ document.addEventListener('click', event => {
   if (Date.now() - lastExplainSelAt > 240 && !event.target.closest?.('#explainSelPop') && !event.target.closest?.('.para-act')) {
     hideExplainSelPop();
   }
+  document.querySelectorAll('.brain-mode-dropdown[open]').forEach(dd => {
+    if (!dd.contains(event.target)) dd.open = false;
+  });
 });
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK') {
@@ -10479,6 +10882,11 @@ document.addEventListener('keydown', e => {
     if (insert.open) {
       insert.open = false;
       insert.querySelector('summary').focus();
+      return;
+    }
+    if (app.courseMaterialsOpen) {
+      e.preventDefault();
+      toggleCourseMaterialsDrawer(false);
       return;
     }
     closeModal('modalAddLesson'); closeModal('modalCourseDetails'); closeModal('modalShortcuts'); closeModal('modalStudyHistory');

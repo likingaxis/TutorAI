@@ -62,6 +62,16 @@ La revisione inizia su richiesta esplicita al termine dell'unità e non interrom
 
 Sugli argomenti nuovi si forniscono spiegazioni esplicite ed esempi svolti. Sugli esercizi già tentati (nell'app o da foto su carta) si offrono indizi progressivi senza regalare subito l'intera soluzione. Una verifica dichiarata senza aiuti nasconde appunti e aiuti nell'app fino alla consegna.
 
+### Modalità Study Together (estensione Fasi 3–4 con predisposizione architetturale)
+
+**V/C (Estensione post-MVP).** Dopo il consolidamento del ciclo individuale (Fasi 1–2), TutorAI prevede la modalità **Study Together** (attivabile dalla barra superiore con icona gruppo di utenti) per studiare in gruppo in tempo reale:
+
+* **Pannello sinistro condiviso, pannello destro separato:** tutti i partecipanti nella sessione condividono la stessa unità/spiegazione a sinistra, mentre il pannello destro (*I miei appunti*) resta strettamente **personale e separato** per ciascuno studente (con bozza, blocchi `Dubbio`, schizzi e revisioni indipendenti).
+* **Presenza stile collaborativo:** in alto a destra compaiono le icone/avatar dei partecipanti connessi alla sessione di studio.
+* **Chiarimenti condivisi su passaggio evidenziato:** quando un partecipante pone una domanda o chiede un chiarimento a sinistra, il passaggio resta **evidenziato** nella vista condivisa; gli altri partecipanti vedono il punto evidenziato e possono consultare domanda e risposta nel **popup contestuale** (anteprima rapida su hover desktop e apertura tramite click/tap/tastiera su ogni dispositivo) senza rigenerare richieste AI duplicate.
+* **Pool condiviso di token e verifiche individuali:** i nuovi chiarimenti generati nella sessione attingono da un **pool condiviso di token/budget equamente suddiviso tra i partecipanti attivi** (es. diviso per 2 in coppia). Se un partecipante avvia una *verifica senza aiuti*, la vista *Study Together* viene sospesa/nascosta per quel partecipante fino alla consegna.
+* **Predisposizione architetturale (da Fase 1–2):** poiché gli appunti a destra restano individuali, *Study Together* **non richiede CRDT/Yjs** sull'editor; richiede soltanto di mantenere fin da subito ancoraggi stabili sulla spiegazione, autore/visibilità sui chiarimenti e un modello di prenotazione budget estensibile alla ripartizione tra più account.
+
 ## 5 Requisiti funzionali
 
 Gli ID collegano progettazione, sviluppo e scenari di accettazione (`AC01–AC18`).
@@ -96,9 +106,10 @@ Gli ID collegano progettazione, sviluppo e scenari di accettazione (`AC01–AC18
 
 **C.** *Visibilità pulita in lettura:* il backend valida e persiste ogni citazione (file, versione, `pageIndex` fisico, `pageLabel` stampato, passaggio o `regionId`). In Studio i badge inline delle fonti sono **nascosti di default** e attivabili con un **toggle rapido `Mostra fonti`** (menu lettura, scorciatoia o Impostazioni). Le fonti restano sempre raggiungibili dal popup di selezione (`Fonte`), dai diff e dagli esiti delle verifiche (`Vedi fonte`). Contrasti sostanziali tra fonti o unità provvisorie senza materiali restano comunque segnalati in modo discreto (`F17`).
 
-**C.** *Protezione del copyright delle slide in export e condivisione:* i materiali caricati dal docente sono **strettamente privati per account**. Poiché un appunto personale può incorporare ritagli delle slide (`curated_from_slide`), il sistema **distingue rigidamente**:
+**C.** *Protezione del copyright delle slide in export, condivisione e Study Together:* i materiali caricati dal docente sono **strettamente privati per account**. Poiché un appunto personale può incorporare ritagli delle slide (`curated_from_slide`), il sistema **distingue rigidamente**:
 * **Export personale privato** (solo per il proprietario dell'account): può includere i ritagli e i riferimenti collegati;
-* **Condivisione esterna (`Share` / link nota):** applica la policy per singolo asset incorporato ed **esclude o sostituisce con riferimento testuale** qualunque ritaglio o file appartenente alle slide del docente, condividendo solo testo, formule e schizzi originali dello studente.
+* **Condivisione esterna (`Share` / link nota):** applica la policy per singolo asset incorporato ed **esclude o sostituisce con riferimento testuale** qualunque ritaglio o file appartenente alle slide del docente, condividendo solo testo, formule e schizzi originali dello studente;
+* **Sessione privata *Study Together* (Fasi 3–4):** stanza sincrona ristretta agli invitati della sessione, che condivide la vista di studio del pannello sinistro per l'apprendimento comune senza abilitare download o export dei file originali del docente da parte degli invitati.
 
 **C/P.** *Sicurezza anti-prompt-injection e limiti di import:* ogni contenuto nei file caricati è dato non fidato, mai comando eseguibile. L'import di PDF e `.zip` applica limiti cumulativi durante estrazione e rendering (numero file, byte espansi, controllo path traversal *Zip Slip*, numero pagine, pixel totali e tempo CPU) isolando il singolo job fallito.
 
@@ -110,7 +121,7 @@ Questa sezione definisce le invarianti vincolanti di integrità (**C** salvo det
 
 Stati principali della sessione: preparazione, studio, revisione, proposta di merge, verifica senza aiuti, pausa e conclusione. La bozza rimane editabile anche durante attese AI o cadute di rete.
 
-**C/P.** *Scelta Fase 1–2 (Dexie + protocollo server ottimistico):* per garantire atomicità reale su revisioni e merge senza introdurre ambiguità di ordinamento tra database SQL e CRDT live, la persistenza locale usa **Dexie (IndexedDB)** con coda mutazioni (`baseRevisionId`, `clientMutationId`, `clientSequence`). Il server aggiorna la testa della nota **solo se `baseRevisionId` coincide**, gestisce duplicati in modo idempotente e su base divergente conserva entrambe le versioni presentando un confronto esplicito (mai sovrascrittura silenziosa). “Verifica i miei appunti” parte solo dopo conferma della bozza visibile, creando uno snapshot immutabile (`revisionId`). L'adozione di Yjs è rinviata solo se il pilota mostrerà reale necessità di editing simultaneo multi-device o collaborazione tra studenti.
+**C/P.** *Scelta Fase 1–2 (Dexie + protocollo server ottimistico):* per garantire atomicità reale su revisioni e merge senza introdurre ambiguità di ordinamento tra database SQL e CRDT live, la persistenza locale usa **Dexie (IndexedDB)** con coda mutazioni (`baseRevisionId`, `clientMutationId`, `clientSequence`). Il server aggiorna la testa della nota **solo se `baseRevisionId` coincide**, gestisce duplicati in modo idempotente e su base divergente conserva entrambe le versioni presentando un confronto esplicito (mai sovrascrittura silenziosa). “Verifica i miei appunti” parte solo dopo conferma della bozza visibile, creando uno snapshot immutabile (`revisionId`). L'adozione di Yjs è rinviata solo se il pilota mostrerà reale necessità di editing simultaneo multi-device o co-editing sugli appunti; per la modalità *Study Together* (appunti a destra separati e sinistra condivisa) è sufficiente un canale leggero di presenza ed eventi sui chiarimenti.
 
 Ogni merge registra: `baseRevisionId`, ancoraggio, `expectedBlockHash`, contenuto precedente/proposto, motivo, fonti e decisione. Una modifica concorrente sullo stesso passaggio produce **`409 PATCH_CONFLICT`** con confronto fra base, corrente e proposta. Il merge non promuove mai automaticamente la conoscenza dimostrata.
 
@@ -174,7 +185,8 @@ Implementabile integralmente in PostgreSQL relazionale (senza database a grafo).
 * **Archivio `Ctrl+K`**, cache PWA per appunti/esercitazioni in mobilità, export personale (**Markdown**, **Typst WASM PDF**, **Anki `.apkg`**) e condivisione sicura priva di asset protetti del docente.
 
 ### Fasi 3–4 — Estensioni post-pilota (solo su evidenza)
-* Editing simultaneo real-time (**Yjs**) se il pilota dimostra modifiche concorrenti frequenti o collaborazione fra studenti;
+* **Modalità `Study Together`** (dopo consolidamento del flusso individuale): stanza privata su invito con icona gruppo di utenti e avatar di presenza in alto a destra, pannello sinistro condiviso (passaggi evidenziati e chiarimenti in popup per tutti i partecipanti), pannello destro separato per ciascuno studente e pool token diviso equamente tra i partecipanti (predisposizione architetturale fin dalle Fasi 1–2, senza Yjs sugli appunti);
+* Editing simultaneo real-time (**Yjs**) se il pilota dimostra modifiche concorrenti frequenti sugli stessi appunti o co-editing dello stesso foglio;
 * Esecuzione codice **Pyodide** in Web Worker isolato (per corsi Python) e **PGlite** (per Basi di Dati);
 * **Visual RAG** cross-corso (`ColQwen2.5` + Qdrant) se il recupero su grandi archivi di slide grafiche lo giustifica;
 * **Audio lezioni** (`WhisperX` / `Deepgram Nova-3`) + allineamento audio ↔ slide e **simulatore orale real-time** (`LiveKit Agents` / `Pipecat`);
@@ -243,7 +255,7 @@ Esempio di output applicativo strutturato con identificatori illustrativi:
 ### 11.4 Harness, oracolo server, budget atomico e telemetria
 
 * **SDK agnostico:** **Vercel AI SDK** (Apache 2.0) con schemi **Zod** condivisi. In Fase 1 si parte con **1 provider e 1 profilo principale** più escalation controllata per dimostrazioni/revisioni difficili, evitando routing multilivello complesso prima dei benchmark.
-* **Controllo economico e retry:** prenotazione atomica del **costo massimo stimato** prima di accodare ogni job (tetto per account + **tetto globale giornaliero**), riconciliazione a consuntivo, e tracciamento di ogni singolo `providerAttemptId` sotto lo stesso `operationId` (distinguendo timeout a esito sconosciuto da fallimento certo prima di ritentare).
+* **Controllo economico e retry:** prenotazione atomica del **costo massimo stimato** prima di accodare ogni job (tetto per account + **tetto globale giornaliero**), riconciliazione a consuntivo, e tracciamento di ogni singolo `providerAttemptId` sotto lo stesso `operationId` (distinguendo timeout a esito sconosciuto da fallimento certo prima di ritentare). Il modello di contabilizzazione resta predisposto per ripartire il costo su un **pool condiviso** tra partecipanti nelle future sessioni *Study Together*.
 * **Oracolo matematico autorevole:** feedback immediato client-side con `CortexJS Compute Engine`, verifica autorevole **server-side** su esercizi a dominio dichiarato con esito ternario (`corretto`, `errato`, `indeterminato`) tramite micro-servizio **SymPy sandboxed** (espressioni strutturate, allowlist operazioni, limiti rigidi di CPU/RAM/timeout). Eventuale esecuzione Python in browser tramite **Pyodide** solo in **Web Worker isolato** (separato da credenziali/stato app) nelle fasi successive.
 * **Telemetria ed eval (Langfuse):** metadati di default (ID, versioni, token, cache, tempi, costi); eval offline su dataset autorizzati per *Grounded Citation Precision*, *No-Spoiling Rate*, *Socratic Precision* e *Adversarial Prompt-Injection Resistance*.
 

@@ -153,12 +153,12 @@ Contratti **Zod** condivisi e validazione runtime. Le operazioni lunghe restitui
 | --- | --- |
 | Identità e quote | Utente, sessioni, credenziali/OAuth/Passkey, Ospite (con trasferimento del consumo alla migrazione), prenotazioni budget per account e tetto globale giornaliero |
 | Corso e fonti | Corso, moduli, lezioni, unità, concetti, `prerequisito_ids`, `temi_esame`, fonti, versioni, nodi albero, passaggi (+ indice simbolico), `regions` con confidenza spaziale |
-| Studio e revisioni | Sessioni, spiegazioni versionate, chiarimenti, revisioni JSON immutabili, `sketchBlock` (+ asset binari), revisioni didattiche, patch e decisioni |
+| Studio e revisioni | Sessioni, spiegazioni versionate, chiarimenti (predisposti con `authorUserId` e `studySessionId` / `visibility` opzionale per futura modalità *Study Together*), revisioni JSON immutabili, `sketchBlock` (+ asset binari), revisioni didattiche, patch e decisioni |
 | Apprendimento | Tentativi immutabili (`attemptId`), eventi indizio, trascrizioni foto modificabili, esiti ternari server, confidenza, valutazioni rivedibili, stato `ts-fsrs` e agenda (`quiz` vs `manual`) |
 | Operazioni | Job `pg-boss`, `operationId`, `providerAttempts` separati (esito certo vs sconosciuto), export, condivisioni sanitizzate e log cancellazioni |
 
 **Regole di sicurezza e affidabilità:**
-* **Prenotazione atomica del budget e retry:** ogni operazione prenota atomicamente il costo massimo prima di accodare il job (controllando tetto account + tetto globale giornaliero), poi riconcilia sul consuntivo. Ogni invocazione remota crea un record `providerAttempt` sotto lo stesso `operationId` distinguendo timeout a esito sconosciuto da fallimento certo prima di ritentare.
+* **Prenotazione atomica del budget e retry:** ogni operazione prenota atomicamente il costo massimo prima di accodare il job (controllando tetto account + tetto globale giornaliero), poi riconcilia sul consuntivo; la struttura delle prenotazioni resta estensibile alla ripartizione su pool condiviso (`1/N` tra partecipanti attivi) per *Study Together*. Ogni invocazione remota crea un record `providerAttempt` sotto lo stesso `operationId` distinguendo timeout a esito sconosciuto da fallimento certo prima di ritentare.
 * **Telemetria privacy-by-design e cancellazione:** i trace di produzione memorizzano solo ID, versioni, token, tempi e costi (nessun contenuto integrale di slide/foto/risposte). Logout, cambio account e riconnessione dopo cancellazione purgano la cache locale Dexie/PWA e revocano gli accessi.
 * **Identità autorevole:** l'API ricava sempre `userId` dalla sessione validata; nessun `ownerId` client è fidato.
 

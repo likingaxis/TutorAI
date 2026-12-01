@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <title>TutorAI · Studio — Revisione Socratica + Proposta editoriale (Diff/Merge)</title>
+  <defs>
+    <style>
+      .sans{font-family:Inter,'Segoe UI',system-ui,sans-serif}
+      .serif{font-family:Newsreader,'Source Serif 4',Georgia,serif}
+      .mono{font-family:'JetBrains Mono',Consolas,monospace}
+      .it{font-style:italic}
+    </style>
+    <linearGradient id="cobalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b86ff"/>
+      <stop offset=".55" stop-color="#1565f2"/>
+      <stop offset="1" stop-color="#0b4fd6"/>
+    </linearGradient>
+    <linearGradient id="cobaltH" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b86ff"/>
+      <stop offset="1" stop-color="#0b4fd6"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#48c788"/>
+      <stop offset="1" stop-color="#248a5c"/>
+    </linearGradient>
+    <linearGradient id="formulaBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eaf2ff"/>
+      <stop offset="1" stop-color="#f6f9ff"/>
+    </linearGradient>
+    <linearGradient id="amberHl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fdf0cc"/>
+      <stop offset="1" stop-color="#fef7e6" stop-opacity=".55"/>
+    </linearGradient>
+    <pattern id="dotsLight" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#c7d0e0"/>
+    </pattern>
+    <pattern id="dotsWarm" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#ddd5c4"/>
+    </pattern>
+    <pattern id="dotsCobalt" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#ffffff" fill-opacity=".22"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1b2a4a" flood-opacity=".08"/>
+    </filter>
+    <filter id="shadowSm" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1b2a4a" flood-opacity=".07"/>
+    </filter>
+    <filter id="shadowRail" x="-20%" y="-5%" width="140%" height="110%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0b4fd6" flood-opacity=".22"/>
+    </filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <path id="spk" d="M0,-8 C1,-2 2,-1 8,0 C2,1 1,2 0,8 C-1,2 -2,1 -8,0 C-2,-1 -1,-2 0,-8Z"/>
+    <clipPath id="shellClip"><rect x="120" y="16" width="1304" height="868" rx="28"/></clipPath>
+    <clipPath id="railClip"><rect x="16" y="16" width="88" height="868" rx="30"/></clipPath>
+    <marker id="arrEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#248a5c"/>
+    </marker>
+    <marker id="arrCo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1565f2"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1440" height="900" fill="#eceef3"/>
+
+  <!-- ================= LEFT FLOWING WAVE RAIL ================= -->
+  <g id="rail">
+    <rect x="16" y="16" width="88" height="868" rx="30" fill="url(#cobalt)" filter="url(#shadowRail)"/>
+    <g clip-path="url(#railClip)">
+      <rect x="16" y="16" width="88" height="868" fill="url(#dotsCobalt)"/>
+      <path d="M16,420 C50,380 70,470 104,430 L104,884 L16,884 Z" fill="#ffffff" fill-opacity=".06"/>
+      <path d="M16,560 C46,520 76,610 104,570 L104,884 L16,884 Z" fill="#ffffff" fill-opacity=".05"/>
+      <path d="M16,250 C40,230 80,290 104,260" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5"/>
+    </g>
+    <!-- brand tile -->
+    <g id="brand">
+      <rect x="28" y="28" width="64" height="64" rx="20" fill="#ffffff"/>
+      <g transform="translate(60 61) rotate(-10)">
+        <rect x="-15" y="-17" width="28" height="34" rx="6" fill="url(#cobaltH)"/>
+        <rect x="-15" y="-17" width="6" height="34" rx="3" fill="#0b4fd6"/>
+        <line x1="-4" y1="-8" x2="8" y2="-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <line x1="-4" y1="-1" x2="8" y2="-1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"/>
+      </g>
+      <use href="#spk" transform="translate(79 41) scale(.85)" fill="#48c788"/>
+      <circle cx="74" cy="78" r="7" fill="#48c788" stroke="#fff" stroke-width="2"/>
+      <path d="M71,78 l2,2 l4,-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- tabs -->
+    <g id="tabs" class="sans" font-size="11" font-weight="600" text-anchor="middle">
+      <!-- Corsi -->
+      <g fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.7">
+        <rect x="51" y="118" width="7" height="7" rx="2"/><rect x="62" y="118" width="7" height="7" rx="2"/>
+        <rect x="51" y="129" width="7" height="7" rx="2"/><rect x="62" y="129" width="7" height="7" rx="2"/>
+      </g>
+      <text x="60" y="154" fill="#ffffff" fill-opacity=".85">Corsi</text>
+      <!-- Studio (active) -->
+      <rect x="26" y="172" width="68" height="64" rx="20" fill="#ffffff" filter="url(#shadowSm)"/>
+      <rect x="51" y="184" width="18" height="20" rx="4" fill="none" stroke="#1565f2" stroke-width="1.8"/>
+      <rect x="51" y="184" width="8" height="20" rx="3" fill="#1565f2"/>
+      <text x="60" y="224" fill="#1565f2" font-weight="700">Studio</text>
+      <!-- Ripasso -->
+      <circle cx="60" cy="268" r="9" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.7"/>
+      <path d="M56,268 l3,3 l5,-6" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="70" cy="259" r="4" fill="#ffc24a" stroke="#1d6df5" stroke-width="1.5"/>
+      <text x="60" y="294" fill="#ffffff" fill-opacity=".85">Ripasso</text>
+      <!-- Archivio -->
+      <path d="M50,330 h7 l2,3 h11 v12 a2,2 0 0 1 -2,2 h-16 a2,2 0 0 1 -2,-2 z" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.7" stroke-linejoin="round"/>
+      <text x="60" y="364" fill="#ffffff" fill-opacity=".85">Archivio</text>
+    </g>
+    <!-- theme switcher -->
+    <g id="theme">
+      <rect x="36" y="688" width="48" height="126" rx="24" fill="#ffffff" fill-opacity=".16"/>
+      <circle cx="60" cy="712" r="18" fill="#ffffff"/>
+      <circle cx="60" cy="712" r="4.5" fill="none" stroke="#1565f2" stroke-width="1.7"/>
+      <g stroke="#1565f2" stroke-width="1.6" stroke-linecap="round">
+        <line x1="60" y1="702" x2="60" y2="704"/><line x1="60" y1="720" x2="60" y2="722"/>
+        <line x1="50" y1="712" x2="52" y2="712"/><line x1="68" y1="712" x2="70" y2="712"/>
+      </g>
+      <rect x="54" y="744" width="12" height="15" rx="2.5" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6"/>
+      <line x1="57" y1="749" x2="63" y2="749" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.4"/>
+      <path d="M64,783 a9,9 0 1 1 -9,-10 a7,7 0 0 0 9,10 z" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <!-- avatar -->
+    <g id="avatar">
+      <circle cx="60" cy="840" r="19" fill="#ffffff"/>
+      <circle cx="60" cy="840" r="15" fill="#248a5c"/>
+      <text x="60" y="845.5" class="serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">L</text>
+      <text x="60" y="874" class="sans" font-size="10.5" font-weight="600" fill="#ffffff" fill-opacity=".85" text-anchor="middle">Profilo</text>
+    </g>
+  </g>
+
+  <!-- ================= MAIN SHELL ================= -->
+  <rect x="120" y="16" width="1304" height="868" rx="28" fill="#ffffff" filter="url(#shadow)"/>
+  <g clip-path="url(#shellClip)">
+
+    <!-- TOPBAR -->
+    <g id="topbar" class="sans">
+      <rect x="120" y="16" width="1304" height="60" fill="#ffffff"/>
+      <line x1="120" y1="76" x2="1424" y2="76" stroke="#e2e2e6"/>
+      <rect x="144" y="30" width="92" height="32" rx="16" fill="#ffffff" stroke="#e2e2e6"/>
+      <g stroke="#4b4b52" stroke-width="1.6" stroke-linecap="round">
+        <line x1="163" y1="41" x2="173" y2="41"/><line x1="163" y1="46" x2="173" y2="46"/><line x1="163" y1="51" x2="173" y2="51"/>
+      </g>
+      <circle cx="160" cy="41" r=".9" fill="#4b4b52"/>
+      <text x="182" y="50.5" font-size="13" font-weight="600" fill="#141416">Indice</text>
+      <text x="260" y="51" font-size="13.5" font-weight="500" fill="#1565f2">Sistemi Distribuiti</text>
+      <path d="M392,41 l5,5 l-5,5" fill="none" stroke="#8a8a92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="408" y="51" font-size="13.5" font-weight="700" fill="#141416">1.3 Orologi Logici di Lamport</text>
+      <!-- progress -->
+      <rect x="1268" y="43" width="22" height="6" rx="3" fill="#48c788"/>
+      <rect x="1294" y="43" width="22" height="6" rx="3" fill="#48c788"/>
+      <rect x="1320" y="43" width="22" height="6" rx="3" fill="url(#cobaltH)"/>
+      <rect x="1346" y="43" width="14" height="6" rx="3" fill="#e2e2e6"/>
+      <text x="1400" y="51" font-size="13" font-weight="600" fill="#4b4b52" text-anchor="end">3/4</text>
+    </g>
+
+    <!-- LEFT PANE · SPIEGAZIONE -->
+    <g id="left-pane">
+      <!-- tabs -->
+      <g class="sans">
+        <rect x="144" y="92" width="196" height="38" rx="19" fill="#f2f3f6"/>
+        <rect x="148" y="96" width="106" height="30" rx="15" fill="#ffffff" filter="url(#shadowSm)"/>
+        <use href="#spk" transform="translate(166 111) scale(.65)" fill="#1565f2"/>
+        <text x="178" y="115.5" font-size="13" font-weight="600" fill="#141416">Spiegazione</text>
+        <rect x="267" y="105" width="12" height="10" rx="2.5" fill="none" stroke="#8a8a92" stroke-width="1.4"/>
+        <text x="286" y="115.5" font-size="13" font-weight="500" fill="#8a8a92">Slide</text>
+        <rect x="624" y="92" width="112" height="38" rx="19" fill="#ffffff" stroke="#e2e2e6"/>
+        <g stroke="#1565f2" stroke-width="1.5" stroke-linecap="round">
+          <line x1="641" y1="105" x2="653" y2="105"/><line x1="641" y1="111" x2="650" y2="111"/><line x1="641" y1="117" x2="653" y2="117"/>
+        </g>
+        <text x="661" y="115.5" font-size="13" font-weight="600" fill="#141416">Lettura</text>
+        <path d="M714,108 l4,4 l4,-4" fill="none" stroke="#4b4b52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- formula card -->
+      <g id="formula">
+        <rect x="144" y="146" width="592" height="74" rx="18" fill="url(#formulaBg)" stroke="#d8e6ff"/>
+        <rect x="160" y="162" width="4" height="42" rx="2" fill="url(#cobalt)"/>
+        <text x="180" y="174" class="mono" font-size="10.5" letter-spacing="1.4" fill="#1565f2">REGOLA DI RICEZIONE</text>
+        <text x="180" y="204" class="serif" font-size="25" fill="#141416"><tspan class="it">C</tspan><tspan font-size="15" dy="5" class="it">j</tspan><tspan dy="-5"> ← max(</tspan><tspan class="it">C</tspan><tspan font-size="15" dy="5" class="it">j</tspan><tspan dy="-5">, </tspan><tspan class="it">t</tspan><tspan font-size="15" dy="5" class="it">m</tspan><tspan dy="-5">) + 1</tspan></text>
+        <rect x="628" y="167" width="92" height="32" rx="16" fill="#ffffff" filter="url(#shadowSm)"/>
+        <text x="674" y="187.5" class="sans" font-size="12.5" font-weight="600" fill="#248a5c" text-anchor="middle">+ Appunti</text>
+      </g>
+
+      <!-- diagram card -->
+      <g id="diagram">
+        <rect x="144" y="236" width="592" height="300" rx="20" fill="#ffffff" stroke="#e2e2e6"/>
+        <g class="sans">
+          <g stroke="#141416" stroke-width="1.6" stroke-linecap="round">
+            <line x1="164" y1="257" x2="176" y2="257"/><line x1="164" y1="262" x2="172" y2="262"/><line x1="164" y1="267" x2="176" y2="267"/>
+          </g>
+          <text x="186" y="266.5" font-size="13.5" font-weight="700" fill="#141416">Diagramma interattivo</text>
+          <text x="350" y="266.5" font-size="12" fill="#8a8a92">·  Controesempio concorrente</text>
+          <rect x="608" y="248" width="112" height="30" rx="15" fill="#ffffff" stroke="#e2e2e6"/>
+          <text x="664" y="267.5" font-size="12" font-weight="600" fill="#141416" text-anchor="middle">+ Negli appunti</text>
+        </g>
+        <!-- dotted canvas -->
+        <rect x="160" y="290" width="560" height="186" rx="14" fill="url(#dotsLight)" opacity=".75"/>
+        <!-- process lines -->
+        <g stroke="#cfd6e4" stroke-width="2" stroke-linecap="round">
+          <line x1="214" y1="320" x2="708" y2="320"/>
+          <line x1="214" y1="382" x2="708" y2="382"/>
+          <line x1="214" y1="444" x2="708" y2="444"/>
+        </g>
+        <g class="mono" font-size="11.5" font-weight="700" fill="#141416" text-anchor="middle">
+          <rect x="170" y="309" width="32" height="22" rx="7" fill="#ffffff" stroke="#e2e2e6"/>
+          <text x="186" y="324.5">P₁</text>
+          <rect x="170" y="371" width="32" height="22" rx="7" fill="#ffffff" stroke="#e2e2e6"/>
+          <text x="186" y="386.5">P₂</text>
+          <rect x="170" y="433" width="32" height="22" rx="7" fill="#fef7e6" stroke="#f0d78f"/>
+          <text x="186" y="448.5" fill="#a77a06">P₃</text>
+        </g>
+        <!-- messages -->
+        <line x1="290" y1="320" x2="462" y2="377" stroke="#248a5c" stroke-width="2" marker-end="url(#arrEm)"/>
+        <rect x="346" y="333" width="64" height="20" rx="10" fill="#edf9f2" stroke="#bfe8d1"/>
+        <text x="378" y="347" class="mono" font-size="10.5" fill="#248a5c" text-anchor="middle">m₁ (t=1)</text>
+        <line x1="476" y1="378" x2="594" y2="325" stroke="#1565f2" stroke-width="2" marker-end="url(#arrCo)"/>
+        <rect x="540" y="358" width="64" height="20" rx="10" fill="#eef4ff" stroke="#cfe0ff"/>
+        <text x="572" y="372" class="mono" font-size="10.5" fill="#1565f2" text-anchor="middle">m₂ (t=2)</text>
+        <!-- concurrency: no chain between A and B -->
+        <path d="M404,438 C420,410 440,400 462,388" fill="none" stroke="#cf9a12" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <circle cx="430" cy="410" r="9" fill="#ffffff" stroke="#cf9a12" stroke-width="1.5"/>
+        <path d="M426.5,406.5 l7,7 M433.5,406.5 l-7,7" stroke="#cf9a12" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- events -->
+        <g class="mono" font-size="10.5" fill="#8a8a92" text-anchor="middle">
+          <circle cx="290" cy="320" r="7" fill="#ffffff" stroke="#1565f2" stroke-width="2"/>
+          <text x="290" y="305">C=1</text>
+          <circle cx="360" cy="382" r="7" fill="#ffffff" stroke="#1565f2" stroke-width="2"/>
+          <text x="360" y="404">C=1</text>
+          <circle cx="600" cy="320" r="7" fill="#ffffff" stroke="#1565f2" stroke-width="2"/>
+          <text x="600" y="305">C=3</text>
+          <circle cx="640" cy="444" r="7" fill="#ffffff" stroke="#b9bfcc" stroke-width="2"/>
+          <text x="640" y="466">C=2</text>
+        </g>
+        <!-- B (P2, receive) -->
+        <circle cx="470" cy="382" r="16" fill="#2b86ff" fill-opacity=".14"/>
+        <circle cx="470" cy="382" r="8" fill="url(#cobaltH)" stroke="#ffffff" stroke-width="2"/>
+        <rect x="486" y="392" width="72" height="22" rx="11" fill="url(#cobaltH)"/>
+        <text x="522" y="407" class="mono" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">B · C=2</text>
+        <!-- A (P3, internal) -->
+        <circle cx="400" cy="444" r="16" fill="#cf9a12" fill-opacity=".16"/>
+        <circle cx="400" cy="444" r="8" fill="#cf9a12" stroke="#ffffff" stroke-width="2"/>
+        <rect x="302" y="454" width="72" height="22" rx="11" fill="#cf9a12"/>
+        <text x="338" y="469" class="mono" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">A · C=1</text>
+        <!-- floating verdict -->
+        <g filter="url(#shadowSm)">
+          <rect x="560" y="416" width="140" height="30" rx="15" fill="#ffffff" stroke="#f0d78f"/>
+        </g>
+        <text x="630" y="435.5" class="serif" font-size="14" fill="#141416" text-anchor="middle"><tspan class="it">A</tspan> ∥ <tspan class="it">B</tspan><tspan class="sans" font-size="11.5" fill="#a77a06" font-weight="600">  concorrenti</tspan></text>
+        <!-- caption strip -->
+        <rect x="160" y="488" width="560" height="34" rx="12" fill="#fef7e6"/>
+        <circle cx="178" cy="505" r="4" fill="#cf9a12"/>
+        <text x="192" y="509.5" class="sans" font-size="12.5" fill="#4b4b52"><tspan class="serif it" font-size="14" fill="#141416">C(A) = 1 &lt; C(B) = 2</tspan>, ma nessuna catena di messaggi collega A a B.</text>
+      </g>
+
+      <!-- explanation body -->
+      <g id="body" class="serif" font-size="17" fill="#141416">
+        <text x="144" y="574">Se <tspan class="it">a</tspan> avviene causalmente prima di <tspan class="it">b</tspan> (<tspan class="it">a</tspan> → <tspan class="it">b</tspan>), allora i timestamp logici</text>
+        <text x="144" y="600">soddisfano sempre <tspan class="it">C(a) &lt; C(b)</tspan>.</text>
+        <text x="144" y="636">Non vale però l’implicazione inversa: osservare <tspan class="it">C(a) &lt; C(b)</tspan> non</text>
+        <text x="144" y="662">dimostra che <tspan class="it">a</tspan> → <tspan class="it">b</tspan>: due eventi privi di messaggi possono essere</text>
+        <text x="144" y="688"><tspan font-weight="600" fill="#a77a06">concorrenti</tspan> (<tspan class="it">a</tspan> ∥ <tspan class="it">b</tspan>).</text>
+      </g>
+      <g id="code">
+        <rect x="144" y="710" width="592" height="64" rx="14" fill="#f7f8fa" stroke="#eceef3"/>
+        <text x="164" y="736" class="mono" font-size="12" fill="#8a8a92">// Regola di aggiornamento alla ricezione di (msg, ts_msg)</text>
+        <text x="164" y="758" class="mono" font-size="12.5" fill="#141416"><tspan fill="#1565f2">onReceive</tspan>(msg, ts_msg) { clock = Math.<tspan fill="#248a5c">max</tspan>(clock, ts_msg) + 1; }</text>
+      </g>
+      <line x1="144" y1="800" x2="736" y2="800" stroke="#eceef3"/>
+      <g class="sans">
+        <rect x="308" y="818" width="264" height="38" rx="19" fill="#f2f3f6"/>
+        <text x="330" y="841" class="mono" font-size="10" letter-spacing="1.2" fill="#8a8a92">PROSSIMO</text>
+        <text x="402" y="841.5" font-size="13.5" font-weight="700" fill="#141416">Orologi Vettoriali →</text>
+      </g>
+    </g>
+
+    <!-- divider -->
+    <line x1="760" y1="76" x2="760" y2="884" stroke="#e2e2e6"/>
+    <rect x="756" y="440" width="8" height="40" rx="4" fill="#ffffff" stroke="#e2e2e6"/>
+
+    <!-- RIGHT PANE · I MIEI APPUNTI -->
+    <g id="right-pane">
+      <rect x="760.5" y="124" width="664" height="716" fill="#f6f4ef"/>
+      <rect x="760.5" y="124" width="664" height="716" fill="url(#dotsWarm)" opacity=".6"/>
+      <!-- header -->
+      <g class="sans">
+        <rect x="760.5" y="77" width="664" height="47" fill="#ffffff"/>
+        <line x1="760" y1="124" x2="1424" y2="124" stroke="#e2e2e6"/>
+        <rect x="784" y="91" width="15" height="18" rx="3.5" fill="none" stroke="#1565f2" stroke-width="1.7"/>
+        <line x1="788" y1="97" x2="795" y2="97" stroke="#1565f2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="788" y1="102" x2="793" y2="102" stroke="#1565f2" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="808" y="105" font-size="14" font-weight="700" fill="#141416">I miei appunti</text>
+        <rect x="916" y="89" width="80" height="24" rx="12" fill="#edf9f2"/>
+        <circle cx="930" cy="101" r="3.5" fill="#48c788"/>
+        <text x="940" y="105.5" font-size="12" font-weight="600" fill="#248a5c">Salvato</text>
+        <text x="1196" y="106" font-size="13.5" font-weight="600" fill="#4b4b52" text-anchor="middle">Aa</text>
+        <g fill="none" stroke="#4b4b52" stroke-width="1.5">
+          <circle cx="1224" cy="96" r="2.5"/><circle cx="1236" cy="101" r="2.5"/><circle cx="1224" cy="106" r="2.5"/>
+          <line x1="1226" y1="97" x2="1234" y2="100"/><line x1="1226" y1="105" x2="1234" y2="102"/>
+        </g>
+        <rect x="1256" y="88" width="104" height="26" rx="13" fill="#eef4ff" stroke="#cfe0ff"/>
+        <text x="1272" y="105.5" class="mono" font-size="11.5" fill="#8a8a92">v1</text>
+        <text x="1292" y="105.5" font-size="12" fill="#1565f2">→</text>
+        <text x="1308" y="105.5" class="mono" font-size="11.5" font-weight="700" fill="#1565f2">v2</text>
+        <path d="M1336,98 l4,4 l4,-4" fill="none" stroke="#1565f2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#4b4b52"><circle cx="1384" cy="101" r="1.6"/><circle cx="1391" cy="101" r="1.6"/><circle cx="1398" cy="101" r="1.6"/></g>
+      </g>
+
+      <!-- revision thread spine -->
+      <g id="spine">
+        <line x1="790" y1="262" x2="790" y2="800" stroke="#cdc5b3" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+        <circle cx="790" cy="278" r="9" fill="#fef7e6" stroke="#cf9a12" stroke-width="1.5"/>
+        <text x="790" y="281.5" class="mono" font-size="9" font-weight="700" fill="#a77a06" text-anchor="middle">v1</text>
+        <circle cx="790" cy="343" r="9" fill="url(#emerald)"/>
+        <path d="M786,343 l2.6,2.6 l5,-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="790" cy="418" r="9" fill="url(#cobaltH)"/>
+        <text x="790" y="421.5" class="mono" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">v2</text>
+      </g>
+
+      <!-- notes -->
+      <g id="notes">
+        <text x="816" y="164" class="sans" font-size="15" font-weight="700" fill="#141416">Relazione Happened-Before e Timestamp</text>
+        <g class="serif" font-size="16.5" fill="#2a2a2e">
+          <circle cx="822" cy="191" r="2.2" fill="#8a8a92"/>
+          <text x="834" y="196">Se un evento <tspan class="it">A</tspan> è l’invio di un messaggio e <tspan class="it">B</tspan> è la ricezione, allora</text>
+          <text x="834" y="221">vale <tspan class="it">A</tspan> → <tspan class="it">B</tspan> e quindi <tspan class="it">C(A) &lt; C(B)</tspan>.</text>
+        </g>
+        <!-- imprecise sentence: amber highlight -->
+        <rect x="812" y="248" width="584" height="62" rx="12" fill="url(#amberHl)"/>
+        <rect x="812" y="248" width="3.5" height="62" rx="1.75" fill="#cf9a12"/>
+        <g class="serif" font-size="16.5" fill="#6b5310">
+          <circle cx="828" cy="269" r="2.2" fill="#cf9a12"/>
+          <text x="840" y="274">Di conseguenza, se osserviamo <tspan class="it">C(A) &lt; C(B)</tspan> tra due eventi</text>
+          <text x="840" y="298">qualsiasi, possiamo concludere che <tspan class="it">A</tspan> ha causato <tspan class="it">B</tspan>.</text>
+        </g>
+
+        <!-- simplified Socratic pill -->
+        <g id="socratic-trace">
+          <rect x="812" y="328" width="244" height="30" rx="15" fill="#edf9f2" stroke="#bfe8d1"/>
+          <text x="934" y="347.5" class="sans" font-size="12.5" font-weight="600" fill="#248a5c" text-anchor="middle">✓ Chiarito · <tspan fill="#2a2a2e" font-weight="500"><tspan class="serif it" font-size="13.5">A</tspan> ∥ <tspan class="serif it" font-size="13.5">B</tspan> concorrenti</tspan></text>
+        </g>
+
+        <!-- Editorial proposal card -->
+        <g id="proposal">
+          <rect x="808" y="376" width="592" height="450" rx="22" fill="#ffffff" filter="url(#shadow)"/>
+          <rect x="808.5" y="376.5" width="591" height="449" rx="22" fill="none" stroke="#e8e5dc"/>
+          <!-- header -->
+          <rect x="834" y="399" width="38" height="38" rx="12" fill="#edf9f2"/>
+          <path d="M845,427 l2,-6 l11,-11 l4,4 l-11,11 z" fill="none" stroke="#248a5c" stroke-width="1.7" stroke-linejoin="round"/>
+          <use href="#spk" transform="translate(864 408) scale(.55)" fill="#48c788"/>
+          <text x="886" y="422" class="serif" font-size="22.5" font-weight="600" fill="#141416">Proposta di aggiornamento</text>
+          <rect x="1300" y="403" width="74" height="24" rx="12" fill="#eef4ff"/>
+          <text x="1337" y="419.5" class="mono" font-size="11" font-weight="700" fill="#1565f2" text-anchor="middle">v1 → v2</text>
+          <!-- clean light reason line -->
+          <text x="886" y="449" class="sans" font-size="13" fill="#4b4b52">La sola disuguaglianza <tspan class="serif it" font-size="14.5" fill="#141416">C(A) &lt; C(B)</tspan> non implica causalità.</text>
+          <!-- before -->
+          <rect x="834" y="474" width="540" height="86" rx="14" fill="#fdf6f5"/>
+          <text x="856" y="497" class="mono" font-size="10" letter-spacing="1.3" fill="#c0504c">PRIMA · v1</text>
+          <g class="serif" font-size="15" fill="#9a8f8e" text-decoration="line-through">
+            <text x="856" y="522" text-decoration="line-through">Di conseguenza, se osserviamo C(A) &lt; C(B) tra due eventi qualsiasi,</text>
+            <text x="856" y="544" text-decoration="line-through">possiamo concludere che A ha causato B.</text>
+          </g>
+          <!-- connector -->
+          <circle cx="1350" cy="574" r="11" fill="#ffffff" stroke="#e2e2e6"/>
+          <path d="M1350,568.5 v10.5 M1345.5,575 l4.5,4.5 l4.5,-4.5" fill="none" stroke="#248a5c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- after -->
+          <rect x="834" y="588" width="540" height="142" rx="14" fill="#effaf4"/>
+          <rect x="834" y="588" width="4" height="142" rx="2" fill="url(#emerald)"/>
+          <text x="856" y="611" class="mono" font-size="10" letter-spacing="1.3" fill="#248a5c">DOPO · v2</text>
+          <g class="serif" font-size="16" fill="#141416">
+            <text x="856" y="637">Vale <tspan class="it">A</tspan> → <tspan class="it">B</tspan> ⟹ <tspan class="it">C(A) &lt; C(B)</tspan>, <tspan fill="#1d7a50" font-weight="600" text-decoration="underline">ma non il viceversa</tspan>: dai soli</text>
+            <text x="856" y="662">timestamp scalari <tspan fill="#1d7a50" font-weight="600" text-decoration="underline">non possiamo concludere</tspan> che <tspan class="it">A</tspan> abbia</text>
+            <text x="856" y="687">causato <tspan class="it">B</tspan>, perché <tspan fill="#1d7a50" font-weight="600" text-decoration="underline">eventi concorrenti (<tspan class="it">A</tspan> ∥ <tspan class="it">B</tspan>)</tspan> possono</text>
+            <text x="856" y="712">avere <tspan class="it">C(A) &lt; C(B)</tspan>.</text>
+          </g>
+          <!-- sources (discreet collapsed toggle) -->
+          <g class="sans">
+            <path d="M838,745 l5,4 l-5,4 z" fill="#8a8a92"/>
+            <text x="850" y="753.5" font-size="12.5" font-weight="600" fill="#6b6b73">Mostra fonti</text>
+          </g>
+          <line x1="834" y1="770" x2="1374" y2="770" stroke="#f0eee8"/>
+          <!-- actions -->
+          <g class="sans">
+            <text x="1156" y="803.5" font-size="13" font-weight="600" fill="#4b4b52" text-anchor="end">Modifica</text>
+            <text x="1228" y="803.5" font-size="13" font-weight="600" fill="#8a8a92" text-anchor="end">Rifiuta</text>
+            <rect x="1256" y="782" width="118" height="34" rx="17" fill="url(#cobaltH)" filter="url(#shadowSm)"/>
+            <text x="1303" y="803.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Accetta</text>
+            <path d="M1338,799 l3.5,3.5 l7,-7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- footer -->
+      <g class="sans">
+        <rect x="760.5" y="840" width="664" height="44" fill="#ffffff"/>
+        <line x1="760" y1="840" x2="1424" y2="840" stroke="#e2e2e6"/>
+        <rect x="784" y="850" width="150" height="24" rx="12" fill="#edf9f2"/>
+        <rect x="796" y="857" width="10" height="10" rx="2.5" fill="none" stroke="#248a5c" stroke-width="1.5"/>
+        <text x="814" y="866.5" font-size="12" font-weight="600" fill="#248a5c">Confronto · 1 proposta</text>
+        <rect x="1272" y="848" width="128" height="28" rx="14" fill="#ffffff" stroke="#e2e2e6"/>
+        <text x="1336" y="866.5" font-size="12.5" font-weight="600" fill="#141416" text-anchor="middle">Torna alla bozza</text>
+      </g>
+    </g>
+  </g>
+</svg>
