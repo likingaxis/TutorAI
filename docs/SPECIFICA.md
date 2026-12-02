@@ -1,6 +1,6 @@
 # TutorAI specifica di prodotto
 
-Stato: **versione finale consolidata (v3)** — chiusa a seguito di progettazione tecnica, revisione critica dual-model (Gemini 4 Neon + GPT 6.2 Astra) e allineamento con le decisioni dell'autore.
+Stato: **versione consolidata (v3.1)** — evoluta dalla baseline dual-model (Gemini 4 Neon + GPT 6.2 Astra) e calibrata sul flusso reale di studio universitario STEM (riconciliazione multi-fonte, pianificazione conversazionale con temi d'esame, micro-blocchi interattivi, modalità bilingue, raffinamento bozze/SVG e valutazione Model-Lab di Fase 0).
 
 Per l'architettura implementativa, i contratti di integrità e il piano di verifica leggere [Architettura](ARCHITETTURA.md), [Contratti e dati](CONTRATTI_E_DATI.md), [Piano di sviluppo](PIANO.md) e [Decisioni e perimetro](domande.md). Il [mockup](../prototype/index.html) e [auth.js](../prototype/auth.js) restano riferimenti interattivi esplorativi con backend simulato.
 
@@ -35,32 +35,49 @@ Il prodotto aiuta sia chi affronta un argomento per la prima volta sia chi prepa
 
 Se il materiale manca o è parziale, si richiede almeno un argomento e, se disponibile, il programma. Le spiegazioni non fondate su fonti del docente sono segnalate come provvisorie.
 
-### Preparazione esame
+### Preparazione esame e pianificazione conversazionale flessibile
 
-**V/C.** Ingresso approfondito: programma, data se nota, modalità d'esame, disponibilità oraria, materiali e **temi d'esame degli appelli passati**. Una diagnosi rappresentativa distingue conoscenze dichiarate, non verificate e dimostrate, proponendo priorità, lacune e piano modificabile.
+**V/C.** Ingresso flessibile e **conversazionale** (non un modulo rigido): lo studente può spiegare liberamente la propria situazione (punti di partenza *fresh start*, scadenza appello, ore settimanali, festività, lezioni future ancora in arrivo, lacune note) oppure farsi guidare da brevi domande mirate del tutor. Nella stessa fase può caricare programma, materiali parziali e **temi d'esame degli appelli passati** (più eventuali soluzioni non ufficiali di studenti, sempre trattate come materiale da controverificare e mai come *answer key* certificato).
 
-**C/P.** *Analisi dei temi d'esame (Fase 2):* caricando file con ruolo `temi_esame`, il sistema estrae mappa di frequenza dei concetti, tipologie ricorrenti e insidie tipiche del docente per pesare le priorità del piano e generare tracce coerenti con l'appello reale.
+La pianificazione genera due artefatti persistenti e modificabili nel tempo:
+* **Study Method Charter (contratto pedagogico del corso):** fissa in modo stabile stile delle spiegazioni (*intuition before formalization*, *fresh start*, rigore matematico allineato alla notazione del docente), gestione lingua (**modalità bilingue**: pianificazione e meta-feedback nella lingua dell'utente, spiegazioni/prove/risposte nella lingua d'esame — es. inglese — con correzione linguistica in formato *exam-ready*), divieto di spoiler prima del tentativo autonomo e priorità agli esercizi autentici del docente.
+* **Exam Roadmap (piano vivo):** separa **ore core** e **ore flessibili** (es. festività/recuperi), imposta il ritmo settimanale (*Understand & Formalize* / *Prove & Apply* / *Verify & Consolidate*), mappa la **banca di esercizi autentici** collegati ai prerequisiti (con soluzioni bloccate fino al tentativo), distingue la **profondità richiesta per teorema** (*full proof*, *proof skeleton*, *omitted*) e marca esplicitamente come **provvisori** i moduli coperti solo da appunti di anni passati finché non arrivano le nuove lezioni.
 
-Un argomento non testato nella diagnosi resta “non verificato”. Il piano si ricalcola quando cambiano scadenza, disponibilità o esiti.
+**C/P.** *Analisi dei temi d'esame e audit delle fonti in pianificazione:* caricando file con ruolo `temi_esame`, `dispensa` di altri studenti o `soluzioni_non_ufficiali`, il pianificatore (1) esegue un **reverse engineering della prova** (formato, durata, competenze richieste), (2) raggruppa i quesiti in **famiglie di esercizi deduplicate** (evitando di ripetere identiche costruzioni ricorrenti tra appelli diversi e dando maggior peso agli appelli recenti, senza attribuire probabilità predittive arbitrarie), (3) svolge un **audit critico preliminare** delle dispense di altri studenti rispetto al programma ufficiale (segnalando `proof omitted`, lacune di programma e possibili imprecisioni matematiche) e (4) dichiara **avvisi di realismo espliciti** (es. scenario **ore core** vs **ore con festività/extra**, rischio copertura insufficiente se la scadenza è stretta).
+
+**V/C.** *Separazione tra Regista di Corso e Sessione di Studio:* la conversazione di pianificazione e monitoraggio del corso resta un contesto dedicato (aggiornamento calendario, nuove lezioni in arrivo, ricalibro settimanale, valutazione rischi), distinto dalle singole sessioni di studio/verifica che ereditano automaticamente `Charter`, `Roadmap`, stato `T/P/E` ed `Error Log` senza alcun prompt manuale di handoff.
+
+Un argomento non testato nella diagnosi resta “non verificato”. Il piano si ricalibra facilmente quando arrivano nuove lezioni o cambiano scadenza, disponibilità o esiti.
+
+### Compendio Unificato del Corso (riconciliazione multi-fonte)
+
+**V/C.** Nella pratica universitaria i materiali sono spesso frammentati e disomogenei: **slide manoscritte o poco leggibili del docente**, **trascrizioni delle registrazioni**, **dispense di studenti di anni passati** (talvolta incomplete o con `proof omitted`/refusi) ed esercizi d'esame. Oltre a indicizzare i file originali, TutorAI prevede un layer di **riconciliazione multi-fonte** che costruisce e aggiorna incrementalmente un **Compendio Unificato del Corso** con:
+* **Gerarchia esplicita delle fonti e stato di verifica:** distingue chiaramente i moduli **verificati sulle lezioni dell'anno corrente** (notazione e convenzioni del docente) dalle sezioni **provvisorie** basate su appunti di anni precedenti, segnalando discrepanze ed errori matematici.
+* **Registri didattici estratti:** *Omitted/Sketched Proofs Ledger* (cosa il prof ha omesso, accennato o lasciato come esercizio), *Classroom Exercises Ledger* e *Professor Exam Advisories* (trappole e calibrate difficoltà dichiarate a lezione).
+* **Aggiornamento incrementale:** quando lo studente carica una nuova lezione (es. L14+), il sistema integra e sostituisce solo le parti provvisorie coinvolte senza rigenerare l'intero corso. Le slide originali restano sempre accessibili a un click per il controllo di allineamento.
 
 ## 4 Ciclo di studio comune
 
 | Fase | Esperienza dello studente | Risultato conservato |
 | --- | --- | --- |
-| Preparazione | Vede obiettivo, posizione nel corso e prerequisiti rilevanti | Unità, prerequisiti e riferimenti alle fonti |
-| Spiegazione | Legge a sinistra (fonti nascoste di default con toggle rapido), adatta stile/dettaglio, esplora diagrammi/slide e chiede chiarimenti su selezione | Spiegazione versionata, fonti validate e chiarimenti ancorati |
-| Elaborazione | Scrive appunti a destra, trasferisce formule/diagrammi/ritagli dalla sinistra, evidenzia, segna blocchi `Dubbio` e disegna schizzi | Bozza con salvataggio confermato, revisioni e provenienza per blocco |
-| Revisione | Preme “Verifica i miei appunti”: il tutor parte dai `Dubbi` aperti e dagli errori concettuali con domande ancorate | Snapshot immutabile confermato, questioni rilevate, risposte e aiuti usati |
-| Merge | Esamina proposte come diff con motivo e fonte; accetta, rifiuta o modifica manualmente | Nuova revisione dell'appunto e storico delle decisioni |
-| Verifica e ripasso | Svolge quiz focus (scelta multipla, scritta, mista), invia foto di svolgimenti su carta (con trascrizione verificabile) o usa modalità Feynman | Evidenze immutabili, eventuale esito deterministico server, calibrazione e calendario FSRS |
+| Preparazione e Piano | Consulta obiettivo, stato `T/P/E`, **panoramica sempre visibile di cosa manca** nella lezione/modulo e riparte dall'**Error Log** aperto | Unità/micro-blocchi, Charter, Roadmap, prerequisiti e fonti verificate |
+| Spiegazione a micro-blocchi | Lavora a sinistra **un micro-blocco alla volta** (*intuizione → formalizzazione → esempio/widget interattivo → micro-check attivo*), regola il **ritmo delle domande** (`Spedito / Standard / Socratico`), consulta slide originali solo se vuole verificare allineamento e chiede chiarimenti chirurgici su selezione | Micro-blocchi versionati, widget/SVG editoriali, fonti validate e chiarimenti ancorati |
+| Elaborazione e Polish | Scrive appunti a destra con parole proprie, trasferisce formule/diagrammi/ritagli, segna `Dubbi`, disegna schizzi, **raffinando iterativamente gli SVG** con istruzioni brevi e potendo richiedere una **rifinitura editoriale ("Polish")** di forma, LaTeX e inglese *exam-ready* | Bozza con salvataggio confermato, revisioni, varianti SVG e provenienza per blocco |
+| Revisione concettuale | Preme “Verifica i miei appunti”: il tutor parte dai `Dubbi` aperti e dagli errori di rigore/notazione con domande ancorate e feedback in 4 parti (*verdetto → correzione matematica → correzione lingua → risposta exam-ready*) | Snapshot immutabile confermato, questioni rilevate, risposte, aiuti usati ed Error Log |
+| Merge | Esamina proposte (sia da Revisione concettuale sia da Polish editoriale) come diff con motivo e fonte; accetta, rifiuta o modifica manualmente | Nuova revisione dell'appunto e storico delle decisioni |
+| Verifica e ripasso | Svolge micro-verifiche, esercizi autentici del docente (con indizi progressivi), quiz focus, foto di svolgimenti su carta o modalità Feynman | Evidenze immutabili, esito deterministico server, aggiornamento livelli `T/P/E`, Error Log e calendario FSRS |
 
-**V/C.** La spiegazione sta a sinistra; gli appunti dello studente a destra. L'AI non inserisce automaticamente una bozza negli appunti: la struttura appartiene allo studente. È invece previsto il **trasferimento attivo curato dallo studente** (drag & drop o pulsante `+ Appunti`) di formule chiave, diagrammi interattivi, brevi estratti e ritagli di slide nel punto scelto del foglio. Ogni blocco importato conserva il proprio attributo di provenienza così che la revisione AI distingua il lavoro personale dello studente dagli asset copiati dalle fonti.
+**V/C.** La spiegazione guidata sta a sinistra; gli appunti dello studente a destra. L'AI non inserisce automaticamente una bozza negli appunti: la struttura appartiene allo studente. È previsto il **trasferimento attivo curato dallo studente** (drag & drop o pulsante `+ Appunti`) di formule chiave, **SVG editoriali** (con possibilità di **raffinamento iterativo** tramite brevi istruzioni testuali), brevi estratti e ritagli di slide nel punto scelto del foglio. Ogni blocco importato conserva il proprio attributo di provenienza così che la revisione AI distingua il lavoro personale dello studente dagli asset copiati dalle fonti.
 
-La revisione inizia su richiesta esplicita al termine dell'unità e non interrompe la digitazione. Se la pagina è vuota o lo studente è bloccato, il tutor offre spiegazione e spunto senza soglie arbitrarie di parole.
+**V/C.** *Micro-blocchi, controllo del ritmo e visibilità di cosa manca:* per evitare muri di testo passivi, la lezione è suddivisa in **micro-blocchi interattivi** (con eventuali **micro-widget interattivi inline**, es. slider su parametri/probabilità, toggle o esempi dinamici, per costruire l'intuizione prima delle formule). Lo studente ha sempre visibile una **strip/panoramica di avanzamento** (*fatto / in corso / cosa manca nella lezione e nel modulo*) e un controllo diretto del **ritmo delle domande** (es. `Spedito`, `Standard`, `Socratico stretto` + comando rapido *"Meno domande, procedi"*), così il tutor non rallenta lo studio con interrogazioni eccessive sui passaggi già chiari.
+
+**V/C.** *Distinzione tra Revisione concettuale e Rifinitura editoriale (Polish):* oltre alla revisione socratica che parte dai `Dubbi` e verifica la tenuta concettuale/matematica, lo studente può richiedere esplicitamente una **rifinitura editoriale ("Polish")** sulla propria bozza scritta a mano (per migliorare chiarezza, formattazione LaTeX e inglese accademico *exam-ready* senza alterare struttura e significato). Anche il Polish passa sempre come **diff controllabile** (mai sovrascrittura silenziosa) e non promuove mai la conoscenza dimostrata.
+
+La revisione inizia su richiesta esplicita e non interrompe la digitazione. Se la pagina è vuota o lo studente è bloccato, il tutor offre spiegazione e spunto senza soglie arbitrarie di parole.
 
 **V/C.** Durante la scrittura lo studente può inserire blocchi **`Dubbio`** dedicati (prioritari alla revisione) e blocchi **schizzo a mano libera** (scena vettoriale sempre modificabile con esportazione SVG deterministica). Nella Fase 2 può chiedere esplicitamente all'AI una **variante ripulita** dello schizzo da confrontare e accettare, conservando sempre la scena originale e i suoi asset in forma reversibile.
 
-Sugli argomenti nuovi si forniscono spiegazioni esplicite ed esempi svolti. Sugli esercizi già tentati (nell'app o da foto su carta) si offrono indizi progressivi senza regalare subito l'intera soluzione. Una verifica dichiarata senza aiuti nasconde appunti e aiuti nell'app fino alla consegna.
+Sugli argomenti nuovi si forniscono spiegazioni esplicite ed esempi svolti. Sugli esercizi già tentati (nell'app o da foto su carta) si offrono indizi progressivi (domanda guida → hint → scheletro → soluzione completa) senza regalare subito la soluzione. Una verifica dichiarata senza aiuti nasconde appunti e aiuti nell'app fino alla consegna.
 
 ### Modalità Study Together (estensione Fasi 3–4 con predisposizione architetturale)
 
@@ -79,19 +96,19 @@ Gli ID collegano progettazione, sviluppo e scenari di accettazione (`AC01–AC18
 | ID | Livello | Comportamento richiesto |
 | --- | --- | --- |
 | F01 | V/C | Creare un corso, scegliere uno dei due percorsi, accedere (senza SSO Ateneo in MVP) e riprendere il lavoro tra desktop, tablet e telefono |
-| F02 | V/C | Differenziare onboarding breve e diagnosi d'esame approfondita, includendo l'analisi dei temi d'esame passati quando disponibili |
-| F03 | C | Importare più fonti (PDF, Markdown, trascrizioni, `.zip` con limiti di sicurezza), mostrare stato per file/pagina e conservare ruolo e provenienza |
-| F04 | V/C | Organizzare corso, moduli, lezioni, unità concettuali e prerequisiti in una mappa correggibile, con Archivio a cartelle (`Ctrl+K`) e Knowledge Brain |
-| F05 | V/C | Fornire spiegazioni coerenti con le fonti, adattabili per dettaglio/stile e adeguate al livello del singolo argomento |
-| F06 | V/C | Selezionare testo a sinistra per approfondimento, semplificazione, esempio o fonte, e trasferire attivamente formule, diagrammi o ritagli negli appunti |
-| F07 | V/C | Scrivere appunti liberi a destra con titoli, elenchi, evidenziatore multi-colore, formule LaTeX/visuali, codice, blocchi `Dubbio`, immagini e schizzi modificabili (con variante AI pulita in Fase 2) |
-| F08 | V/C | Salvare bozze, revisioni, posizione di lettura e unità attiva con sincronizzazione affidabile tra dispositivi e recupero esplicito dei conflitti |
-| F09 | V/C | Avviare una revisione esplicita su snapshot confermato, prioritizzando i `Dubbi` aperti e ancorando le domande ai punti pertinenti della bozza |
+| F02 | V/C | Differenziare onboarding breve e pianificazione d'esame **conversazionale e flessibile** (domande guidate o racconto libero dello studente + temi d'esame passati), generando *Study Method Charter* (inclusa modalità bilingue) ed *Exam Roadmap* (ore core/flessibili, profondità per teorema, banca esercizi autentici) |
+| F03 | C | Importare più fonti (PDF, Markdown, trascrizioni, `.zip` con limiti di sicurezza), mostrare stato per file/pagina, conservare ruolo/provenienza e costruire/aggiornare incrementalmente un **Compendio Unificato del Corso** (verificato vs provvisorio, prove omesse, esercizi e note del docente) |
+| F04 | V/C | Organizzare corso, moduli, lezioni, unità/micro-blocchi e prerequisiti in una mappa correggibile, con **panoramica sempre visibile di cosa manca**, Archivio a cartelle (`Ctrl+K`) e Knowledge Brain |
+| F05 | V/C | Fornire spiegazioni a **micro-blocchi** coerenti con le fonti, adattabili per dettaglio/stile, **ritmo domande** (`Spedito/Standard/Socratico`) e **lingua d'esame** (con micro-widget interattivi ed SVG editoriali raffinabili iterativamente) |
+| F06 | V/C | Selezionare testo a sinistra per approfondimento, semplificazione, esempio, fonte o suggerimento *"cosa scrivere negli appunti"*, e trasferire attivamente formule, diagrammi o ritagli negli appunti |
+| F07 | V/C | Scrivere appunti liberi a destra con titoli, elenchi, evidenziatore multi-colore, formule LaTeX/visuali, codice, blocchi `Dubbio`, immagini, schizzi modificabili (variante AI in F2) e richiesta esplicita di **rifinitura editoriale (Polish)** di forma/LaTeX/lingua come diff |
+| F08 | V/C | Salvare bozze, revisioni, posizione di lettura, stato micro-blocco/Charter/Roadmap ed Error Log con sincronizzazione affidabile tra dispositivi e recupero esplicito dei conflitti |
+| F09 | V/C | Avviare una revisione esplicita su snapshot confermato, prioritizzando i `Dubbi` aperti e ancorando le domande ai punti pertinenti della bozza (con feedback matematico, correzione lingua e versione *exam-ready*) |
 | F10 | V/C | Registrare risposte, aiuti e calibrazione di sicurezza; adattare il feedback evitando tassonomie pedagogiche da imparare |
 | F11 | V/C | Mostrare correzioni come diff con motivo e fonte; consentire accettazione, rifiuto e modifica manuale senza sovrascritture silenziose |
 | F12 | V/C | Conservare separatamente appunti consolidati ed evidenze immutabili di apprendimento, con storico delle verifiche consultabile |
 | F13 | V/C | Proporre verifiche focus (scelta multipla, scritta, mista, foto di esercizi con trascrizione verificabile e modalità Feynman) con almeno una verifica senza aiuti nell'app |
-| F14 | V/C | Usare lacune, calibrazione di sicurezza e prerequisiti per guidare ripassi e dare priorità agli esercizi del docente disponibili |
+| F14 | V/C | Usare **Error Log** strutturato, livelli **`T / P / E`** (*Theory / Proof / Exam ready*), calibrazione di sicurezza e prerequisiti per guidare ripassi, aprire la sessione successiva dagli errori aperti e dare priorità agli esercizi del docente disponibili |
 | F15 | V/C | Mostrare obiettivi, calendario interattivo dei richiami (scheduler FSRS + agenda manuale) e attività aggiornate a progresso e scadenza |
 | F16 | C | Esportare gli appunti (distinguendo export personale da condivisione sicura priva di materiali protetti del docente) e cancellare completamente dati, indici, derivati e copie gestite |
 | F17 | V/C | Tracciare e validare sempre fonti del corso, integrazioni esterne ed esempi AI; nascondere i badge inline di default con toggle rapido `Mostra fonti`, mantenendo espliciti contrasti rilevanti o assenza di fonti |
@@ -139,6 +156,8 @@ Conservare documento, `revisionId`, `blockId` (o nodo atomico), intervallo UTF-1
 | Da ripassare | Errore, misconception ad alta sicurezza o richiamo scaduto |
 | Dimostrato senza aiuti | Evidenza registrata in una verifica priva di aiuti attestabile lato server |
 
+**V/C.** *Granularità STEM (`T / P / E`) ed Error Log:* per i corsi universitari con dimostrazioni ed esercizi formali, ogni modulo/concetto traccia tre dimensioni complementari — **`T` (Theory ready:** definizioni, ipotesi e intuizione senza guardare), **`P` (Proof ready:** ricostruzione autonoma di scheletro e passaggi chiave della dimostrazione), **`E` (Exam ready:** risoluzione senza aiuti di un quesito autentico o variante nuova) — insieme a un **Error Log** compatto (*tipo di errore → causa → correzione breve → data/esito del nuovo tentativo*). Nessun argomento diventa `E` per la sola lettura di una soluzione o l'accettazione di un diff.
+
 **C.** *Autorità della valutazione ed esito ternario:*
 * Il browser fornisce feedback locale immediato (`MathLive` + `CortexJS Compute Engine`), ma **non è mai fonte autorevole per promuovere un concetto o aggiornare FSRS**.
 * Le verifiche persistenti usano validazione **ripetibile lato server** su tracce versionate con **dominio matematico dichiarato** (es. `x/x` e `1` differiscono per `x = 0`) e **tre esiti espliciti: `corretto`, `errato`, `indeterminato`**.
@@ -153,8 +172,8 @@ Implementabile integralmente in PostgreSQL relazionale (senza database a grafo).
 | Entità | Informazioni essenziali e relazioni |
 | --- | --- |
 | Utente e profilo | Identità (email/password, OAuth, Passkey in Fase 2, sessione Ospite con budget tracciato), preferenze tema/lettura |
-| Corso | Nome, percorso, programma, copertina/icona, scadenza esame e impostazioni |
-| Fonte e versione | File/testo, formato, ruolo didattico (`slide`, `trascrizione`, `dispensa`, `appunti`, `esercizi`, `temi_esame`), hash, versione, limiti import e stato per pagina |
+| Corso e Piano | Nome, percorso, programma, copertina/icona, scadenza esame, **Study Method Charter** (stile, lingua studio/meta, pacing default), **Exam Roadmap** (ore core/flessibili, cadenza, profondità per teorema, banca esercizi autentici) |
+| Fonte, versione e Compendio | File/testo, formato, ruolo didattico (`slide`, `trascrizione`, `dispensa`, `appunti`, `esercizi`, `temi_esame`, `soluzioni_non_ufficiali`), hash, versione, stato per pagina e **Compendio Unificato riconciliato** (verificato vs provvisorio, prove omesse, consigli del prof) |
 | Albero, passaggi e regioni | Nodi gerarchici (sezione/teorema/slide), passaggi con testo + rappresentazione simbolica ricercabile, `pageIndex`/`pageLabel`, `regionId` con stato confidenza (`verified`, `uncertain`, `page_only`) |
 | Profilo d'esame | Frequenza concetti, tipologie d'esercizio e insidie estratti dai `temi_esame` (Fase 2) |
 | Concetto | Obiettivi e relazioni `prerequisito_ids` |
@@ -163,7 +182,7 @@ Implementabile integralmente in PostgreSQL relazionale (senza database a grafo).
 | Appunto e revisione | Revisioni JSON canoniche immutabili con `blockId`, `origin`, blocchi `Dubbio`, evidenziati, formule, asset trascinati e `sketchBlock` (scena Excalidraw + asset binari + variante AI legata a `sourceSceneHash`) |
 | Revisione didattica e patch | Snapshot base, `Dubbi` prioritari, domande, risposte, aiuti, proposte con hash/citazioni e decisioni |
 | Verifica ed evidenza | `attemptId`, versione traccia, stato indipendenza server (`withoutAid`), trascrizione foto modificabile, esito ternario (`corretto`/`errato`/`indeterminato`), confidenza, valutazione rivedibile |
-| Progresso, stato FSRS e agenda | Stato per concetto, parametri `ts-fsrs`, richiami automatici/manuali e `completedBy` (`quiz` vs `manual`) |
+| Progresso, `T/P/E`, Error Log e agenda | Stato per concetto, dimensioni **`T/P/E`**, **Error Log** strutturato, parametri `ts-fsrs`, richiami automatici/manuali e `completedBy` (`quiz` vs `manual`) |
 | Operazioni, tentativi e budget | `operationId`, `providerAttempts` separati per contabilizzazione retry, prenotazione atomica budget per account/globale, export e richieste di cancellazione |
 
 ## 9 Perimetro delle fasi di prodotto
@@ -209,9 +228,10 @@ Restano **A** (raccolti in [domande.md](domande.md)): selezione delle 2–3 lezi
 
 1. **Upload sicuro con limiti cumulativi:** validazione autorizzazione, MIME reale e limiti su numero file, byte espansi (protezione *Zip Slip* / *zip bomb*), pagine massime, pixel totali e timeout CPU per job.
 2. **Rendering server-side (`pypdfium2`):** rasterizzazione veloce e fedele di pagine e ritagli in WebP/PNG (Apache 2.0/BSD); `PDF.js` resta il visualizzatore interattivo lato client.
-3. **Contratto `DocumentParserProvider`:** estrazione digitale nativa su testi/PDF puliti + **1 percorso OCR gestito** in Fase 1 sulle pagine complesse/scansionate. L'output distingue per ogni blocco/figura: `verified_region`, `text_ok_region_uncertain` (utile alla ricerca, non a un ritaglio automatico) e `page_only` (mostra esplicitamente la pagina originale).
-4. **Audit obbligatorio delle licenze:** nessuna assunzione generica: per ogni motore candidato (Docling, MinerU, `allenai/olmOCR-2-7B-1025`, VLM gestito) si registra la licenza esatta di **codice, singolo checkpoint e dipendenze** (es. catalogo modelli misto di Docling, obblighi di attribuzione online/soglie di MinerU, Apache-2.0 dello specifico checkpoint olmOCR).
-5. **Estensione Fase 2 (`BYOK` e `Locale`):** aggiunte dietro lo stesso contratto solo dopo aver chiuso cifratura/revoca/limiti delle chiavi esterne (BYOK) e pairing sicuro worker↔account con validazione rigorosa dei manifest (Locale).
+3. **Contratto `DocumentParserProvider` (qualità estrema prima del risparmio):** estrazione digitale nativa a \$0 **solo su Markdown, trascrizioni, testo puro** e per metadati/bounding box strutturali; sulle **slide e dispense PDF STEM** (dove l'estrazione nativa spesso corrompe pedici, frazioni, matrici o layout a colonne anche su PDF "selezionabili") si applica **sistematicamente un percorso OCR VLM Managed ad alta fedeltà** (es. `DeepSeek OCR`, `Mistral OCR 3/4.1`, `olmOCR`, selezionato nel Model Lab di Fase 0 bilanciando accuratezza LaTeX, costo/1.000 pagine e conformità UE/ZDR). L'output distingue comunque per ogni blocco/figura: `verified_region`, `text_ok_region_uncertain` e `page_only`.
+4. **Riconciliazione multi-fonte (Compendio Unificato):** una pipeline dedicata fonde slide OCR + trascrizioni + dispense precedenti in un compendio pulito e strutturato per lezione/sezione, evidenziando prove omesse, esercizi in aula, consigli del docente e porzioni provvisorie; si aggiorna incrementalmente all'arrivo di nuove lezioni.
+5. **Audit obbligatorio delle licenze e conformità:** per ogni motore OCR candidato (DeepSeek OCR, Mistral OCR, Docling, MinerU, `allenai/olmOCR-2-7B-1025`, VLM gestito) si registrano licenza esatta di **codice, checkpoint e dipendenze** e collocazione UE/ZDR (es. endpoint diretto vs hosting UE/serverless).
+6. **Estensione Fase 2 (`BYOK` e `Locale`):** aggiunte dietro lo stesso contratto solo dopo aver chiuso cifratura/revoca/limiti delle chiavi esterne (BYOK) e pairing sicuro worker↔account con validazione rigorosa dei manifest (Locale).
 
 ### 11.2 Recupero del contesto per attività e ricerca simbolica
 
@@ -259,11 +279,12 @@ Esempio di output applicativo strutturato con identificatori illustrativi:
 * **Oracolo matematico autorevole:** feedback immediato client-side con `CortexJS Compute Engine`, verifica autorevole **server-side** su esercizi a dominio dichiarato con esito ternario (`corretto`, `errato`, `indeterminato`) tramite micro-servizio **SymPy sandboxed** (espressioni strutturate, allowlist operazioni, limiti rigidi di CPU/RAM/timeout). Eventuale esecuzione Python in browser tramite **Pyodide** solo in **Web Worker isolato** (separato da credenziali/stato app) nelle fasi successive.
 * **Telemetria ed eval (Langfuse):** metadati di default (ID, versioni, token, cache, tempi, costi); eval offline su dataset autorizzati per *Grounded Citation Precision*, *No-Spoiling Rate*, *Socratic Precision* e *Adversarial Prompt-Injection Resistance*.
 
-### 11.5 Schizzi Excalidraw, figure e SVG editoriali generati dall'AI
+### 11.5 Schizzi Excalidraw, micro-widget interattivi ed SVG editoriali raffinabili
 
 1. **Ritaglio verificato della fonte originale** (`pypdfium2` → WebP).
 2. **Schizzo Excalidraw (MIT):** in Fase 1 lo studente disegna/modifica liberamente e il nodo conserva la scena originale + tutti gli asset binari referenziati + export SVG deterministico. In Fase 2 la pulizia AI produce una **variante separata** agganciata a `sourceSceneHash` (proponendo operazioni strutturate di riallineamento/etichettatura o SVG pulito) con verifica semantica che pedici, nodi e versi delle frecce restino intatti.
-3. **SVG editoriali generati dall'AI (generalisti su qualsiasi materia STEM):** anziché limitarsi a un catalogo preconfezionato di pochi widget rigidi per materia, il tutor genera **SVG puliti di qualità editoriale** coerenti con il design system di TutorAI (schede con griglia ordinata, tipografia Inter/JetBrains Mono, legenda chiara, contrasto adatto ai temi Chiaro/Seppia/Scuro — es. schemi di bit/reti, timeline causali, strutture dati, circuiti, grafici o diagrammi fisici). Ogni SVG passa da un **SVG Visual Harness** lato server: parser XML stretto con allowlist di tag/attributi grafici, blocco assoluto di `<script>`, event handler, `<foreignObject>` e URL esterni, limiti di complessità, controllo di leggibilità/sovrapposizione e fino a 1 passaggio di auto-correzione entro budget, con resa sicura lato client e drag & drop negli appunti.
+3. **SVG editoriali generati dall'AI con raffinamento iterativo:** il tutor genera **SVG puliti di qualità editoriale** su qualsiasi materia STEM coerenti con il design system di TutorAI (carta calda `#fcfbf8` / temi Seppia e Scuro, palette semantica per entità/ipotesi/avversari/conclusioni, sans-serif per etichette + serif italic per variabili matematiche con pedici/apici puliti, connettori sotto i nodi, e pattern dedicati come il **Proof Skeleton a 2 colonne** *Proof Phases ↔ Ingredients Used*). Lo studente può **raffinare iterativamente** ogni SVG con brevi istruzioni testuali (*"sposta questa freccia"*, *"rendi più chiara la legenda"*) conservando la versione precedente. Ogni SVG passa da un **SVG Visual Harness** lato server: parser XML stretto con allowlist di tag/attributi grafici, blocco assoluto di `<script>`, event handler, `<foreignObject>` e URL esterni, limiti di complessità, controllo di leggibilità/sovrapposizione e fino a 1 passaggio di auto-correzione entro budget, con resa sicura lato client e drag & drop negli appunti.
+4. **Micro-widget interattivi inline (intuizione attiva):** per concetti dove uno statico non basta (es. variare un parametro/probabilità e osservare min-entropy o distanza statistica, alternare *hidden vs public seed*, campionare esiti), il tutor può emettere **micro-widget dichiarativi/sandboxed** su un set stretto di primitive sicure (slider, toggle, bottoni sample, barre/tabelle reattive) senza codice arbitrario non fidato nel DOM principale.
 
 ### 11.6 Mobilità, accesso e continuità tra dispositivi
 

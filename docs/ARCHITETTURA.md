@@ -1,13 +1,13 @@
 # TutorAI architettura e harness di studio
 
-Stato: **versione finale consolidata (v3)** — allineata alla [Specifica di prodotto v3](SPECIFICA.md), ai [Contratti e dati](CONTRATTI_E_DATI.md) e al [Piano di sviluppo](PIANO.md) dopo revisione tecnica dual-model (Gemini 4 Neon + GPT 6.2 Astra).
+Stato: **versione consolidata (v3.1)** — allineata alla [Specifica di prodotto v3.1](SPECIFICA.md), ai [Contratti e dati](CONTRATTI_E_DATI.md) e al [Piano di sviluppo](PIANO.md), aggiornata con il flusso reale di studio STEM, OCR sistematico e strategia Model-Lab di Fase 0.
 
 | Ambito | Baseline consolidata (Fase 1 → Fase 2) | Cosa rinviare a Fasi 3–4 (solo su evidenza) |
 | --- | --- | --- |
 | 1 App, editor e sync | PWA autonoma React/TS/Vite, TanStack Query, Tiptap (MIT) + MathLive + Excalidraw editabile, **Dexie + protocollo ottimistico server**, Fastify/Hono + Zod + Drizzle, Better Auth (senza SSO) | **Study Together** (presenza + thread chiarimenti a sinistra con appunti destri separati, senza Yjs), Yjs/Hocuspocus (solo per eventuale co-editing sugli appunti), Capacitor (store), Tauri 2 (desktop offline), SSO IDEM SAML, plugin Obsidian separato |
-| 2 Dati, storage e OCR | PostgreSQL (`FTS` + **indice simbolico** + `pg_trgm` + `pgvector`), `pg-boss`, Cloudflare R2 (o Supabase), `pypdfium2` + `DocumentParserProvider` (**1 percorso Managed** in Fase 1; BYOK/Locale in Fase 2) | Visual RAG cross-corso (`ColQwen2.5` + Qdrant), reranker obbligatorio (solo se giustificato dal benchmark), ParadeDB BM25 |
-| 3 AI, oracolo STEM e budget | Vercel AI SDK (1 provider principale + escalation), recupero **per attività** + Prompt Caching, **verifica matematica autorevole server-side** (esito ternario, SymPy sandboxed), prenotazione atomica budget, Langfuse (metadati) | Routing multilivello automatico, Batch API (solo se conforme alla matrice ZDR/retention), Pyodide Web Worker (esercizi Python), PGlite SQL |
-| 4 Harness, visuali ed export | Funzioni di dominio TS, ritagli WebP, Excalidraw (SVG deterministico in F1; variante AI su `sourceSceneHash` in F2), `ts-fsrs`, foto esercizi a 2 stadi (F2), Typst WASM + Anki (F2) | Audio lezioni (`WhisperX` / `Deepgram Nova-3`), simulatore orale real-time (`LiveKit Agents` / `Pipecat` + Silero VAD), cataloghi diagrammi estesi |
+| 2 Dati, storage e OCR | PostgreSQL (`FTS` + **indice simbolico** + `pg_trgm` + `pgvector`), `pg-boss`, Cloudflare R2 (o Supabase), `pypdfium2` + `DocumentParserProvider` (**OCR VLM sistematico su PDF STEM**, nativo solo su testo/metadati) + **Compendio Unificato riconciliato** | Visual RAG cross-corso (`ColQwen2.5` + Qdrant), reranker obbligatorio (solo se giustificato dal benchmark), ParadeDB BM25 |
+| 3 AI, oracolo STEM e budget | Vercel AI SDK (**modello primario + escalation** calibrati in Model Lab), contesto **modulare con Prompt Caching** (`Charter + Stato + lezione attiva` + finestra scorrevole micro-blocchi), **verifica matematica autorevole server-side** (SymPy sandboxed), prenotazione atomica budget, Langfuse (metadati) | Routing multilivello automatico, Batch API (solo se conforme alla matrice ZDR/retention), Pyodide Web Worker (esercizi Python), PGlite SQL |
+| 4 Harness, visuali ed export | Funzioni di dominio TS, ritagli WebP, **micro-widget interattivi dichiarativi**, **SVG editoriali raffinabili** (incluso *Proof Skeleton*), **Polish bozza** come diff, Excalidraw (SVG deterministico in F1; variante AI in F2), `ts-fsrs`, foto esercizi a 2 stadi (F2), Typst WASM + Anki (F2) | Audio lezioni (`WhisperX` / `Deepgram Nova-3`), simulatore orale real-time (`LiveKit Agents` / `Pipecat` + Silero VAD), cataloghi diagrammi estesi |
 
 ## 1 Tecnologie, sync sequenziale e accesso
 
@@ -36,10 +36,11 @@ Il caso d'uso reale di uno studente singolo è il **passaggio sequenziale** tra 
 
 1. **Difesa in profondità sull'import (`ZIP` e `PDF`):** prima di qualunque coda AI, il worker applica limiti cumulativi durante decompressione e rendering: numero massimo di file, byte massimi espansi, controllo anti *Zip Slip* sui percorsi, limite pagine, limite megapixel raster e timeout CPU per singolo job. Un file anomalo fallisce in isolamento senza degradare altri corsi.
 2. **Rendering server-side (`pypdfium2`) + viewer client (`PDF.js`):** **`pypdfium2`** (Apache 2.0/BSD) genera raster e ritagli WebP/PNG sul server in modo rapido e fedele anche su PDF Beamer/LaTeX (evitando fragilità di `node-canvas` e la licenza AGPL di PyMuPDF); **`PDF.js`** gestisce il viewer interattivo e l'overlay delle regioni nel browser.
-3. **Contratto `DocumentParserProvider` (1 modalità in Fase 1, 3 in Fase 2):**
-   * *Fase 1:* estrazione digitale nativa su testi/PDF puliti + **un solo percorso OCR gestito (Managed)** sulle pagine complesse/scansionate. L'output dichiara sempre se la posizione è `verified_region`, `text_ok_region_uncertain` (utilizzabile per la ricerca ma non per un ritaglio automatico affidabile) oppure `page_only` (mostra la pagina intera originale).
+3. **Contratto `DocumentParserProvider` (qualità OCR prima del risparmio \$0):**
+   * *Fase 1:* estrazione nativa a \$0 **solo su Markdown, trascrizioni, testo puro** e metadati/bounding box strutturali; sulle **slide e dispense PDF STEM** si applica **sistematicamente 1 percorso OCR VLM Managed ad alta fedeltà** (candidati Fase 0: `DeepSeek OCR`, `Mistral OCR 3/4.1`, `olmOCR`, dove un deck da 40 slide costa < \$0,01–\$0,08 evitando formule rotte). L'output dichiara sempre `verified_region`, `text_ok_region_uncertain` oppure `page_only`.
+   * *Riconciliazione multi-fonte (Compendio Unificato):* job dedicato che fonde slide OCR, trascrizioni e vecchie dispense in un compendio canonico per lezione/sezione con tag `verified_current_year` vs `provisional_prior_year`, registri prove omesse / esercizi / consigli del prof e aggiornamenti incrementali quando arrivano nuove lezioni.
    * *Fase 2:* estensione dietro lo stesso contratto a **BYOK** (con cifratura envelope, revoca immediata, limiti spesa e chiarezza sulle condizioni dell'account esterno) e **Locale** (pairing autenticato worker↔account, versioning e validazione rigorosa dei manifest restituiti).
-4. **Audit di licenza per singolo artefatto:** la scelta del motore Managed si chiude in Fase 0 su pagine STEM annotate a mano, verificando la licenza esatta di **codice, checkpoint e dipendenze distribuite** (tenendo conto che il catalogo modelli di Docling include pesi con licenze diverse da MIT, che MinerU prevede obbligo di attribuzione online e clausole commerciali distinte, e che checkpoint specifici come `allenai/olmOCR-2-7B-1025` dichiarano Apache-2.0).
+4. **Audit di licenza e conformità per singolo artefatto:** la scelta del motore Managed si chiude nel Model Lab di Fase 0 su slide STEM reali (incluse slide manoscritte), verificando sia la licenza esatta di **codice, checkpoint e dipendenze** sia la **residenza UE/ZDR** (es. `Mistral OCR` UE nativo vs `DeepSeek OCR` diretto/serverless UE vs `allenai/olmOCR-2-7B-1025` Apache-2.0).
 
 ## 2 Gestione dei dati, storage e recupero per attività
 
@@ -51,19 +52,17 @@ Il caso d'uso reale di uno studente singolo è il **passaggio sequenziale** tra 
 | Stato e storia autorevoli | Utenti, corsi, albero fonti, revisioni JSON, `Dubbi`, patch, evidenze, trascrizioni foto, `ts-fsrs`, budget e `providerAttempts` | PostgreSQL con transazioni ACID; appunti ed evidenze sempre separati |
 | Derivati ricostruibili | Indici testuali/simbolici/vettoriali, miniature, ritagli WebP, varianti SVG | Versionati per input + pipeline; purgati integralmente alla cancellazione del corso |
 
-### Recupero governato dall'attività e ricerca simbolica
+### Recupero governato dall'attività, contesto modulare e ricerca simbolica
 
-Anziché imporre una soglia fissa di token per decidere tra Prompt Caching e RAG, il recupero segue un ordine determinato dal compito (escludendo sempre soluzioni e aiuti proibiti nella fase corrente dal prefisso cachato):
+Anziché inviare l'intero compendio del corso e tutta la cronologia grezza a ogni turno (pattern che su 30 turni gonfia inutilmente i token e degrada il focus) o affidarsi a un RAG a chunk fissi che spezza le dimostrazioni, TutorAI usa un **contesto modulare guidato dall'attività** (escludendo sempre soluzioni e aiuti proibiti dal prefisso cachato):
 
-1. **Riferimento diretto:** selezione o `regionId` noto → caricamento diretto con contesto locale minimo.
-2. **Sezione completa con premesse:** navigazione dell'**albero strutturale** in PostgreSQL (ispirato a `PageIndex`) per preservare teoremi, ipotesi e dimostrazioni intere.
-3. **Ricerca ibrida tra sezioni:**
-   * **`FTS`** PostgreSQL per lessico e titoli;
-   * **`pg_trgm`** *esclusivamente* per termini testuali, nomi di teoremi e identificatori alfanumerici (poiché `pg_trgm` ignora i caratteri non alfanumerici);
-   * **campo simbolico normalizzato dedicato** che codifica esplicitamente operatori e relazioni (`<`, `>`, `<=`, `->`, `||`, pedici/struttura LaTeX/MathJSON) in token ricercabili, così `C(a) < C(b)` e `C(a) > C(b)` non collidono mai;
-   * **`pgvector`** (HNSW) per parafrasi e registro orale/formale, da attivare dopo confronto sulla baseline testuale.
-   * **Reranker:** escluso in Fase 1; introdotto solo se il benchmark dimostra che il passaggio corretto entra spesso nei top-20 candidati ma viene perso nella selezione finale.
-4. **Lezione intera (con Prompt Caching):** impiegata quando serve copertura globale e supportata dal benchmark comparativo `8k / 20k / 40k` token a freddo e a caldo.
+* **Prefisso stabile in Prompt Cache (~8k–15k token):** `Study Method Charter` (regole pedagogiche, lingua d'esame, ritmo domande) + stato compatto di `Exam Roadmap` / `T-P-E` / `Error Log` + **sola lezione o sezione attiva** estratta dal Compendio Unificato.
+* **Finestra scorrevole sui micro-blocchi:** mantiene in chiaro solo il micro-blocco attivo e un riepilogo sintetico dei blocchi già chiusi nella lezione (taglio stimato del **40%–51%** sui costi rispetto a una chat monolitica su 85k+ token).
+* **Strategia di recupero a 4 livelli (con tool-calling su richiesta):**
+  1. **Riferimento diretto:** selezione (`# Selected text`) o `regionId` noto → caricamento chirurgico del blocco e del suo intorno minimo.
+  2. **Sezione completa con premesse (Tree / `PageIndex`):** navigazione dell'albero strutturale del corso in PostgreSQL per caricare teoremi, ipotesi e dimostrazioni intere (o lezioni precedenti richiamate come prerequisito).
+  3. **Ricerca ibrida tra sezioni (cross-corso):** combina **`FTS`**, **`pg_trgm`** (solo per termini testuali e nomi di teoremi), **campo simbolico normalizzato dedicato** (che preserva operatori `<`, `>`, `<=`, `->`, `||`, pedici LaTeX) e **`pgvector`** (HNSW) per parafrasi. Reranker escluso in Fase 1 salvo evidenza sul benchmark.
+  4. **Lezione intera (con Prompt Caching):** usata per copertura globale, revisione ampia o sintesi di fine modulo, misurata nel benchmark `8k / 20k / 40k`.
 
 ## 3 Layer AI, oracolo STEM, conformità ZDR e costi
 
@@ -109,11 +108,15 @@ flowchart LR
 
 | Operazione | Ingresso → Risultato | Controllo autorevole |
 | --- | --- | --- |
-| `retrieveContext` | Attività, selezione/query, fase → contesto e `regionId` | Server filtra tenant, versioni e blocca aiuti in verifica |
+| `reconcileCourseCompendium` | Fonti OCR + trascrizioni + dispense precedenti → Compendio Unificato + registri prove/esercizi/note docente | Versioning incrementale; separa esplicitamente `verified_current_year` da `provisional_prior_year` |
+| `planCourseRoadmap` | Intervista conversazionale + programma + `temi_esame` → `StudyMethodCharter` + `ExamRoadmap` | Nessuna soluzione svelata in pianificazione; ore core/flessibili e banca esercizi tracciate |
+| `retrieveContext` | Attività, selezione/query, fase → prefisso cachato (`Charter + Stato + lezione attiva`) + `regionId` | Server filtra tenant, versioni e blocca aiuti/soluzioni in verifica |
 | `renderSourceRegion` | `regionId` verificato → URL firmato WebP (o pagina intera se incerto) | Worker `pypdfium2` su coordinate validate |
+| `renderInteractiveWidget` | Spec dichiarativa JSON validata (slider, toggle, barre/tabelle) → micro-widget sandboxed | Allowlist stretta di primitive reattive; nessun JS arbitrario nel DOM |
+| `refineEditorialSvg` | Prompt/SVG precedente + istruzione breve → nuova variante SVG validata | **SVG Visual Harness** server-side (allowlist XML, zero script, check overlap, storico versioni) |
 | `cleanSketchVariant` (F2) | Rappresentazione compatta scena + `sourceSceneHash` (+ raster se freehand) → variante riallineata/SVG | Legata all'hash iniziale; verifica semantica nodi/frecce/pedici |
-| `reviewSnapshot` / `proposePatch` | Snapshot confermato + `Dubbi` → domande/patch con hash | Nessuna mutazione diretta; merge atomico in transazione Postgres |
-| `verifyAttemptServer` | Risposta/foto (trascrizione confermata) + dominio + confidenza → esito ternario | Regole server + SymPy sandboxed + `ts-fsrs` |
+| `reviewSnapshot` / `polishNoteDraft` | Snapshot confermato (+ `Dubbi` per revisione, oppure richiesta *Polish* forma/LaTeX/inglese) → domande o patch con hash | Nessuna mutazione diretta; merge atomico in transazione Postgres (`409 PATCH_CONFLICT`) |
+| `verifyAttemptServer` | Risposta/foto (trascrizione confermata) + dominio + confidenza → esito ternario + aggiornamento `T/P/E` ed `ErrorLog` | Regole server + SymPy sandboxed + `ts-fsrs` |
 | `exportOrShareNote` | Nota + modalità (`personal_export` vs `public_share`) → Markdown/Typst/Anki | Policy per asset: `public_share` rimuove/sostituisce asset del docente |
 
 ### Gestione degli schizzi Excalidraw
@@ -121,11 +124,14 @@ flowchart LR
 * **Fase 1:** blocco Excalidraw nativo sempre modificabile; salvataggio atomico della scena JSON + **tutti gli asset binari referenziati** + generazione deterministica dell'anteprima SVG.
 * **Fase 2 (pulizia AI opzionale):** produce una **variante separata** agganciata a `sourceSceneHash`. Invece di inviare l'intero JSON grezzo (pesante su tratti a mano libera), invia una descrizione strutturata compatta di nodi, testi e collegamenti (più raster solo se necessario) facendo proporre **operazioni circoscritte di allineamento/etichettatura** rese poi dal renderer (o SVG pulito validato), così è verificabile che nodi, pedici e versi delle frecce non siano stati alterati.
 
-## Prove di Fase 0 che chiudono i parametri tecnici
+## Model Lab e prove di Fase 0 (prima dello sviluppo completo dell'app)
+
+Prima di costruire l'applicazione estesa si eseguono in un **Model Lab** leggero (script + anteprime HTML con KaTeX/SVG) le prove empiriche su materiali reali universitari:
 
 | Prova | Cosa confrontare su materiali reali annotati | Decisione chiusa |
 | --- | --- | --- |
-| 1. OCR STEM e licenze | Pagine con formule sottili, figure vettoriali, scansioni e rotazioni: errori matematici, accuratezza `regionId`, cold start, costo/50 pagine accettate (inclusi retry/avvio GPU) e audit licenze per `(codice, checkpoint, dipendenze)` | Scelta del singolo motore OCR Managed di Fase 1 |
-| 2. Continuità Dexie e merge `409` | Scenario tablet offline + patch accettata su PC + riconnessione + interruzione server prima/dopo commit | Verifica zero perdita lavoro e tenuta ancoraggi `AC08/AC12` |
-| 3. Recupero, cache e simboli | Confronto `8k / 20k / 40k` token a freddo/caldo per attività, verifica ricerca simbolica (`C(a)<C(b)` vs `C(a)>C(b)`) e test recall@20 per decidere il reranker | Politica di recupero, necessità reranker e budget reali |
-| 4. Conformità, costi e SymPy | Compilazione matrice `provider×endpoint×regione×retention`, simulazione costi media/p95 (ordinario vs pre-esame) e test SymPy sandboxed (timeout, memoria, dominio `x/x` vs `1`) | Endpoint ammessi, sostenibilità economica e famiglie d'esercizio Fase 1 |
+| 1. OCR STEM sistematico e licenze | Slide reali (incluse manoscritte/Beamer con formule sottili, matrici, grafici): confronto `pypdfium2` nativo vs `DeepSeek OCR` vs `Mistral OCR 3/4.1` vs `olmOCR` su fedeltà LaTeX, accuratezza `regionId`, costo/1.000 pagine e audit licenze/UE-ZDR | Scelta del motore OCR VLM di Fase 1 e regola di instradamento |
+| 2. Qualità didattica, System Prompt e Polish (blind) | Confronto **alla cieca** tra 4–5 modelli candidati (Primary vs Escalation) a parità di System Prompt (`Charter` + micro-blocchi + feedback 4 parti + correzione inglese + *Polish* bozza) su una lezione STEM reale | Scelta della coppia `Primary / Escalation` e congelamento System Prompt v1 |
+| 3. Generazione e raffinamento SVG editoriali | 4–5 diagrammi STEM vari (incluso *Proof Skeleton* a 2 colonne) passati ai modelli candidati e validati dall'**SVG Visual Harness** (`svg.ts`), più 1 giro di raffinamento iterativo | Modello ottimale per SVG, prompt visivo e soglie harness |
+| 4. Contesto modulare, cache e ricerca simbolica | Confronto chat monolitica vs contesto modulare (`Charter + Stato + lezione attiva` + finestra scorrevole) a `8k / 20k / 40k` freddo/caldo, ricerca simbolica (`C(a)<C(b)` vs `C(a)>C(b)`) e test recall@20 per reranker | Politica contesto/caching, necessità reranker e budget reali per lezione/mese |
+| 5. Continuità Dexie, `409`, conformità e SymPy | Scenario tablet offline + patch su PC + interruzione server; matrice `provider×endpoint×regione×retention`; test SymPy sandboxed (timeout, memoria, dominio `x/x` vs `1`) | Endpoint ammessi, zero perdita lavoro (`AC08/AC12`) e oracolo server |

@@ -1,6 +1,6 @@
 # TutorAI contratti e dati
 
-Stato: **versione finale consolidata (v3)** coerente con [Specifica](SPECIFICA.md) e [Architettura](ARCHITETTURA.md). Definisce i contratti applicativi e le invarianti di integrità che proteggono bozze, citazioni, privacy delle fonti, evidenze didattiche e budget.
+Stato: **versione consolidata (v3.1)** coerente con [Specifica](SPECIFICA.md) e [Architettura](ARCHITETTURA.md). Definisce i contratti applicativi e le invarianti di integrità che proteggono bozze, citazioni, privacy delle fonti, piani/compendi, evidenze didattiche e budget.
 
 ## Documento canonico, nodi STEM e provenienza
 
@@ -109,7 +109,7 @@ Il merge non promuove mai la conoscenza dimostrata. Annullare una modifica crea 
   * `verified_region`: rettangolo validato, utilizzabile per ritagli automatici e “Mostra nella slide”;
   * `text_ok_region_uncertain`: testo/formula utilizzabili per ricerca e spiegazione, ma il comando “Mostra nella slide” apre esplicitamente la pagina intera;
   * `page_only`: contenuto non estratto o scansione degradata, consultabile come pagina originale.
-* **Modalità operative:** 1 percorso gestito (`Managed`) in Fase 1; estensione opzionale in Fase 2 a `BYOK` (chiave cifrata con revoca, limiti spesa e disclaimer termini provider esterno) e `Locale` (pairing autenticato worker↔account e validazione rigorosa del manifest).
+* **Modalità operative e riconciliazione:** estrazione nativa a \$0 solo per Markdown/trascrizioni/testo e metadati strutturali; **OCR VLM Managed sistematico** sulle slide/dispense PDF STEM in Fase 1 (scelto nel Model Lab di Fase 0); estensione opzionale in Fase 2 a `BYOK` e `Locale`. A valle del manifest, la pipeline **`CourseCompendium`** riconcilia slide OCR, trascrizioni e dispense di anni passati marcando ogni sezione come `verified_current_year` oppure `provisional_prior_year` e mantenendo i registri di prove omesse, esercizi in aula e consigli del docente.
 
 ## Contratti di verifica, foto esercizi, offline e FSRS
 
@@ -131,12 +131,18 @@ Contratti **Zod** condivisi e validazione runtime. Le operazioni lunghe restitui
 | Comando | Precondizione o risultato |
 | --- | --- |
 | `POST /auth/*` | Better Auth: Email+Password, OAuth (Fase 1); Passkey e Ospite blindato migrabile (Fase 2) |
-| `POST /courses` | Percorso, metadati e impostazioni; avvio rapido o esame |
-| `POST /courses/:id/sources` | Upload singolo o `.zip` con limiti cumulativi; job `DocumentParserProvider` |
+| `POST /courses` | Percorso, metadati e impostazioni; avvio rapido o pianificazione esame |
+| `POST /courses/:id/plan` | Intervista conversazionale flessibile (+ `temi_esame`) → crea/aggiorna `StudyMethodCharter` (inclusa lingua d'esame/meta) ed `ExamRoadmap` (ore core/flessibili, banca esercizi, profondità per teorema) |
+| `POST /courses/:id/sources` | Upload singolo o `.zip` con limiti cumulativi; job `DocumentParserProvider` (OCR VLM sistematico su PDF STEM) |
+| `POST /courses/:id/compendium/reconcile` | Fonde/aggiorna incrementalmente fonti OCR, trascrizioni e appunti precedenti nel Compendio Unificato (`verified_current_year` vs `provisional_prior_year`) |
+| `GET /courses/:id/progress` | Panoramica sempre aggiornata (*cosa è fatto / cosa manca*), micro-blocchi, stati `T/P/E` ed `ErrorLog` aperto |
 | `GET /search` | Ricerca `Ctrl+K` su appunti, evidenziati, spiegazioni, simboli e allegati |
+| `PATCH /sessions/:id/pacing` | Regola al volo il ritmo delle domande (`fast`, `standard`, `socratic`) e le preferenze di micro-blocco |
 | `PUT /notes/:id/draft` | Salvataggio ottimistico (`baseRevisionId`, `clientMutationId`, `clientSequence`) → ACK o `409 DRAFT_CONFLICT` |
+| `POST /notes/:id/polish` | Rifinitura editoriale esplicita (*Polish* di chiarezza, LaTeX e inglese *exam-ready*) su snapshot confermato → proposte come diff senza promuovere la conoscenza |
 | `POST /notes/:id/sketches/:blockId/clean` | (Fase 2) Scena compatta + `sourceSceneHash` → variante pulita legata alla versione |
-| `POST /notes/:id/reviews` | Snapshot già confermato → operazione di revisione (priorità `doubtBlock` aperti) |
+| `POST /svg/:id/refine` | Raffinamento iterativo di un SVG editoriale tramite breve istruzione testuale → validazione **SVG Visual Harness** + nuova versione reversibile |
+| `POST /notes/:id/reviews` | Snapshot già confermato → operazione di revisione concettuale (priorità `doubtBlock` aperti, feedback 4 parti) |
 | `POST /explanations/:id/clarifications` | Selezione e versione validate + stile lettura |
 | `POST /patches/:id/decision` | Accetta, rifiuta o modifica manuale; idempotenza e controllo `409 PATCH_CONFLICT` |
 | `POST /attempts` | Crea verifica (`mcq`, `open`, `mixed`, `handwritten_photo`, `feynman`) con condizioni server |
@@ -152,9 +158,9 @@ Contratti **Zod** condivisi e validazione runtime. Le operazioni lunghe restitui
 | Gruppo | Entità e relazioni |
 | --- | --- |
 | Identità e quote | Utente, sessioni, credenziali/OAuth/Passkey, Ospite (con trasferimento del consumo alla migrazione), prenotazioni budget per account e tetto globale giornaliero |
-| Corso e fonti | Corso, moduli, lezioni, unità, concetti, `prerequisito_ids`, `temi_esame`, fonti, versioni, nodi albero, passaggi (+ indice simbolico), `regions` con confidenza spaziale |
-| Studio e revisioni | Sessioni, spiegazioni versionate, chiarimenti (predisposti con `authorUserId` e `studySessionId` / `visibility` opzionale per futura modalità *Study Together*), revisioni JSON immutabili, `sketchBlock` (+ asset binari), revisioni didattiche, patch e decisioni |
-| Apprendimento | Tentativi immutabili (`attemptId`), eventi indizio, trascrizioni foto modificabili, esiti ternari server, confidenza, valutazioni rivedibili, stato `ts-fsrs` e agenda (`quiz` vs `manual`) |
+| Corso, Piano e Fonti | Corso, **`StudyMethodCharter`**, **`ExamRoadmap`** (ore core/flessibili, banca esercizi autentici, profondità per teorema), **`CourseCompendium`** riconciliato (`verified_current_year` vs `provisional_prior_year`, prove omesse, consigli docente), moduli, lezioni, unità/micro-blocchi, concetti, `prerequisito_ids`, `temi_esame`, fonti, versioni, nodi albero, passaggi (+ indice simbolico), `regions` |
+| Studio, Visuali e Revisioni | Sessioni (con `pacingMode`), micro-blocchi versionati, **micro-widget dichiarativi**, **SVG editoriali con cronologia varianti raffinate**, chiarimenti (predisposti per *Study Together*), revisioni JSON immutabili, `sketchBlock`, revisioni concettuali, richieste *Polish*, patch e decisioni |
+| Apprendimento | Tentativi immutabili (`attemptId`), eventi indizio, trascrizioni foto modificabili, esiti ternari server, confidenza, dimensioni **`T / P / E`** (*Theory / Proof / Exam ready*), **`ErrorLog`** strutturato, stato `ts-fsrs` e agenda (`quiz` vs `manual`) |
 | Operazioni | Job `pg-boss`, `operationId`, `providerAttempts` separati (esito certo vs sconosciuto), export, condivisioni sanitizzate e log cancellazioni |
 
 **Regole di sicurezza e affidabilità:**
